@@ -119,6 +119,7 @@
   .card.la { --tint: 255,106,61; }
   .card.lb { --tint: 255,215,106; }
   .card.lc { --tint: 143,247,210; }
+  .card.lv5 { --tint: 79,240,224; }
   footer {
     display: flex;
     justify-content: space-between;
@@ -142,12 +143,26 @@
 <div class="wrap">
   <header>
     <h1>GLOWTIDE LAB</h1>
-    <div class="sub">v4 A/B Playtest Lab · Lantern</div>
+    <div class="sub">Playtest Lab · Isolated Saves</div>
   </header>
 
   <div class="note">
-    <b>Lab A, B &amp; C</b> all share the new <b>v4 Base</b> (final-wave clearing, upgraded Boss Mode, 45 s zones, Deep Drop Z5, Leech &amp; Shellback). <b>B</b> adds Buildcraft &amp; Linked Gates; <b>C</b> adds Micro, Active Pearls &amp; Pressure. Isolated saves — main Glowtide is untouched.
+    Playtest builds with isolated storage — main Glowtide is untouched. Start with <b>v5 Campaign</b> below for the new 10-level mode.
   </div>
+
+  <a class="card lv5" href="v5.html">
+    <div class="top"><span class="tag">New · v5.0 Preview</span><span class="meta">10-Level Campaign</span></div>
+    <div class="name">v5 Campaign</div>
+    <p class="desc">Ten curated levels across five ocean strata (3–5 short depths each) with organic rollout of enemies, gates, pearls, boons, and vents — plus Keepsake carry pearls and optional Dive Deeper endless mode on Victory.</p>
+    <div class="pills">
+      <span class="pill">10 Curated Levels</span>
+      <span class="pill">Keepsake Pearl</span>
+      <span class="pill">Mid &amp; Level Bosses</span>
+      <span class="pill">Dive Deeper Endless</span>
+      <span class="pill">Growing Reef</span>
+    </div>
+    <div class="cta">PLAY V5 CAMPAIGN</div>
+  </a>
 
   <a class="card la" href="a.html">
     <div class="top"><span class="tag">Lab A · v4 Base</span><span class="meta">Boss Mode &amp; Pacing</span></div>
@@ -204,7 +219,7 @@
 </div>
 <script>
   document.getElementById('btnReset').addEventListener('click', function () {
-    ['base', 'a', 'b', 'c'].forEach(function (k) {
+    ['v5', 'base', 'a', 'b', 'c'].forEach(function (k) {
       try { localStorage.removeItem('glowtide.lab.' + k); } catch (e) {}
     });
     document.getElementById('st').textContent = 'All lab saves cleared!';
