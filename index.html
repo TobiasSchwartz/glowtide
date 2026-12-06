@@ -30,6 +30,9 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 #hudBtns button{min-height:40px;width:44px;padding:0;font-size:17px;background:rgba(12,42,66,.72);color:#9fe8f2;border:1px solid #24506f}
 #zoneBar{margin-top:8px;height:5px;border-radius:4px;background:rgba(27,58,92,.7);overflow:hidden;max-width:340px}
 #zoneFill{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--amber));transition:width .1s linear}
+#zoneFill.final{background:linear-gradient(90deg,#7928CA,#B98CFF);animation:finalPulse 1.1s ease-in-out infinite}
+@keyframes finalPulse{50%{opacity:.45}}
+@media (prefers-reduced-motion: reduce){#zoneFill.final{animation:none}}
 #bossbar{margin-top:8px;height:12px;border-radius:7px;background:rgba(121,40,202,.28);border:1px solid #5b2a86;overflow:hidden;max-width:420px}
 #bossfill{display:block;height:100%;width:100%;background:linear-gradient(90deg,#7928CA,#FF2E63);transition:width .15s linear}
 /* screens */
@@ -38,7 +41,7 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 .wordmark{font-family:'Unbounded',system-ui,sans-serif;font-weight:900;font-size:clamp(38px,14vw,58px);letter-spacing:.03em;color:#EAFBFF;margin:0;text-align:center;animation:pulse 3.4s ease-in-out infinite}
 @keyframes pulse{0%,100%{text-shadow:0 0 18px rgba(79,240,224,.35),0 0 44px rgba(79,240,224,.18)}50%{text-shadow:0 0 30px rgba(79,240,224,.75),0 0 70px rgba(184,255,242,.4)}}
 @media (prefers-reduced-motion:reduce){.wordmark{animation:none;text-shadow:0 0 24px rgba(79,240,224,.5)}}
-.tagline{font-size:14px;color:#6fa6c4;margin:6px 0 16px;letter-spacing:.14em;text-transform:uppercase}
+.tagline{font-size:14px;color:#6fa6c4;margin:6px 0 14px;letter-spacing:.14em;text-transform:uppercase}
 .vname{font-family:'Unbounded',system-ui,sans-serif;font-weight:700;font-size:13px;color:#EAFBFF}
 .vdesc{font-size:11px;color:#8fb4cc;margin-top:5px;line-height:1.35}
 .vcond{font-size:10px;color:var(--amber);margin-top:5px;letter-spacing:.04em}
@@ -67,6 +70,11 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 .ddots button.on{background:var(--cyan);box-shadow:0 0 10px rgba(79,240,224,.7)}
 .ddots button.day{background:#6b5a2a}
 .ddots button.day.on{background:var(--amber);box-shadow:0 0 10px rgba(255,215,106,.7)}
+.deepDrop{display:flex;gap:6px;width:100%;max-width:340px;margin-top:8px;padding:4px;border-radius:14px;background:rgba(8,30,52,.82);border:1px solid #1d4468;box-sizing:border-box}
+.ddBtn{flex:1;min-height:38px;padding:4px 8px;border-radius:10px;background:transparent;color:#8fb4cc;font-size:12px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;transition:background .15s,color .15s}
+.ddBtn small{font-size:10px;font-weight:400;opacity:.75}
+.ddBtn.on{background:rgba(79,240,224,.18);color:#EAFBFF;box-shadow:inset 0 0 0 1px rgba(79,240,224,.55)}
+.ddBtn.deep.on{background:rgba(199,125,255,.22);color:#F6E8FF;box-shadow:inset 0 0 0 1px rgba(199,125,255,.65)}
 .playBtn{width:100%;max-width:340px;min-height:54px;margin-top:10px;font-family:'Unbounded',system-ui,sans-serif;font-weight:700;font-size:17px;letter-spacing:.06em}
 .playBtn:disabled{background:#1d4468;color:#8fb4cc;cursor:not-allowed}
 .playBtn.day{background:var(--amber)}
@@ -177,6 +185,10 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
   <div class="tagline">Hold the reef.</div>
   <div class="dives" id="diveList" aria-label="Choose a dive"></div>
   <div class="ddots" id="diveDots"></div>
+  <div id="deepDropWrap" class="deepDrop" role="group" aria-label="Starting depth">
+    <button type="button" id="btnModeStd" class="ddBtn on">Standard<small>Zone 1</small></button>
+    <button type="button" id="btnModeDeep" class="ddBtn deep" aria-label="Deep dive: start at Zone 5 with 4 boons and Glow II">Deep Dive<small>Zone 5 &middot; 4 boons &middot; Glow II</small></button>
+  </div>
   <button id="btnPlay" class="playBtn">Dive</button>
   <div class="iconRow">
     <button id="btnHowto" class="ibtn" aria-label="How to play" title="How to play"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.7.3-1 .9-1 1.7"/><circle cx="12" cy="17" r=".8" class="fill"/></svg></button>
@@ -200,7 +212,7 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 
 <div id="guide" class="screen ui hidden">
   <h2>FIELD GUIDE</h2>
-  <div class="sub">Everything down here</div>
+  <div class="sub">Enemies, bosses, and items</div>
   <div id="guideList" class="guideList"></div>
   <div class="rowbtns" style="max-width:340px">
     <button id="btnGuideClose">Close</button>
@@ -220,7 +232,7 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 
 <div id="over" class="screen ui hidden">
   <h2>GAME OVER</h2>
-  <div class="sub" id="ovSub">The dark closed in</div>
+  <div class="sub" id="ovSub">The reef fell</div>
   <div class="ovScore" id="ovScore">0</div>
   <div class="ovBest"><span class="newbest hidden" id="ovNewBest">NEW BEST</span><span id="ovBestLbl">Best</span> <b id="ovBest">0</b></div>
   <div class="ovGrid">
@@ -244,8 +256,8 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 </div>
 
 <div id="boon" class="screen ui hidden">
-  <h2>ZONE CLEARED</h2>
-  <div class="sub" id="boonSub">Choose one for this dive</div>
+  <h2 id="boonTitle">ZONE CLEARED</h2>
+  <div class="sub" id="boonSub">Pick one upgrade for this run</div>
   <div id="boonList" class="boonList"></div>
 </div>
 
@@ -331,17 +343,17 @@ const CONFIG = {
   WAVE_SIZE_MUL: 1.5,
   ZONE1_WAVE_MUL: 0.7,
   WAVE_SIZE_BASE: 3,
-  WAVE_SIZE_TZONE_STEP: 20,
+  WAVE_SIZE_TZONE_STEP: 15, // v4: 20 -> 15 with the shorter zones
   KRILL_CLUSTER: 4,
   KRILL_CLUSTER_GAP: 6,
-  ZONE_DURATION: 60,
+  ZONE_DURATION: 45,      // v4: 60 -> 45, punchier zones; then the final wave is cleared before the boss
   HP_SCALE: 0.23, // v3.9: 0.2 -> 0.23 to offset no Glow loss on leaks, catch-up charging and stronger pearls
-  HP_SCALE_SQ: 0.01,
+  HP_SCALE_SQ: 0.016,     // v4: 0.01 -> 0.016, late zones end strong runs around Z11-16 (buildcraft boons snowball past Z20 at 0.013)
   LEAK_BURST_RANGE: 0.22,
   LEAK_BURST_DMG: 6,
-  MAELSTROM_HP: 45,
-  ANGLER_HP: 160,
-  MAELSTROM_SPEED: 0.03,
+  MAELSTROM_HP: 75,       // per head; the armoured shells soak most shots, so chase the open core
+  ANGLER_HP: 190,
+  MAELSTROM_SPEED: 0.019, // v4: 0.03 -> 0.019, the fight breathes (Whirlpool Surges do the pressing)
   ANGLER_SPEED: 0.025,
   DPR_CAP: 1.5,
   GLOW_LAYER_MIN: 18,     // creatures on screen before their glows go to the half-res layer
@@ -353,14 +365,74 @@ const CONFIG = {
   LANE_TINT_RGB: '190,240,255',
   LANE_TINT_ALT_RGB: '120,200,230',
   LANE_PLAYER_TINT_ALPHA: 0.06,
-  LANE_PLAYER_TINT_RGB: '79,240,224'
+  LANE_PLAYER_TINT_RGB: '79,240,224',
+  // Action & bosses
+  ARRIVAL_TIME: 1.5,      // boss arrival beat once the final wave is cleared: the water darkens, the reef rumbles
+  DEEP_ZONE: 5,           // Deep Dive: start zone and boon drafts
+  DEEP_DRAFTS: 4,
+  DEEP_GLOW: 2,           // ...starting Glow tier (capped by the vent), held for DEEP_GRACE s
+  DEEP_GRACE: 7,
+  // v4 boss kits. [a, b] pairs are by phase (calm / enraged) or by depth (Z1-4 / Z5+).
+  CORE_ROTATE: [4.5, 3.8], // Maelstrom: seconds a head keeps its core open (Z1-4 / Z5+), x CORE_ENRAGE per broken head
+  CORE_ENRAGE: 0.8,
+  CORE_TELL: 0.7,         // a golden arc shows the next head this long before the core moves
+  CORE_OPEN_DMG: 1.35,    // damage taken by the open core / by an armoured head
+  CORE_SHELL_DMG: 0.35,
+  CORE_OPEN_SPEED: 1.6,   // the open head surges, the armoured ones hang back (x MAELSTROM_SPEED)
+  CORE_SHELL_SPEED: 0.55,
+  CURRENT_INT: 6.5,       // Z5+: a Cross-Lane Current every this many s, x CORE_ENRAGE per broken head
+  CURRENT_WARN: 0.9,
+  CURRENT_DUR: 0.45,
+  ORB_INT: [2.4, 1.7],    // Angler King: quiet time after a Lantern Orb resolves, above / below half HP
+  ORB_DROP: 0.6,          // the lure swells and dips before it lets go
+  ORB_DESCENT: [4.6, 3.6],// seconds an orb takes to sink to the reef (x bossTight)
+  ORB_HP: 22,             // x bossHpMul
+  ORB_RECOIL: 0.09,       // share of the King's max HP a popped orb deals
+  ORB_STUN: 0.5,
+  ORB_CRUSH: 4,           // x hpMul, to creatures near the blast
+  BOSS_CYCLE_TIGHTEN: 0.07, // per boss cycle: telegraphs and intervals shrink by this share (floored)
+  CAMP_TIME: 2.5,         // seconds in one lane before the Kraken and Hive start punishing it
+  BOSS_HP_BASE: 1.35,     // bosses scale on their own linear curve (not hpMul): a firmer floor early,
+  BOSS_HP_PER: 0.24,      // flatter growth late (below hpMul from zone 9 on)
+  KRAKEN_HP: 190,
+  KRAKEN_SPEED: 0.011,
+  KRAKEN_MOVE: 6.5,       // seconds between lane shifts
+  KRAKEN_SLAM_INT: [3.1, 2.5],  // by phase (above / below half HP)
+  KRAKEN_SLAM_WARN: [1.3, 1.1],
+  KRAKEN_SLAM_DUR: 0.35,
+  KRAKEN_STUN: 0.6,
+  KRAKEN_CRUSH: 6,        // slam damage to creatures caught in the lane (x hpMul)
+  HIVE_HP: 390,
+  HIVE_SPEED: 0.021,
+  SAC_INT: [4.4, 3.4],    // seconds between egg sacs, by phase
+  SAC_HATCH: [6.8, 5.6],
+  SAC_HP: 22,             // x hpMul
+  SAC_FEED: 0.06,         // share of Hive max HP a hatched sac heals
+  SAC_STAGGER: 0.11,      // share of Hive max HP a popped sac deals
+  SAC_GLOW: 0.5,
+  LEECH_PULL: 2.6,        // a latched gate sinks this much faster
+  LEECH_DRAIN: 0.2,       // share of a gate's charge siphoned per second
+  SHELLBACK_ARMOR: 0.5,
+  // Buildcraft & linked gates
+  TWIN_CHANCE: 0.33,      // share of gate spawns (zone 2+) that come as a linked pair on a calm board
+  TWIN_DELAY: 0.6,        // a pair pushes the next gate back this share of an interval (a choice, not a bonus gate)
+  TWIN_MAX_CROWD: 14,     // no linked pair while more creatures than this swim
+  SHATTER_DMG: [0,0,2,3], // Frost II / III shatter, x hpMul, by frost level
+  SHATTER_R: [0,0,0.16,0.22],
+  PRISM_CAP: 0.85,        // Prism Bloom primes gates up to this share of their charge
+  PRISM_EXIT: 0.3,        // ...and claims an unripe gate this close (share of the lane) to the reef
+  RESONANT_PAUSE: [0,2.5,4],
+  RESONANT_GLOW: [0,0.25,0.4],
+  RIPEBURST_DMG: [0,8,13], // x shot damage
+  RIPEBURST_R: 0.4,
+  RIPEBURST_PUSH: 0.08
 };
 
 const VENT_DEFS = {
-  lantern: { name:'Lantern', role:'The Keeper', desc:'Fast stream. The Glow vent: Glow never fades below I and reaches Full Bloom (IV).', cond:'default', glowMax:4, fireRate:10, dmg:1, pierce:0, bullets:1, spread:0 },
-  needle: { name:'Needle', role:'The Hunter', desc:'Heavy piercing shots. Glow caps at II. No Glow gates: every gate holds a pearl, and big kills feed Glow.', cond:'reach zone 2', glowMax:2, fireRate:3.2, dmg:3, pierce:1, bullets:1, spread:0 },
-  spore: { name:'Spore', role:'The Gardener', desc:'3-shot fan. Glow caps at III. Every 5th kill plants a sentry in that lane.', cond:'claim 6 gates in one run', glowMax:3, fireRate:4.3, dmg:1, pierce:0, bullets:3, spread:13 },
-  tidecaller: { name:'Tidecaller', role:'The Tide', desc:'The tide turns every 10 s. Ebb: creatures slow, gates charge double, Glow holds. Flood: creatures rush, you fire faster, Glow drains fast.', cond:'beat 2 bosses in one run', glowMax:4, fireRate:8.5, dmg:1, pierce:0, bullets:1, spread:0, slow:0.2 }
+  lantern: { name:'Lantern', role:'The Keeper', desc:'Fast shots. Glow never drops below I and can reach IV (Full Bloom).', cond:'default', glowMax:4, fireRate:10, dmg:1, pierce:0, bullets:1, spread:0 },
+  needle: { name:'Needle', role:'The Hunter', desc:'Strong piercing shots. Max Glow II. Every gate gives a pearl; big kills give Glow.', cond:'reach zone 2', glowMax:2, fireRate:3.2, dmg:3, pierce:1, bullets:1, spread:0 },
+  spore: { name:'Spore', role:'The Gardener', desc:'3-shot spread. Max Glow III. Every 5th kill places a turret in that lane.', cond:'claim 6 gates in one run', glowMax:3, fireRate:4.3, dmg:1, pierce:0, bullets:3, spread:13 },
+  tidecaller: { name:'Tidecaller', role:'The Tide', desc:'Tide switches every 10 s. Ebb: slower enemies, 2x gate charge, Glow holds. Flood: faster enemies, faster shots, Glow drains fast.', cond:'beat 2 bosses in one run', glowMax:4, fireRate:8.5, dmg:1, pierce:0, bullets:1, spread:0, slow:0.2 }
 };
 
 const ENEMY_TYPES = {
@@ -369,7 +441,9 @@ const ENEMY_TYPES = {
   darter:   { hp:2,  speed:0.20,  r:12.5,  leak:1, score:15, behavior:'dash',     glow:'255,120,90' },
   bulwark:  { hp:36, speed:0.045, r:27.5,  leak:2, score:60, behavior:'straight', glow:'255,140,60' },
   splitter: { hp:8,  speed:0.07,  r:20,    leak:1, score:30, behavior:'splitter', glow:'255,90,150' },
-  shade:    { hp:4,  speed:0.10,  r:13,    leak:1, score:25, behavior:'straight', glow:'121,40,202' }
+  shade:    { hp:4,  speed:0.10,  r:13,    leak:1, score:25, behavior:'straight', glow:'121,40,202' },
+  leech:    { hp:5,  speed:0.12,  r:15,    leak:1, score:35, behavior:'leech',    glow:'176,245,110' },
+  shellback:{ hp:14, speed:0.052, r:26,    leak:2, score:55, behavior:'straight', glow:'255,196,120' }
 };
 
 const GLOW_TIERS = [
@@ -381,25 +455,25 @@ const GLOW_TIERS = [
 ];
 
 const PEARLS = {
-  polyp:    { name:'Polyp',    col:'#8FF7D2', lv:[15,20,25],       sub:['15 s sentry','20 s · twin shot','25 s · twin · pierce'], desc:'Plants a sentry in your lane for 15 s. II: 20 s, twin shot. III: 25 s, twin shot and piercing, fires faster.' },
-  frost:    { name:'Frost',    col:'#A9ECFF', lv:[2.5,3.5,5],      sub:['2.5 s freeze','3.5 s freeze','5 s freeze'], desc:'Freezes every creature solid for 2.5 s (II: 3.5 s, III: 5 s), then they thaw slowly. Frozen creatures take +25% damage. Bosses are only slowed.' },
-  undertow: { name:'Undertow', col:'#FF9E7A', lv:[0.25,0.4,0.6],   stun:[0,0.75,1.5], sub:['push back','push · stun','big push · stun'], desc:'Pushes every creature back up the lane. II: further, with a short stun. III: almost clears the lanes, longer stun.' },
-  storm:    { name:'Storm',    col:'#7FE9FF', lv:[8,11,14],        sub:['8 s','11 s · harder','14 s · double arcs'], desc:'For 8 s, every kill arcs into a nearby lane (II: 11 s, harder hits. III: 14 s, arcs into both other lanes).' },
-  ink:      { name:'Ink',      col:'#9A6BFF', lv:[10,15,20],       sub:['your lane','x1.5 damage','x2 damage'], desc:'Inks every enemy in your lane for heavy damage (x1.5 at II, x2 at III).' },
-  mend:     { name:'Mend',     col:'#FFC9DE', lv:[2,3,5],          sub:['+2 shells','+3 shells','all shells'], desc:'Restores two shells (II: three, III: all).' }
+  polyp:    { name:'Polyp',    col:'#8FF7D2', lv:[15,20,25],       sub:['15 s turret','20 s · twin','25 s · twin · pierce'], desc:'Places a turret in your lane for 15 s. II: 20 s, twin shot. III: 25 s, twin + pierce, faster shots.' },
+  frost:    { name:'Frost',    col:'#A9ECFF', lv:[2.5,3.5,5],      sub:['2.5 s freeze','3.5 s · shatter','5 s · shatter'], desc:'Freezes all enemies for 2.5 s (II: 3.5 s, III: 5 s). Frozen enemies take +25% damage. II/III: frozen kills burst into ice shards. Bosses only slow down.' },
+  undertow: { name:'Undertow', col:'#FF9E7A', lv:[0.25,0.4,0.6],   stun:[0,0.75,1.5], sub:['push back','push · stun','big push · stun'], desc:'Pushes all enemies back up the lane. II: pushes further + short stun. III: huge push + longer stun.' },
+  storm:    { name:'Storm',    col:'#7FE9FF', lv:[8,11,14],        sub:['8 s','11 s · stronger','14 s · both lanes'], desc:'For 8 s, each kill zaps a nearby lane (II: 11 s, more damage. III: 14 s, hits both other lanes).' },
+  ink:      { name:'Ink',      col:'#9A6BFF', lv:[10,15,20],       sub:['your lane','1.5x damage','2x damage'], desc:'Deals heavy damage to all enemies in your lane (II: 1.5x, III: 2x).' },
+  mend:     { name:'Mend',     col:'#FFC9DE', lv:[2,3,5],          sub:['+2 shells','+3 shells','full shells'], desc:'Heals 2 shells (II: 3 shells, III: all shells).' }
 };
 const PEARL_KEYS = ['polyp','frost','undertow','storm','ink','mend'];
 
 // Daily dive: the date picks two of these for everyone; they change how the run plays.
 const DAILY_MODS = {
-  blacktide: { name:'Black Tide',   desc:'No Glow gates. Every gate holds a pearl.' },
-  brood:     { name:'Brood Day',    desc:'Gates ripen twice as fast.' },
-  cracked:   { name:'Cracked Reef', desc:'Start with 3 shells. Bosses mend 2.' },
-  krill:     { name:'Krill Tide',   desc:'Krill swarms everywhere, no Bulwarks.' },
-  rot:       { name:'Rot Bloom',    desc:'Rotten gates from zone 1, three times as common.' },
-  riptide:   { name:'Riptide',      desc:'Creatures 20% faster. Glow fades slower.' },
-  heavy:     { name:'Heavy Water',  desc:'Creatures 30% tougher. Gates charge 50% faster.' },
-  armed:     { name:'Armed Dive',   desc:'Start with Storm, Ink and Frost pearls.' }
+  blacktide: { name:'Black Tide',   desc:'No Glow gates. Every gate gives a pearl.' },
+  brood:     { name:'Brood Day',    desc:'Gates ripen 2x faster.' },
+  cracked:   { name:'Cracked Reef', desc:'Start with 3 shells. Bosses heal 2.' },
+  krill:     { name:'Krill Tide',   desc:'Lots of Krill swarms. No Bulwarks.' },
+  rot:       { name:'Rot Bloom',    desc:'Rotten gates from zone 1 (3x more common).' },
+  riptide:   { name:'Riptide',      desc:'Enemies 20% faster. Glow drains slower.' },
+  heavy:     { name:'Heavy Water',  desc:'Enemies +30% HP. Gates charge 50% faster.' },
+  armed:     { name:'Armed Dive',   desc:'Start with Storm, Ink, and Frost pearls.' }
 };
 const MEDALS = [ { zone:7, name:'Gold' }, { zone:5, name:'Silver' }, { zone:3, name:'Bronze' } ];
 
@@ -410,22 +484,23 @@ const MEDALS = [ { zone:7, name:'Gold' }, { zone:5, name:'Silver' }, { zone:3, n
 // comes as a 4th card when the reef is nearly lost, so it never takes a real reward's place.
 const BOONS = {
   keen:   { ab:'DMG',    name:'Keen shots',    max:3, t:[0,1,2], lab:'Damage',               v:function(n){ return '+' + 25*n + '%'; } },
-  quick:  { ab:'RATE',   name:'Quick vent',    max:3, t:[0,1,2], lab:'Fire rate',            v:function(n){ return '+' + 20*n + '%'; }, note:'Stacks with Glow I \u00b7 Rapid' },
-  heart:  { ab:'HEART',  name:'Glowheart',     max:2, t:[2,3],   lab:'Damage per Glow tier', v:function(n){ return '+' + 8*n + '%'; }, note:'A bet on keeping Glow high' },
-  ember:  { ab:'EMBER',  name:'Ember fury',    max:2, t:[2,3],   lab:'Damage at Glow I or lower', v:function(n){ return '+' + [0,40,70][n] + '%'; }, note:'Your comeback when Glow is gone' },
-  steady: { ab:'GLOW',   name:'Steady glow',   max:3, t:[0,0,1], lab:'Glow fades slower',    v:function(n){ return Math.round((1 - Math.pow(0.65, n))*100) + '%'; } },
+  quick:  { ab:'RATE',   name:'Quick vent',    max:3, t:[0,1,2], lab:'Fire rate',            v:function(n){ return '+' + 20*n + '%'; }, note:'Stacks with Glow I (Rapid)' },
+  heart:  { ab:'HEART',  name:'Glowheart',     max:2, t:[2,3],   lab:'Damage per Glow tier', v:function(n){ return '+' + 8*n + '%'; }, note:'Stronger when Glow is high' },
+  steady: { ab:'GLOW',   name:'Steady glow',   max:3, t:[0,0,1], lab:'Glow drains slower',   v:function(n){ return Math.round((1 - Math.pow(0.65, n))*100) + '%'; } },
   gates:  { ab:'GATE',   name:'Open gates',    max:3, t:[0,0,1], lab:'Gate charge speed',    v:function(n){ return '+' + 40*n + '%'; } },
-  burst:  { ab:'BURST',  name:'Coral reef',    max:2, t:[0,1],   lab:'Reef burst reach',     v:function(n){ return (1 + n) + 'x'; } },
-  hatch:  { ab:'SOUL',   name:'Old souls',     max:2, t:[1,2],   lab:'Hatchling stays', v:function(n){ return '+' + 50*n + '%'; } },
-  side:   { ab:'SIDE',   name:'Side vents',    max:3, t:[1,2,3], lab:'Shots into both other lanes', v:function(n){ return 'every ' + ['','4th','3rd','2nd'][n] + ' volley'; }, note:'Adds up with Glow IV \u00b7 Full Bloom' },
-  pierce: { ab:'PIERCE', name:'Needlepoint',   max:2, t:[2,3],   lab:'Extra creatures pierced', v:function(n){ return '+' + n; }, note:'Stacks with Glow III \u00b7 Piercing' },
-  oyster: { ab:'OYSTER', name:'Oyster bed',    max:3, t:[0,1,2], lab:'Extra pearl gates', v:function(n){ return '+' + [0,10,15,20][n] + '%'; } },
-  pocket: { ab:'POCKET', name:'Deep pockets',  max:1, t:[2], fx:function(){ return 'a 4th pearl slot'; } },
-  diver:  { ab:'DIVER',  name:'Pearl diver',   max:1, t:[3], fx:function(){ return 'pearls arrive one level higher'; } },
-  bright: { ab:'CAP',    name:'Brighter vent', max:1, t:[3], fx:function(){ return 'your Glow can reach one tier higher'; } },
-  spring: {              name:'Spring tide',   max:1, t:[4], fx:function(){ return andList(state.springPick.map(function(k){ return BOONS[k].name; })) + ' each gain a level'; } },
-  cache:  {              name:'Sunken cache',  max:99, t:[1], once:true, fx:function(){ return 'fill every empty pearl slot with a level ' + ['','I','II','III'][cacheLevel()] + ' pearl'; } },
-  mend:   {              name:'Mend the reef', max:99, rescue:true, once:true, fx:function(){ return 'refill all shells now'; } }
+  hatch:  { ab:'SOUL',   name:'Old souls',     max:2, t:[1,2],   lab:'Hatchling lasts longer', v:function(n){ return '+' + 50*n + '%'; } },
+  side:   { ab:'SIDE',   name:'Side vents',    max:3, t:[1,2,3], lab:'Side-lane shots',      v:function(n){ return 'every ' + ['','4th','3rd','2nd'][n] + ' volley'; }, note:'Stacks with Glow IV (Full Bloom)' },
+  pierce: { ab:'PIERCE', name:'Needlepoint',   max:2, t:[2,3],   lab:'Extra enemies pierced', v:function(n){ return '+' + n; }, note:'Stacks with Glow III (Piercing)' },
+  oyster: { ab:'OYSTER', name:'Oyster bed',    max:3, t:[0,1,2], lab:'More pearl gates',     v:function(n){ return '+' + [0,10,15,20][n] + '%'; } },
+  pocket: { ab:'POCKET', name:'Deep pockets',  max:1, t:[2], fx:function(){ return 'adds a 4th pearl slot'; } },
+  resonant:{ ab:'RESON', name:'Resonant pearls', max:2, t:[2,3], lab:'Using a pearl pauses Glow', v:function(n){ return CONFIG.RESONANT_PAUSE[n] + ' s, +' + CONFIG.RESONANT_GLOW[n] + ' Glow'; } },
+  ripeburst:{ ab:'RIPE', name:'Ripe shockwave', max:2, t:[1,2], lab:'Ripe gates blast their lane', v:function(n){ return CONFIG.RIPEBURST_DMG[n] + 'x shot damage'; }, note:'Damages and pushes enemies behind the gate' },
+  prism:  { ab:'PRISM',  name:'Prism Bloom',   max:1, t:[3], fx:function(){ return 'Full Bloom side shots charge gates in other lanes and claim ripe ones'; }, note:'Never breaks unripe eggs early' },
+  diver:  { ab:'DIVER',  name:'Pearl diver',   max:1, t:[3], fx:function(){ return 'pearls start 1 level higher'; } },
+  bright: { ab:'CAP',    name:'Brighter vent', max:1, t:[3], fx:function(){ return 'raises your max Glow by 1 tier'; } },
+  spring: {              name:'Spring tide',   max:1, t:[4], fx:function(){ return andList(state.springPick.map(function(k){ return BOONS[k].name; })) + ' each gain +1 level'; } },
+  cache:  {              name:'Sunken cache',  max:99, t:[1], once:true, fx:function(){ return 'fills empty pearl slots with level ' + ['','I','II','III'][cacheLevel()] + ' pearls'; } },
+  mend:   {              name:'Mend the reef', max:99, rescue:true, once:true, fx:function(){ return 'heals all shells now'; } }
 };
 const SPRING_MAX = 3; // Spring tide levels up to this many rewards, lowest level first
 // Cascading loot: every card starts Common and climbs one tier per successful roll; climb[i] is the
@@ -443,27 +518,37 @@ const REWARD_TIERS = [
 const REWARD_LUCK = { flawless:0.10, perZone:0.01, pity:0.05, perShellLost:0.08, floor:[0,0,1,2,2,2] };
 
 const GUIDE_ENTRIES = [
-  { sec:'Enemies', id:'enemy:drifter',  name:'Drifter',  text:'Slow and steady. Don\u2019t let it reach the reef.' },
-  { sec:'Enemies', id:'enemy:krill',    name:'Krill',    text:'Weak, but they come in swarms.' },
-  { sec:'Enemies', id:'enemy:darter',   name:'Darter',   text:'Fast, and it jumps lanes.' },
-  { sec:'Enemies', id:'enemy:bulwark',  name:'Bulwark',  text:'Armoured. Costs 2 shells if it gets through.' },
-  { sec:'Enemies', id:'enemy:splitter', name:'Splitter', text:'Bursts into krill when killed.' },
-  { sec:'Enemies', id:'enemy:shade',    name:'Shade',    text:'If it gets through, it drains a whole Glow tier.' },
-  { sec:'Glow',    id:'glow:tiers',     name:'Glow tiers', text:'I Rapid: faster shots. II Twin: an extra bullet. III Pierce: shots go through. IV Bloom: shots into the side lanes. Ripe Glow gates pause the fade longer. Low on Glow? Gates charge faster.' },
-  { sec:'Bosses',  id:'boss:maelstrom', name:'Maelstrom', text:'Three heads share one health bar. Break all three.' },
-  { sec:'Bosses',  id:'boss:angler',    name:'Angler King', text:'It shifts lanes before it strikes. Watch the red lure.' },
-  { sec:'Gates',   id:'gate:glow',      name:'Glow gate', text:'Shoot it to power up your shots. Glow fades over time.' },
-  { sec:'Gates',   id:'gate:pearl',     name:'Pearl gate', text:'Shoot it to store a pearl. Tap the pearl below to use it.' },
-  { sec:'Gates',   id:'gate:ripe',      name:'Ripe gate', text:'Gates ripen while they drift (the dots). Ripe Glow gates give more Glow, ripe pearls are level II or III. Creatures passing through eat a dot first, then get copied.' },
-  { sec:'Gates',   id:'gate:hatch',     name:'Hatchling', text:'A fully ripe gate (3 dots, green egg) hatches a hatchling. For 30 s it guards the busiest other lane on its own. Claim another ripe gate to grow it (up to III) and renew it. A leak costs it 8 s.' },
-  { sec:'Pearls',  id:'tray:full',      name:'Tray full', text:'With all three slots taken, a new pearl is lost. A pearl you already hold levels up instead (up to III).' },
-  { sec:'Gates',   id:'gate:rot',       name:'Rotten gate', text:'Worth +2 Glow, but the creatures caged inside break free when you claim it. Leave it alone and nothing happens.' },
+  { sec:'Enemies', id:'enemy:drifter',  name:'Drifter',  text:'Slow enemy. Stop it before it reaches the reef.' },
+  { sec:'Enemies', id:'enemy:krill',    name:'Krill',    text:'Weak, but comes in big groups.' },
+  { sec:'Enemies', id:'enemy:darter',   name:'Darter',   text:'Fast enemy that jumps between lanes.' },
+  { sec:'Enemies', id:'enemy:bulwark',  name:'Bulwark',  text:'Heavy armor. Costs 2 shells if it reaches the reef.' },
+  { sec:'Enemies', id:'enemy:splitter', name:'Splitter', text:'Splits into small Krill when killed.' },
+  { sec:'Enemies', id:'enemy:shade',    name:'Shade',    text:'If it reaches the reef, you lose 1 full Glow tier.' },
+  { sec:'Enemies', id:'enemy:leech',    name:'Leech',    text:'Targets your gates. It grabs a gate, drains its charge, and pulls it down fast. Shoot it first.' },
+  { sec:'Enemies', id:'enemy:shellback',name:'Shellback',text:'Front armor blocks half of normal shot damage. Use piercing shots, Ink, or Storm to hit through it.' },
+  { sec:'Glow',    id:'glow:tiers',     name:'Glow tiers', text:'I Rapid: faster shots. II Twin: extra bullet. III Pierce: shots pass through enemies. IV Bloom: side-lane shots. Low Glow charges gates faster.' },
+  { sec:'Bosses',  id:'boss:maelstrom4', name:'Maelstrom', text:'Three heads share one health bar. Shoot the glowing gold head for full damage; dark heads block most shots. A gold arc shows which head opens next. From zone 5, yellow arrows show currents that push enemies 1 lane sideways.' },
+  { sec:'Bosses',  id:'boss:angler4',   name:'Angler King', text:'Drops a glowing orb down a lane. Shoot the orb to break it and hurt the boss. If it hits the bottom, move out of that lane: it explodes and spawns 2 fast Darters.' },
+  { sec:'Bosses',  id:'boss:arena4',    name:'Boss arena', text:'At the end of a zone, finish the last wave to face the boss. Open gates stay on screen, and Glow and Hatchling timers pause during the fight.' },
+  { sec:'Bosses',  id:'boss:kraken',    name:'Kraken', text:'Curls a tentacle down a lane before slamming it. Leave that lane before the ring closes, or lose 1 shell and get stunned. Below 50% HP it glows red and slams 2 lanes at once.' },
+  { sec:'Bosses',  id:'boss:hive',      name:'Brood Hive', text:'Sends egg sacs into the lanes. Shoot a sac before it hatches: popping it shocks and pushes the boss back.' },
+  { sec:'Gates',   id:'gate:glow',      name:'Glow gate', text:'Shoot to charge and claim. Raises your Glow level, which slowly drains over time.' },
+  { sec:'Gates',   id:'gate:pearl',     name:'Pearl gate', text:'Shoot to store a pearl in your bottom tray. Tap a pearl to use it.' },
+  { sec:'Gates',   id:'gate:ripe',      name:'Ripe gate', text:'Gates grow stronger as they fall (1 to 3 dots). Ripe gates give more Glow or higher-level pearls. Enemies passing through eat a dot first, then copy themselves.' },
+  { sec:'Gates',   id:'gate:hatch',     name:'Hatchling', text:'Claiming a 3-dot gate (green egg) hatches a helper for 30 s. It shoots the busiest other lane. Claim another 3-dot gate to upgrade and extend it. Leaks cut 8 s.' },
+  { sec:'Pearls',  id:'tray:full',      name:'Tray full', text:'All pearl slots are full, so new pearls are lost. Duplicate pearls still upgrade up to level III.' },
+  { sec:'Gates',   id:'gate:twin',      name:'Linked gates', text:'Two linked gates: you can only claim one. When you claim one, the other breaks. Pick the one you want.' },
+  { sec:'Gates',   id:'gate:rot',       name:'Rotten gate', text:'Gives +2 Glow, but frees the enemies trapped inside. Leave it alone to stay safe.' },
   { sec:'Pearls',  id:'pearl:polyp',    name:'Polyp',    text:PEARLS.polyp.desc },
   { sec:'Pearls',  id:'pearl:frost',    name:'Frost',    text:PEARLS.frost.desc },
   { sec:'Pearls',  id:'pearl:undertow', name:'Undertow', text:PEARLS.undertow.desc },
   { sec:'Pearls',  id:'pearl:storm',    name:'Storm',    text:PEARLS.storm.desc },
   { sec:'Pearls',  id:'pearl:ink',      name:'Ink',      text:PEARLS.ink.desc },
-  { sec:'Pearls',  id:'pearl:mend',     name:'Mend',     text:PEARLS.mend.desc }
+  { sec:'Pearls',  id:'pearl:mend',     name:'Mend',     text:PEARLS.mend.desc },
+  { sec:'Pearls',  id:'pearl:frost_shatter', name:'Frost shatter', text:'Frost II and III: killing a frozen enemy bursts ice shards that hit nearby enemies in that lane.' },
+  { sec:'Boons',   id:'boon:prism',     name:'Prism Bloom', text:'At Full Bloom, side shots charge other-lane gates up to 85% and auto-claim ripe or low gates. Skips rotten gates and egg sacs.' },
+  { sec:'Boons',   id:'boon:resonant',  name:'Resonant pearls', text:'Using any pearl pauses Glow drain for a few seconds and adds a little Glow.' },
+  { sec:'Boons',   id:'boon:ripeburst', name:'Ripe shockwave', text:'Claiming a 3-dot gate blasts that lane, damaging and pushing back enemies behind it.' }
 ];
 const GUIDE_BY_ID = {};
 for (let i=0;i<GUIDE_ENTRIES.length;i++) GUIDE_BY_ID[GUIDE_ENTRIES[i].id] = GUIDE_ENTRIES[i];
@@ -572,12 +657,12 @@ const state = {
   rng:mulberry32(1), seed:1, daily:false,
   W:0,H:0,dpr:1, topY:CONFIG.TOP_Y, reefY:0, playH:1,
   time:0,
-  player:{ lane:1, x:0, shells:CONFIG.BASE_SHELLS },
-  enemies:[], bullets:[], gates:[], particles:[], sentries:[], arcs:[],
+  player:{ lane:1, x:0, shells:CONFIG.BASE_SHELLS, stunUntil:0 },
+  enemies:[], bullets:[], gates:[], particles:[], sentries:[], arcs:[], hazards:[], pulses:[], waves:[], frostLv:0,
   spawnQueue:[], deathQueue:[],
   nextId:1,
   score:0, kills:0, gatesClaimed:0, clones:0, bossesKilled:0,
-  zone:1, tZone:0, phase:'waves',
+  zone:1, tZone:0, phase:'waves', deepDrop:false, deepDrafts:0, arrivalT:0, bossDark:0, bgFrom:null, bgMix:1,
   waveTimer:0, gateTimer:0, lastWaveLanes:[], boss:null, advanceTimer:0, boons:{}, dryOffers:0, springPick:[], flareUsed:false, playTime:0, pearlsUsed:0, zoneLog:[], mods:[], vent:'lantern', gardenKills:0, flood:false,
   glow:0, glowTier:0, glowGraceUntil:0, glowToastAt:-99, pearls:[null,null,null],
   frostUntil:0, thawUntil:0, stormUntil:0, frostMax:1, stormMax:1, stormLv:1, pearlLv:[0,0,0], pet:null, petCd:0, petVolley:0, sideAcc:0, gateRetry:0,
@@ -589,6 +674,7 @@ const state = {
   ambience:[],
   stats:{ fireRate:VENT_DEFS.lantern.fireRate, damage:1, pierce:0, bullets:1, twin:false, spread:0, slow:0, gateChargeMul:1 }
 };
+let deepDropMode = false;
 const save = { best:0, bestBy:{}, depthBy:{}, bestDaily:{ date:'', score:0 }, unlocked:['lantern'], vent:'lantern', muted:false, seen:[], stats:{ runs:0, kills:0, bestDepth:0 } };
 
 function loadSave(){
@@ -661,6 +747,17 @@ function drawGlow(rgb, x, y, radius, alpha){
 }
 
 /* ============================ AMBIENCE ============================ */
+// The run is a descent. Each stratum keeps the #04121F family, shifts its tint a little, and
+// changes the drifting motes (marine snow falls, vent embers rise). Zones blend into each other.
+const STRATA = [
+  { from:1,  name:'Twilight Shelf',  top:[4,18,31], bot:[10,37,64], kelp:'rgba(27,58,92,0.55)',  mote:'#8FD6EA', ring:'#57C7E8', core:'#BFF3FF', accent:'#8EECE2' },
+  { from:3,  name:'Midnight Trench', top:[3,12,27], bot:[7,26,55],  kelp:'rgba(26,52,90,0.55)',  mote:'#9CC9E6', ring:'#4FB8DA', core:'#C9EAFF', accent:'#86C6F2' },
+  { from:5,  name:'Thermal Vents',   top:[5,11,24], bot:[22,22,44], kelp:'rgba(74,48,66,0.55)',  mote:'#FF9A5C', ring:'#E88A5A', core:'#FFD9B0', accent:'#FFB27A', embers:true },
+  { from:8,  name:'Hadal Abyss',     top:[3,7,20],  bot:[13,16,45], kelp:'rgba(46,36,90,0.55)',  mote:'#B6A2F2', ring:'#8C78E8', core:'#E2D8FF', accent:'#B9A6FF' },
+  { from:12, name:'The Lightless',   top:[2,4,13],  bot:[8,10,32],  kelp:'rgba(30,32,72,0.55)',  mote:'#9DB6E8', ring:'#6E8CDC', core:'#D2E2FF', accent:'#9FB8FF' }
+];
+function stratumIdx(zone){ let i = 0; while (i < STRATA.length-1 && zone >= STRATA[i+1].from) i++; return i; }
+function biomeInfo(zone){ return STRATA[stratumIdx(zone)]; }
 function initAmbience(){
   state.ambience.length = 0;
   for (let i=0;i<46;i++){
@@ -676,30 +773,35 @@ function initAmbience(){
     });
   }
 }
+// Bubbles rise everywhere; motes fall as marine snow, except at the vents where they rise as embers.
 function updateAmbience(dt){
+  const embers = !!biomeInfo(state.zone).embers;
   for (let i=0;i<state.ambience.length;i++){
     const a = state.ambience[i];
-    a.y -= a.sp*dt;
+    const v = a.snow && !embers ? -0.3*a.sp : (a.snow ? 1.5*a.sp : a.sp);
+    a.y -= v*dt;
     a.x += Math.sin(state.time*0.5 + a.phase)*a.drift*dt;
     if (a.y < -10){ a.y = state.H+10; a.x = fx()*state.W; }
+    else if (a.y > state.H+10){ a.y = -10; a.x = fx()*state.W; }
   }
 }
 function drawAmbience(){
+  const bm = biomeInfo(state.zone);
   ctx.save();
   ctx.globalCompositeOperation = 'lighter';
   for (let i=0;i<state.ambience.length;i++){
     const a = state.ambience[i];
     if (a.snow){
-      ctx.globalAlpha = a.a*0.5;
-      ctx.fillStyle = '#8FD6EA';
-      ctx.beginPath(); ctx.arc(a.x,a.y,a.r*0.6,0,6.2832); ctx.fill();
+      ctx.globalAlpha = a.a*(bm.embers ? 0.55 + 0.35*Math.sin(state.time*6 + a.phase) : 0.5);
+      ctx.fillStyle = bm.mote;
+      ctx.beginPath(); ctx.arc(a.x,a.y,a.r*(bm.embers ? 0.5 : 0.6),0,6.2832); ctx.fill();
     } else {
       ctx.globalAlpha = a.a*0.35;
-      ctx.strokeStyle = '#57C7E8';
+      ctx.strokeStyle = bm.ring;
       ctx.lineWidth = 1;
       ctx.beginPath(); ctx.arc(a.x,a.y,a.r*2.4,0,6.2832); ctx.stroke();
       ctx.globalAlpha = a.a*0.6;
-      ctx.fillStyle = '#BFF3FF';
+      ctx.fillStyle = bm.core;
       ctx.beginPath(); ctx.arc(a.x,a.y,a.r,0,6.2832); ctx.fill();
     }
   }
@@ -710,18 +812,42 @@ function drawAmbience(){
 /* ============================ CANVAS / GEOMETRY ============================ */
 function laneX(i){ return state.W*(i+0.5)/CONFIG.LANES; }
 function laneW(){ return state.W/CONFIG.LANES; }
-let bgGrad = null, bgZone = 0;
+let bgGrad = null, bgZone = 0, floorGrad = null;
+// Colours sink a little within a stratum, towards the next one, so every zone is a bit deeper.
 function bgColors(zone){
-  const t = Math.min(0.85, (zone-1)*0.14);
-  const top = mixArr([4,18,31],[3,7,26], t);
-  const bot = mixArr([10,37,64],[18,20,74], t);
-  return ['rgb('+top.join(',')+')', 'rgb('+bot.join(',')+')'];
+  const i = stratumIdx(zone), st = STRATA[i], nx = STRATA[i+1];
+  const t = nx ? 0.6*(zone - st.from)/(nx.from - st.from) : clamp((zone - st.from)*0.08, 0, 0.6);
+  const top2 = nx ? nx.top : [1,2,8], bot2 = nx ? nx.bot : [5,6,22];
+  return [mixArr(st.top, top2, t), mixArr(st.bot, bot2, t)];
+}
+function bgGradient(c){
+  const g = ctx.createLinearGradient(0,0,0,state.H);
+  g.addColorStop(0,'rgb('+c[0].join(',')+')'); g.addColorStop(1,'rgb('+c[1].join(',')+')');
+  return g;
 }
 function buildBg(){
-  const c = bgColors(state.zone);
-  bgGrad = ctx.createLinearGradient(0,0,0,state.H);
-  bgGrad.addColorStop(0,c[0]); bgGrad.addColorStop(1,c[1]);
+  bgGrad = bgGradient(bgColors(state.zone));
   bgZone = state.zone;
+  floorGrad = ctx.createLinearGradient(0, state.reefY - state.playH*0.45, 0, state.H);
+  floorGrad.addColorStop(0, 'rgba(255,106,61,0)');
+  floorGrad.addColorStop(1, 'rgba(255,106,61,0.10)');
+}
+// Between zones the water blends from the old colours to the new ones (one gradient a frame, ~2.5 s).
+function drawBackdrop(W, H){
+  if (bgZone !== state.zone) buildBg();
+  let fill = bgGrad || '#04121F';
+  if (state.bgFrom && state.bgMix < 1){
+    const to = bgColors(state.zone), k = state.bgMix*state.bgMix*(3 - 2*state.bgMix);
+    fill = bgGradient([mixArr(state.bgFrom[0], to[0], k), mixArr(state.bgFrom[1], to[1], k)]);
+  }
+  ctx.fillStyle = fill;
+  ctx.fillRect(-20,-20,W+40,H+40);
+  if (biomeInfo(state.zone).embers){
+    ctx.globalAlpha = 0.75 + 0.25*Math.sin(state.time*0.9);
+    ctx.fillStyle = floorGrad;
+    ctx.fillRect(-20, state.reefY - state.playH*0.45, W+40, H);
+    ctx.globalAlpha = 1;
+  }
 }
 function rr(x,y,w,h,r){
   r = Math.min(r, w/2, h/2);
@@ -845,23 +971,31 @@ function resetRun(daily){
     state.seed = (Date.now() ^ (Math.random()*0xffffffff)) >>> 0;
   }
   state.rng = mulberry32(state.seed);
-  state.time = 0; state.playTime = 0; state.pearlsUsed = 0; state.zoneLog = [];
+  state.time = 0; state.playTime = 0; state.pearlsUsed = 0;
   state.mods = daily ? dailyMods() : [];
   state.vent = VENT_DEFS[save.vent] ? save.vent : 'lantern';
+  const deep = !daily && deepDropMode;
+  state.deepDrop = deep;
+  state.deepDrafts = deep ? CONFIG.DEEP_DRAFTS : 0;
+  state.zoneLog = [];
+  if (deep) for (let z=1;z<CONFIG.DEEP_ZONE;z++) state.zoneLog.push(0);
   state.gardenKills = 0; state.flood = false;
-  state.player = { lane:1, x:laneX(1), shells: mod('cracked') ? 3 : CONFIG.BASE_SHELLS };
+  state.player = { lane:1, x:laneX(1), shells: mod('cracked') ? 3 : CONFIG.BASE_SHELLS, stunUntil:0 };
   state.enemies.length = 0; state.bullets.length = 0; state.gates.length = 0;
-  state.particles.length = 0; state.sentries.length = 0; state.arcs.length = 0;
+  state.particles.length = 0; state.sentries.length = 0; state.arcs.length = 0; state.hazards.length = 0; state.pulses.length = 0; state.waves.length = 0; state.frostLv = 0;
+  state.arrivalT = 0; state.bossDark = 0; state.bgFrom = null; state.bgMix = 1;
   state.spawnQueue.length = 0; state.deathQueue.length = 0;
   state.nextId = 1;
   state.score = 0; state.kills = 0; state.gatesClaimed = 0; state.clones = 0; state.bossesKilled = 0;
-  state.zone = 1; state.tZone = 0; state.phase = 'waves';
-  state.waveTimer = 2.0; state.gateTimer = CONFIG.GATE_FIRST;
+  state.zone = deep ? CONFIG.DEEP_ZONE : 1; state.tZone = 0; state.phase = 'waves'; state.laneSince = 0; state.lastLane = 1;
+  state.waveTimer = 2.0; state.gateTimer = deep ? 3.5 : CONFIG.GATE_FIRST;
   state.lastWaveLanes.length = 0; state.boss = null; state.advanceTimer = 0; state.boons = {}; state.zoneLeaks = 0; state.dryOffers = 0; state.springPick = []; state.flareUsed = false;
   state.glow = 0; state.glowTier = 0; state.glowGraceUntil = 0; state.glowToastAt = -99;
-  state.pearls = mod('armed') ? ['storm','ink','frost'] : [null,null,null];
+  state.pearls = mod('armed') ? ['storm','ink','frost'] : (deep ? ['frost',null,null] : [null,null,null]);
   state.frostUntil = 0; state.thawUntil = 0; state.stormUntil = 0; state.stormLv = 1; state.pet = null; state.petCd = 0; state.petVolley = 0; state.sideAcc = 0; state.gateRetry = 0;
   state.pearlLv = [1,1,1];
+  // Deep Dive: start at Glow II (or the vent's cap) with a grace pause, renewed when the drafts end.
+  if (deep){ state.glow = Math.min(CONFIG.DEEP_GLOW, VENT_DEFS[state.vent].glowMax); state.glowTier = Math.floor(state.glow); state.glowGraceUntil = CONFIG.DEEP_GRACE; }
   computeLayout();
   state.volleyIndex = 0; state.fireCd = 0;
   state.shake = 0; state.laneFlash = [0,0,0]; state.dangerFlash = 0;
@@ -870,9 +1004,9 @@ function resetRun(daily){
   toastEl.innerHTML = '';
   recalcStats();
   buildBg();
-  state.banner = { text:'ZONE 1', t:1.8, max:1.8 };
+  state.banner = { text:'ZONE ' + state.zone, sub: biomeInfo(state.zone).name + ' · ' + state.zone*100 + ' m', t:2.0, max:2.0 };
   if (state.mods.length) toast('Daily · ' + state.mods.map(function(k){ return DAILY_MODS[k].name; }).join(' + '));
-  for (let i=0;i<state.pearls.length;i++) if (state.pearls[i]) triggerGuide('pearl:'+state.pearls[i], state.layout.trayCx[i], state.layout.trayCy);
+  for (let i=0;i<state.pearls.length;i++) if (state.pearls[i]) markSeen('pearl:' + state.pearls[i]);
 }
 function mod(k){ return state.mods.indexOf(k) >= 0; }
 function dailyMods(){
@@ -886,6 +1020,10 @@ function tideSpeed(){ return state.vent !== 'tidecaller' ? 1 : (state.flood ? 1.
 function startRun(daily){
   Audio_.ensure(); Audio_.resume();
   resetRun(daily);
+  if (state.deepDrafts > 0){
+    offerBoons();
+    return;
+  }
   state.screen = 'playing';
   showScreen('playing');
   last = performance.now();
@@ -906,7 +1044,6 @@ function recalcStats(){
   s.fireRate *= 1 + 0.2*boon('quick');
   s.damage *= 1 + 0.25*boon('keen');
   s.damage *= 1 + 0.08*boon('heart')*tier;
-  if (tier <= 1) s.damage *= 1 + [0,0.4,0.7][boon('ember')];
   s.pierce += boon('pierce');
 }
 function boon(k){ return state.boons[k] || 0; }
@@ -930,6 +1067,7 @@ function boonOk(k){
   if (boon(k) >= BOONS[k].max) return false;
   if (k === 'mend') return state.player.shells < CONFIG.BASE_SHELLS-1;
   if (k === 'bright') return glowCap() < CONFIG.GLOW_MAX;
+  if (k === 'prism') return state.vent === 'lantern' && glowCap() >= 4; // needs Full Bloom
   if (k === 'spring') return springTargets().length >= 2;
   if (k === 'cache') return state.pearls.indexOf(null) >= 0;
   return true;
@@ -952,12 +1090,14 @@ function pickOfTier(pool, tier){
 }
 function offerBoons(){
   const pool = Object.keys(BOONS).filter(function(k){ return boonOk(k) && !BOONS[k].rescue; });
-  const flawless = state.zoneLeaks === 0 && state.zone >= 2;
+  const isDeepDraft = state.deepDrafts > 0;
+  const flawless = !isDeepDraft && state.zoneLeaks === 0 && state.zone >= 2;
   const lost = CONFIG.BASE_SHELLS - state.player.shells;
   const luck = (flawless ? REWARD_LUCK.flawless : 0) + REWARD_LUCK.perZone*(state.zone-1) + REWARD_LUCK.pity*state.dryOffers + REWARD_LUCK.perShellLost*lost;
   const pick = [];
   let note = state.zone >= 2 ? 'Clear a zone without leaks for rarer rewards' : 'From zone 2 on, a zone without leaks makes rewards rarer';
-  if (flawless) note = 'Flawless zone: the tide favours you';
+  if (isDeepDraft) note = 'Deep Dive loadout · choose ' + state.deepDrafts + ' more before Zone ' + CONFIG.DEEP_ZONE;
+  else if (flawless) note = 'Flawless zone: the tide favours you';
   else if (lost > 0) note = 'Shells lost: the tide sends rarer rewards';
   else if (state.dryOffers) note = 'The tide is turning: rarer rewards are closer';
   const floor = REWARD_LUCK.floor[Math.min(lost, REWARD_LUCK.floor.length-1)];
@@ -972,6 +1112,8 @@ function offerBoons(){
   // The bot takes the rarest card, or Mend when it is offered.
   if (BOT){ const val = function(k){ return BOONS[k].rescue ? 9 : boonTier(k); };
     takeBoon(pick.reduce(function(a, k){ return val(k) > val(a) ? k : a; })); return; }
+  const bt = $('boonTitle');
+  if (bt) bt.textContent = isDeepDraft ? ('DEEP DIVE · BOON ' + (CONFIG.DEEP_DRAFTS + 1 - state.deepDrafts) + '/' + CONFIG.DEEP_DRAFTS) : 'ZONE CLEARED';
   $('boonSub').textContent = note;
   const list = $('boonList');
   list.innerHTML = '';
@@ -998,10 +1140,24 @@ function takeBoon(k){
   if (!BOT && state.screen !== 'boon') return; // a double tap must not skip a zone
   if (k === 'spring') state.springPick.forEach(function(j){ state.boons[j]++; });
   state.boons[k] = boon(k) + 1;
+  if (GUIDE_BY_ID['boon:' + k]) markSeen('boon:' + k);
   if (k === 'mend') state.player.shells = CONFIG.BASE_SHELLS;
   if (k === 'pocket'){ state.pearls.push(null); state.pearlLv.push(1); computeLayout(); }
   if (k === 'cache') for (let i=0;i<state.pearls.length;i++) if (!state.pearls[i]){ state.pearls[i] = pickPearlForGate(); state.pearlLv[i] = cacheLevel(); }
   recalcStats();
+  if (state.deepDrafts > 0){
+    state.deepDrafts--;
+    if (state.deepDrafts > 0){
+      offerBoons();
+      return;
+    }
+    state.screen = 'playing';
+    showScreen('playing');
+    last = performance.now();
+    state.glowGraceUntil = state.time + CONFIG.DEEP_GRACE;
+    state.banner = { text:'ZONE ' + state.zone, sub:'Deep Dive · ' + biomeInfo(state.zone).name + ' · ' + state.zone*100 + ' m', t:2.4, max:2.4 };
+    return;
+  }
   state.screen = 'playing';
   showScreen('playing');
   last = performance.now();
@@ -1095,10 +1251,11 @@ function gameOver(){
   renderBoons();
   $('ovBuild').innerHTML = hudBoonsEl.innerHTML;
   $('ovBuildSec').classList.toggle('hidden', !hudBoonsEl.innerHTML);
-  const lostTo = state.boss ? 'Lost to the ' + (state.boss.kind === 'angler' ? 'Angler King' : 'Maelstrom') : 'Overrun';
+  const bossNames = { maelstrom:'Maelstrom', angler:'Angler King', kraken:'Kraken', hive:'Brood Hive' };
+  const lostTo = state.boss ? 'Lost to the ' + (bossNames[state.boss.kind] || 'Boss') : 'Overrun';
   $('ovBestLbl').textContent = state.daily ? "Today's best" : 'Best with ' + VENT_DEFS[modeKey].name;
   $('ovNewBest').classList.toggle('hidden', !newBest);
-  $('ovSub').textContent = state.daily ? ('Daily '+todayStr() + (medal ? ' · ' + medal.name + ' medal' : '')) : lostTo + ' · ' + VENT_DEFS[state.vent].name;
+  $('ovSub').textContent = state.daily ? ('Daily '+todayStr() + (medal ? ' · ' + medal.name + ' medal' : '')) : lostTo + ' · ' + VENT_DEFS[state.vent].name + (state.deepDrop ? ' · Deep Dive' : '');
   shareText = 'Glowtide daily ' + todayStr() + ' · ' + state.mods.map(function(k){ return DAILY_MODS[k].name; }).join(' + ') +
     ' · zone ' + state.zone + ' · ' + state.score + (medal ? ' · ' + medal.name : '');
   $('btnShare').classList.toggle('hidden', !state.daily);
@@ -1116,6 +1273,8 @@ function gameOver(){
 }
 function nextZone(){
   state.zoneLog.push(state.zoneLeaks);
+  state.bgFrom = bgColors(state.zone); state.bgMix = 0;
+  const newStratum = stratumIdx(state.zone + 1) !== stratumIdx(state.zone);
   state.zone++;
   state.zoneLeaks = 0;
   state.flareUsed = false;
@@ -1126,7 +1285,8 @@ function nextZone(){
   state.gateTimer = 3;
   state.lastWaveLanes.length = 0;
   state.boss = null;
-  state.banner = { text:'ZONE '+state.zone, t:2.0, max:2.0 };
+  state.hazards.length = 0; state.pulses.length = 0;
+  state.banner = { text:'ZONE '+state.zone, sub: (newStratum ? 'Descending · ' : '') + biomeInfo(state.zone).name + ' · ' + state.zone*100 + ' m', t:newStratum ? 2.6 : 2.0, max:newStratum ? 2.6 : 2.0 };
   buildBg();
   Audio_.zoneClear();
 }
@@ -1144,8 +1304,10 @@ function newEnemy(type, lane, y, opts){
     speed: t.speed, behavior: t.behavior, glow: t.glow,
     dead:false, boss:false, cloneable: opts.clone!==false, processed:false,
     slowMul:1, slowUntil:0, curSlow:1, phase: state.rng()*6.28,
-    dashStarted:false, dashT:0, dashX0:0, dashX1:0, xoff:0
+    dashStarted:false, dashT:0, dashX0:0, dashX1:0, xoff:0,
+    glintT:0, pierceT:0, latchedGate:null, latchOff:0, seekCd:0.3, sparkT:0, dashDir:0
   };
+  if (type === 'leech') e.dashT = 1;
   if (type === 'darter' && !opts.instantDash) e.dashAt = state.topY + (0.3 + 0.3*state.rng())*state.playH;
   state.enemies.push(e);
   triggerGuide('enemy:'+type, e.x, e.y);
@@ -1168,6 +1330,7 @@ function spawnClone(src, gate){
   return e;
 }
 // The quadratic term outgrows boss rewards, so every run ends eventually.
+function bossHpMul(){ return (CONFIG.BOSS_HP_BASE + CONFIG.BOSS_HP_PER*(state.zone-1)) * (mod('heavy') ? 1.3 : 1); }
 function hpMul(){ const z = state.zone-1; return (1 + CONFIG.HP_SCALE*z + CONFIG.HP_SCALE_SQ*z*z) * (mod('heavy') ? 1.3 : 1); }
 function waveInterval(){ return Math.max(CONFIG.WAVE_INTERVAL_MIN, CONFIG.WAVE_INTERVAL - CONFIG.WAVE_INTERVAL_DEC*(state.zone-1)); }
 // Oyster bed: this many more gates, all of the extras pearl gates (Glow gates stay as common).
@@ -1188,11 +1351,14 @@ function pickLane(){
 function availableTypes(){
   const t = state.tZone, z = state.zone, out = [];
   out.push({ t:'drifter', w:3 });
-  if (t >= 15 || mod('krill')) out.push({ t:'krill', w: mod('krill') ? 6 : 2 });
-  if (t >= 30) out.push({ t:'darter', w:2 });
-  if (t >= 45 && !mod('krill')) out.push({ t:'bulwark', w:1 });
+  const D = CONFIG.ZONE_DURATION; // v4: unlock times scale with the zone length (were 15/30/45 of 60 s)
+  if (t >= 0.25*D || mod('krill')) out.push({ t:'krill', w: mod('krill') ? 6 : 2 });
+  if (t >= 0.5*D) out.push({ t:'darter', w:2 });
+  if (t >= 0.72*D && !mod('krill')) out.push({ t:'bulwark', w:1 });
   if (z >= 2) out.push({ t:'splitter', w:2 });
   if (z >= 2) out.push({ t:'shade', w:1.5 });
+  if (z >= 3) out.push({ t:'leech', w:1.6 });
+  if (z >= 4 && !mod('krill')) out.push({ t:'shellback', w:1 });
   return out;
 }
 function pickType(){
@@ -1206,17 +1372,21 @@ function waveSize(){ return Math.round((state.zone === 1 ? CONFIG.ZONE1_WAVE_MUL
 function scheduleWave(){
   const lane = pickLane();
   const count = waveSize();
-  let bulwarks = 0;
+  let bulwarks = 0, shellbacks = 0;
   for (let i=0;i<count;i++){
     let type = pickType();
     if (type === 'bulwark'){ if (bulwarks >= 1) type = 'drifter'; else bulwarks++; }
+    if (type === 'shellback'){ if (shellbacks >= 1) type = 'drifter'; else shellbacks++; }
     state.spawnQueue.push({ type:type, lane:lane, t:CONFIG.WAVE_WARN + i*CONFIG.WAVE_SPACING });
   }
   if (state.zone >= 2 && state.rng() < 0.30){
     let l2 = pickLane(); if (l2 === lane) l2 = (l2+1)%CONFIG.LANES;
     const half = Math.max(1, Math.floor(count/2));
+    let sb2 = 0;
     for (let i=0;i<half;i++){
-      state.spawnQueue.push({ type: pickType(), lane:l2, t: CONFIG.WAVE_WARN + 0.12 + i*CONFIG.WAVE_SPACING });
+      let t2 = pickType();
+      if (t2 === 'shellback'){ if (sb2 >= 1) t2 = 'drifter'; else sb2++; }
+      state.spawnQueue.push({ type: t2, lane:l2, t: CONFIG.WAVE_WARN + 0.12 + i*CONFIG.WAVE_SPACING });
     }
   }
 }
@@ -1248,16 +1418,54 @@ function spawnGate(){
   const noGlow = mod('blacktide') || state.vent === 'needle';
   const kind = (state.zone >= 2 || mod('rot')) && state.rng() < CONFIG.ROT_CHANCE*(mod('rot') ? 3 : 1) ? 'rot'
     : (noGlow || state.rng() < (CONFIG.GATE_PEARL_CHANCE + oysterExtra())/(1 + oysterExtra()) ? 'pearl' : 'glow');
+  const g = makeGate(lane, kind);
+  // Linked gates: from zone 2, on a calm board, some gates come as a tethered pair. Claim one and its
+  // twin shatters, so the pair is a choice: Glow or a pearl, or two different pearls (never a rotten one).
+  const rest = free.filter(function(l){ return l !== lane && crowd(l) === 0; });
+  let swimming = 0;
+  for (let i=0;i<state.enemies.length;i++) if (!state.enemies[i].dead && !state.enemies[i].boss) swimming++;
+  if (state.zone >= 2 && kind !== 'rot' && rest.length && free.length >= 2 && swimming <= CONFIG.TWIN_MAX_CROWD && state.rng() < CONFIG.TWIN_CHANCE){
+    const l2 = rest[Math.floor(state.rng()*rest.length)];
+    const k2 = kind === 'glow' || noGlow || state.rng() < 0.5 ? 'pearl' : 'glow';
+    const g2 = makeGate(l2, k2);
+    if (g2.pearl && g2.pearl === g.pearl){ const alt = PEARL_KEYS.filter(function(k){ return k !== g.pearl && (k !== 'mend' || state.player.shells < CONFIG.BASE_SHELLS); }); g2.pearl = alt[Math.floor(state.rng()*alt.length)]; }
+    g.twin = g2; g2.twin = g;
+    state.gateTimer += CONFIG.TWIN_DELAY*gateInterval();
+    triggerGuide('gate:twin', (g.x + g2.x)/2, g.y);
+  }
+}
+function makeGate(lane, kind){
   const x = laneX(lane), y = state.topY + CONFIG.GATE_H*0.5;
-  state.gates.push({
+  const g = {
     id: state.nextId++, lane: lane, x: x, y: y,
     kind: kind,
     pearl: kind === 'pearl' ? pickPearlForGate() : null,
     pack: kind === 'rot' ? rotPack() : null,
     charge: 0, needed: CONFIG.GATE_CHARGE_BASE + CONFIG.GATE_CHARGE_PER_ZONE*state.zone,
-    clones: 0, age: 0, eaten: 0, dead: false
-  });
+    clones: 0, age: 0, eaten: 0, dead: false, leeched: false, twin: null
+  };
+  state.gates.push(g);
   triggerGuide('gate:'+kind, x, y);
+  return g;
+}
+// A linked gate's twin while both are still on the board.
+function twinOf(g){ return g.twin && !g.twin.dead && state.gates.indexOf(g.twin) >= 0 ? g.twin : null; }
+// Claiming one linked gate shatters the other: sparks along the tether, no clones, no leak.
+function shatterTwin(g){
+  const t = twinOf(g);
+  g.twin = null;
+  if (!t) return;
+  t.twin = null; t.dead = true;
+  state.gates.splice(state.gates.indexOf(t), 1);
+  const n = 14;
+  for (let k=0;k<=n;k++){
+    const u = k/n, x = lerp(g.x, t.x, u), y = lerp(g.y, t.y, u);
+    spawnSpark(x, y, (fx()-0.5)*160, (fx()-0.7)*160, 0.35 + fx()*0.3, k % 3 ? gateRgb(t) : '143,247,232', 1.4 + fx()*1.6);
+  }
+  spawnBurst(t.x, t.y, gateRgb(t), 22, 150);
+  state.ripples.push({ x:t.x, y:t.y, t:0.45, max:0.45, rgb:gateRgb(t), r:laneW()*0.45 });
+  Audio_.tone(1320, 0.10, 'triangle', 0.05, 520);
+  Audio_.noise(0.18, 0.08, 3200, 900);
 }
 // Rotten gates show the creatures caged inside; claiming one sets them free.
 function rotPack(){
@@ -1267,43 +1475,99 @@ function rotPack(){
 }
 // Ripeness 1-3 grows with a gate's age; each creature passing through eats one level.
 function gateStage(g){
-  if (g.kind === 'rot') return 1;
+  if (g.kind === 'rot' || g.kind === 'sac') return 1;
   return Math.max(1, 1 + Math.min(2, Math.floor(g.age/(CONFIG.RIPE_TIME*(mod('brood') ? 0.5 : 1)))) - g.eaten);
 }
 
 /* ============================ BOSSES ============================ */
+const BOSS_ORDER = ['maelstrom','angler','kraken','hive'];
+const BOSS_NAMES = { maelstrom:'Maelstrom', angler:'Angler King', kraken:'Kraken', hive:'Brood Hive' };
+const BOSS_LINES = { maelstrom:'Shoot the gold core', angler:'Break the falling orb', kraken:'Watch the tentacles', hive:'Pop the egg sacs' };
+// v4: the zone timer running out starts the final wave instead of sweeping the lanes. No new waves or
+// gates; whatever is queued or swimming must still be fought. Open gates keep drifting and ripening, and
+// Glow and the Hatchling hold (they only tick while phase is 'waves').
+function startClearing(){
+  state.phase = 'clearing';
+  toast('Final wave · clear the enemies', '#B98CFF', true);
+  triggerGuide('boss:arena4', state.W/2, state.topY + 60);
+}
+function waterClear(){
+  if (state.spawnQueue.length) return false;
+  for (let i=0;i<state.enemies.length;i++) if (!state.enemies[i].dead && !state.enemies[i].boss) return false;
+  return true;
+}
+// Boss arrival beat once the water is clear: it darkens and the reef trembles.
+function startArrival(){
+  state.phase = 'arrival';
+  state.arrivalT = CONFIG.ARRIVAL_TIME;
+  const kind = BOSS_ORDER[(state.zone - 1) % 4];
+  state.banner = { text:BOSS_NAMES[kind].toUpperCase(), sub:BOSS_LINES[kind], t:CONFIG.ARRIVAL_TIME + 0.4, max:CONFIG.ARRIVAL_TIME + 0.4, boss:true };
+  Audio_.noise(1.6, 0.16, 160, 40);
+  Audio_.tone(55, 1.8, 'sine', 0.12, 38);
+}
+// How many times this boss came round already (0 for zones 1-4), and the matching tightening factor.
+function bossCycle(){ return Math.floor((state.zone - 1)/4); }
+function bossTight(){ return Math.max(0.72, 1 - CONFIG.BOSS_CYCLE_TIGHTEN*bossCycle()); }
+// The player sat in one lane long enough for the Kraken and Hive to punish it.
+function camping(){ return state.time - state.laneSince >= CONFIG.CAMP_TIME; }
+function addHazard(kind, lane, warn, dur){
+  state.hazards.push({ kind:kind, lane:lane, warn:warn, maxWarn:warn, active:0, maxActive:dur, retract:0, hit:false });
+}
 function startBoss(){
   state.phase = 'boss';
   Audio_.roar();
-  if (state.zone % 2 === 1){
-    const hm = hpMul();
-    const boss = { kind:'maelstrom', segments:[], spawnT:1.2, dead:false };
+  const hm = bossHpMul();
+  const kind = BOSS_ORDER[(state.zone - 1) % 4];
+  if (kind === 'maelstrom'){
+    const boss = { kind:'maelstrom', segments:[], spawnT:1.2, broken:0, dead:false, open:1, rotT:0, currentT:3, current:null };
     for (let l=0;l<CONFIG.LANES;l++){
       const hp = Math.max(1, Math.round(CONFIG.MAELSTROM_HP*hm));
       const e = {
         id: state.nextId++, type:'maelstrom', lane:l, x:laneX(l), y:state.topY+40, prevY:state.topY+40,
         r: 34, hp:hp, maxHp:hp, leak:0, score:0, speed:CONFIG.MAELSTROM_SPEED, behavior:'boss',
         glow:'121,40,202', dead:false, boss:true, cloneable:false, processed:false, phase:l*2,
-        slowMul:1, slowUntil:0, seg:true
+        slowMul:1, slowUntil:0, seg:true, spin:0, openK: l === 1 ? 1 : 0
       };
       state.enemies.push(e);
       boss.segments.push(e);
     }
+    boss.rotT = coreRotate(boss);
     state.boss = boss;
-    triggerGuide('boss:maelstrom', laneX(1), state.topY+40);
-  } else {
-    const hm = hpMul();
+    triggerGuide('boss:maelstrom4', laneX(1), state.topY+40);
+  } else if (kind === 'angler'){
     const hp = Math.max(1, Math.round(CONFIG.ANGLER_HP*hm));
     const lane = Math.floor(state.rng()*CONFIG.LANES);
     const e = {
       id: state.nextId++, type:'anglerking', lane:lane, x:laneX(lane), y:state.topY+30, prevY:state.topY+30,
       r: 38, hp:hp, maxHp:hp, leak:0, score:0, speed:CONFIG.ANGLER_SPEED, behavior:'boss',
       glow:'150,50,210', dead:false, boss:true, cloneable:false, processed:false, phase:0,
-      slowMul:1, slowUntil:0, kb:0.75, spawnT:1.0, moveT:2.5, telegraph:0, targetLane:lane, lureFlash:0
+      slowMul:1, slowUntil:0, kb:0.75, spawnT:2.0, orbT:1.6, dropT:0, dropLanes:[], rage:false, stagger:0, dim:0
     };
     state.enemies.push(e);
     state.boss = { kind:'angler', ref:e, dead:false };
-    triggerGuide('boss:angler', e.x, e.y);
+    triggerGuide('boss:angler4', e.x, e.y);
+  } else if (kind === 'kraken'){
+    const hp = Math.max(1, Math.round(CONFIG.KRAKEN_HP*hm));
+    const e = {
+      id: state.nextId++, type:'kraken', lane:1, x:laneX(1), y:state.topY+38, prevY:state.topY+38,
+      r: 44, hp:hp, maxHp:hp, leak:0, score:0, speed:CONFIG.KRAKEN_SPEED, behavior:'boss',
+      glow:'190,60,170', dead:false, boss:true, cloneable:false, processed:false, phase:0,
+      slowMul:1, slowUntil:0, kb:0.75, slamT:1.4, spawnT:3.5, moveT:CONFIG.KRAKEN_MOVE, rage:false
+    };
+    state.enemies.push(e);
+    state.boss = { kind:'kraken', ref:e, dead:false };
+    triggerGuide('boss:kraken', e.x, e.y);
+  } else {
+    const hp = Math.max(1, Math.round(CONFIG.HIVE_HP*hm));
+    const e = {
+      id: state.nextId++, type:'broodhive', lane:1, x:laneX(1), y:state.topY+40, prevY:state.topY+40,
+      r: 44, hp:hp, maxHp:hp, leak:0, score:0, speed:CONFIG.HIVE_SPEED, behavior:'boss',
+      glow:'170,70,230', dead:false, boss:true, cloneable:false, processed:false, phase:0,
+      slowMul:1, slowUntil:0, kb:0.75, sacT:1.2, spitT:2.5, rage:false, stagger:0
+    };
+    state.enemies.push(e);
+    state.boss = { kind:'hive', ref:e, dead:false };
+    triggerGuide('boss:hive', e.x, e.y);
   }
   bossbarEl.classList.remove('hidden');
 }
@@ -1324,48 +1588,416 @@ function onBossDefeated(){
   state.bossesKilled++;
   state.score += 1000*state.zone;
   state.boss = null;
+  state.hazards.length = 0;
+  state.pulses.length = 0;
+  for (let i=state.enemies.length-1;i>=0;i--){
+    const o = state.enemies[i];
+    if (o.type !== 'lanternorb') continue;
+    o.dead = true; o.processed = true;
+    state.enemies.splice(i,1);
+    spawnBurst(o.x, o.y, '255,170,90', 12, 110);
+  }
+  for (let i=state.gates.length-1;i>=0;i--){
+    const g = state.gates[i];
+    if (g.kind === 'sac'){ spawnBurst(g.x, g.y, '255,120,200', 14, 110); state.gates.splice(i,1); }
+  }
   state.advanceTimer = 1.6;
   bossbarEl.classList.add('hidden');
   Audio_.zoneClear();
   state.banner = { text:'CLEARED', t:1.4, max:1.4 };
 }
+// One knockback per quarter of health lost: the boss is shoved back up the lanes.
+function bossKnockback(e, push, rgb){
+  if (e.hp <= e.kb*e.maxHp && e.maxHp > 0){
+    e.y = Math.max(state.topY + 26, e.y - push*state.playH);
+    e.kb -= 0.25;
+    spawnBurst(e.x, e.y, rgb, 14, 110);
+    state.shake = Math.max(state.shake, 6);
+  }
+}
 function updateBoss(dt){
   const b = state.boss;
   if (!b) return;
   if (b.kind === 'maelstrom'){
+    // Rotating Open Core: one head opens its golden core (full damage), the others hide in armoured
+    // current shells. Each broken head winds the rest up: faster rotation, krill and currents.
+    const enr = Math.pow(CONFIG.CORE_ENRAGE, b.broken), late = state.zone >= 5;
     b.spawnT -= dt;
     if (b.spawnT <= 0){
-      b.spawnT = 3;
+      b.spawnT = 3*enr;
       for (let i=0;i<b.segments.length;i++){
         const s = b.segments[i];
         if (s.dead) continue;
-        for (let k=0;k<2;k++) newEnemy('krill', s.lane, state.topY-8-k*8);
+        for (let k=0;k<2 + Math.min(2, bossCycle());k++) newEnemy('krill', s.lane, state.topY-8-k*8);
       }
     }
-  } else {
+    let alive = 0;
+    for (let i=0;i<b.segments.length;i++) if (!b.segments[i].dead) alive++;
+    if (alive > 1){
+      b.rotT -= dt;
+      if (b.rotT <= 0){
+        b.open = nextCore(b);
+        b.rotT = coreRotate(b);
+        const o = b.segments[b.open];
+        spawnBurst(o.x, o.y, '255,205,90', 16, 130);
+        state.ripples.push({ x:o.x, y:o.y, t:0.45, max:0.45, rgb:'255,205,90', r:o.r*1.8 });
+        Audio_.tone(660, 0.18, 'triangle', 0.05, 990);
+      }
+    }
+    for (let i=0;i<b.segments.length;i++){
+      const s = b.segments[i], open = i === b.open;
+      if (s.spin > 0) s.spin = Math.max(0, s.spin - dt);
+      s.openK += ((open ? 1 : 0) - s.openK)*(1 - Math.exp(-dt*8));
+      s.rot = (s.rot || 0) + dt*(open ? 2.4 : 1.2)*(1 + 0.45*b.broken + 1.8*s.spin + (alive === 1 ? 1.2 : 0));
+      s.speed = CONFIG.MAELSTROM_SPEED*(open ? CONFIG.CORE_OPEN_SPEED : CONFIG.CORE_SHELL_SPEED);
+      s.glow = open ? '255,190,80' : '90,60,190';
+    }
+    // Z5+: Cross-Lane Current. Ribbons and arrows preview the sweep, then the creatures drift a lane over.
+    if (late){
+      const c = b.current;
+      if (!c){
+        b.currentT -= dt;
+        if (b.currentT <= 0){
+          b.currentT = CONFIG.CURRENT_INT*enr*bossTight();
+          let lft = 0, rgt = 0;
+          for (let i=0;i<state.enemies.length;i++){ const e = state.enemies[i]; if (e.dead || e.boss) continue; if (e.lane > 0) lft++; if (e.lane < CONFIG.LANES-1) rgt++; }
+          b.current = { dir: rgt > lft ? 1 : (lft > rgt ? -1 : (state.rng() < 0.5 ? -1 : 1)), warn:CONFIG.CURRENT_WARN, t:0 };
+          Audio_.tone(330, CONFIG.CURRENT_WARN, 'sine', 0.05, 520);
+        }
+      } else if (c.warn > 0){
+        c.warn -= dt;
+        if (c.warn <= 0){ c.warn = 0; sweepCurrent(c.dir); }
+      } else {
+        c.t += dt;
+        if (c.t >= CONFIG.CURRENT_DUR) b.current = null;
+      }
+    }
+  } else if (b.kind === 'angler'){
     const e = b.ref;
     if (e.dead){ return; }
-    e.spawnT -= dt;
-    if (e.spawnT <= 0){ e.spawnT = 2.5; const d = newEnemy('darter', e.lane, state.topY-10); d.speed = ENEMY_TYPES.darter.speed; }
-    e.moveT -= dt;
-    if (e.moveT <= 0 && e.telegraph <= 0){
-      e.moveT = 4;
-      e.targetLane = neighborLane(e.lane);
-      e.telegraph = 0.8;
-      e.lureFlash = 0.8;
+    const rage = e.hp < e.maxHp*0.5;
+    if (rage && !e.rage){
+      e.rage = true;
+      e.orbT = Math.min(e.orbT, 1.0);
+      e.glow = '255,60,90';
+      toast('Angler rages · faster orbs' + (bossCycle() >= 1 ? ', 2 at once' : ''), '#FF4F7A');
+      spawnBurst(e.x, e.y, '255,46,99', 24, 160);
+      state.ripples.push({ x:e.x, y:e.y, t:0.6, max:0.6, rgb:'255,46,99', r:e.r*2.4 });
     }
-    if (e.telegraph > 0){
-      e.telegraph -= dt;
-      if (e.telegraph <= 0){
-        e.lane = e.targetLane;
+    e.spawnT -= dt;
+    if (e.spawnT <= 0){ e.spawnT = rage ? 3.4 : 4.2; const d = newEnemy('darter', e.lane, state.topY-10); d.speed = ENEMY_TYPES.darter.speed; }
+    if (e.stagger > 0) e.stagger = Math.max(0, e.stagger - dt);
+    let orbs = 0;
+    for (let i=0;i<state.enemies.length;i++) if (state.enemies[i].type === 'lanternorb' && !state.enemies[i].dead) orbs++;
+    // Descending Lantern Orb: the King glides over a lane, its lure swells and dips, then the orb sinks.
+    if (e.dropT > 0){
+      e.dropT -= dt;
+      if (e.dropT <= 0){ e.dropT = 0; for (let i=0;i<e.dropLanes.length;i++) launchOrb(e, e.dropLanes[i], i); orbs = 1; }
+    } else if (!orbs){
+      e.orbT -= dt;
+      if (e.orbT <= 0){
+        const pl = state.player.lane, main = state.rng() < 0.7 ? pl : neighborLane(pl);
+        e.dropLanes = [main];
+        // Abyssal Hunt from zone 6: a second orb in another lane, a beat behind (pop one, dodge the other).
+        if (rage && bossCycle() >= 1){ const rest = [0,1,2].filter(function(l){ return l !== main; }); e.dropLanes.push(rest[Math.floor(state.rng()*rest.length)]); }
+        e.lane = main;
+        e.dropT = CONFIG.ORB_DROP;
+        e.orbT = CONFIG.ORB_INT[rage ? 1 : 0]*bossTight();
+        Audio_.tone(880, 0.5, 'sine', 0.05, 1320);
       }
     }
-    if (e.lureFlash > 0) e.lureFlash -= dt;
-    if (e.hp <= e.kb*e.maxHp && e.maxHp > 0){
-      e.y -= 0.08*state.playH;
-      e.kb -= 0.25;
-      spawnBurst(e.x, e.y, '121,40,202', 10, 90);
-      state.shake = Math.max(state.shake, 6);
+    e.dim += ((e.dropT > 0 || orbs ? 1 : 0) - e.dim)*(1 - Math.exp(-dt*4));
+    bossKnockback(e, 0.08, '121,40,202');
+  } else if (b.kind === 'kraken'){
+    const e = b.ref;
+    if (e.dead) return;
+    const rage = e.hp < e.maxHp*0.5;
+    if (rage && !e.rage){
+      e.rage = true;
+      e.slamT = Math.min(e.slamT, 1.0);
+      e.glow = '255,46,120';
+      toast('Kraken rages · 2 lanes at once', '#FF7AA8');
+      spawnBurst(e.x, e.y, '255,46,99', 24, 160);
+      state.ripples.push({ x:e.x, y:e.y, t:0.6, max:0.6, rgb:'255,46,120', r:e.r*2.4 });
+    }
+    // Raging: crimson embers drift off the mantle the whole time.
+    if (e.rage){
+      e.emberAcc = (e.emberAcc || 0) + dt*(reduceMotion ? 8 : 20);
+      while (e.emberAcc >= 1){
+        e.emberAcc--;
+        const a = fx()*6.2832, rr = e.r*(0.3 + 0.6*fx());
+        spawnSpark(e.x + Math.cos(a)*rr, e.y - e.r*0.45 + Math.sin(a)*rr*0.8, (fx()-0.5)*40, -60 - fx()*70, 0.6 + fx()*0.5, fx() < 0.5 ? '255,60,90' : '255,150,110', 1.3 + fx()*1.6);
+      }
+    }
+    if (!state.hazards.length){
+      e.slamT -= dt;
+      if (e.slamT <= 0){
+        const ph = rage ? 1 : 0, warn = CONFIG.KRAKEN_SLAM_WARN[ph]*Math.max(0.85, bossTight());
+        e.slamT = CONFIG.KRAKEN_SLAM_INT[ph]*bossTight();
+        const lanes = [camping() || state.rng() < 0.75 ? state.player.lane : Math.floor(state.rng()*CONFIG.LANES)];
+        // Raging: a second lane, always leaving one lane safe.
+        if (rage) lanes.push((lanes[0] + 1 + Math.floor(state.rng()*(CONFIG.LANES-1))) % CONFIG.LANES);
+        for (let i=0;i<lanes.length;i++) state.hazards.push({ kind:'slam', lane:lanes[i], warn:warn, maxWarn:warn, active:0, maxActive:CONFIG.KRAKEN_SLAM_DUR, retract:0, hit:false });
+        Audio_.tone(70, warn, 'sawtooth', 0.06, 140);
+      }
+    }
+    e.moveT -= dt;
+    if (e.moveT <= 0 && !state.hazards.length){ e.moveT = CONFIG.KRAKEN_MOVE; e.lane = neighborLane(e.lane); }
+    e.spawnT -= dt;
+    if (e.spawnT <= 0){
+      e.spawnT = (rage ? 3.4 : 4.4)*bossTight();
+      const sl = neighborLane(e.lane);
+      for (let k=0;k<2;k++) newEnemy('krill', sl, state.topY - 8 - k*8);
+    }
+    bossKnockback(e, 0.07, '255,46,99');
+  } else if (b.kind === 'hive'){
+    const e = b.ref;
+    if (e.dead) return;
+    const rage = e.hp < e.maxHp*0.5;
+    if (rage && !e.rage){ e.rage = true; e.sacT = Math.min(e.sacT, 0.8); e.glow = '230,60,170'; toast('Hive rages · faster egg sacs', '#FF7AA8'); }
+    e.sacT -= dt;
+    if (e.sacT <= 0){
+      e.sacT = CONFIG.SAC_INT[rage ? 1 : 0]*bossTight();
+      extrudeSac(e, rage);
+    }
+    e.spitT -= dt;
+    if (e.spitT <= 0){
+      e.spitT = (rage ? 2.8 : 3.6)*bossTight();
+      const sl = camping() ? state.player.lane : Math.floor(state.rng()*CONFIG.LANES);
+      for (let k=0;k<2;k++){ const kr = newEnemy('krill', sl, e.y + e.r*0.6 - k*10, { clone:false }); kr.xoff = (k ? 1 : -1)*laneW()*0.15; }
+    }
+    if (e.stagger > 0) e.stagger -= dt;
+    // Shock pulses race up the cord; the Hive is hit when one arrives.
+    for (let i=state.pulses.length-1;i>=0;i--){
+      const p = state.pulses[i];
+      p.t += dt;
+      if (p.t < p.max) continue;
+      state.pulses.splice(i,1);
+      damageEnemy(e, Math.max(1, Math.round(e.maxHp*CONFIG.SAC_STAGGER)));
+      e.y = Math.max(state.topY + 26, e.y - 0.035*state.playH);
+      e.stagger = 0.6;
+      spawnBurst(e.x, e.y, '255,160,230', 26, 170);
+      state.ripples.push({ x:e.x, y:e.y, t:0.5, max:0.5, rgb:'255,160,230', r:e.r*2.2 });
+      if (!reduceMotion) state.shake = Math.max(state.shake, 8);
+      toast('Hive stunned', '#FF9AD8');
+      Audio_.tone(180, 0.3, 'sine', 0.12, 70);
+    }
+    bossKnockback(e, 0.04, '182,107,255');
+  }
+}
+// Maelstrom: the next living head in turn to open its core, and how long a core stays open.
+function nextCore(b){
+  for (let k=1;k<=b.segments.length;k++){ const j = (b.open + k) % b.segments.length; if (!b.segments[j].dead) return j; }
+  return b.open;
+}
+function coreRotate(b){ return CONFIG.CORE_ROTATE[state.zone >= 5 ? 1 : 0]*Math.pow(CONFIG.CORE_ENRAGE, b.broken)*bossTight(); }
+// Damage factor for a Maelstrom head: the open core takes more, the armoured shells much less.
+function coreMul(e){
+  const b = state.boss;
+  if (!b || b.kind !== 'maelstrom') return 1;
+  return b.segments[b.open] === e ? CONFIG.CORE_OPEN_DMG : CONFIG.CORE_SHELL_DMG;
+}
+// Cross-Lane Current: every creature (not latched Leeches or mid-dash Darters) drifts one lane over.
+function sweepCurrent(dir){
+  for (let i=0;i<state.enemies.length;i++){
+    const e = state.enemies[i];
+    if (e.dead || e.boss || e.latchedGate || e.behavior === 'leech' || e.behavior === 'orb') continue;
+    if (e.behavior === 'dash' && e.dashStarted && e.dashT < 0.4) continue;
+    const nl = e.lane + dir;
+    if (nl < 0 || nl >= CONFIG.LANES) continue;
+    e.shiftFrom = e.x; e.shiftT = 0.4; e.lane = nl;
+  }
+  for (let k=0;k<18;k++){
+    const y = state.topY + state.playH*(0.2 + 0.65*fx());
+    spawnSpark(dir > 0 ? 0 : state.W, y, dir*(260 + fx()*200), (fx()-0.5)*30, 0.5 + fx()*0.3, k % 2 ? '79,240,200' : '255,215,106', 1.5 + fx()*1.5);
+  }
+  Audio_.noise(0.45, 0.08, 1400, 300);
+}
+// Angler King: a Lantern Orb lets go of the lure and sinks down its lane towards the reef.
+function launchOrb(a, lane, idx){
+  const hp = Math.max(1, Math.round(CONFIG.ORB_HP*bossHpMul()));
+  const y0 = a.y + a.r*0.9, T = CONFIG.ORB_DESCENT[a.rage ? 1 : 0]*bossTight();
+  state.enemies.push({
+    id: state.nextId++, type:'lanternorb', lane:lane, x:a.x, y:y0, prevY:y0, y0:y0, r:15, hp:hp, maxHp:hp, leak:0, score:150,
+    speed: Math.max(0.05, (state.reefY - y0)/state.playH/T), behavior:'orb', glow:'255,120,60',
+    dead:false, boss:false, cloneable:false, processed:false, phase:0, slowMul:1, slowUntil:0, curSlow:1,
+    hold: idx ? 1.1 : 0, xoff:0, stunUntil:0
+  });
+  spawnBurst(a.x, y0, '255,170,90', 10, 90);
+  Audio_.tone(520, 0.3, 'sine', 0.05, 260);
+}
+function anglerKing(){ const b = state.boss; return b && b.kind === 'angler' && !b.ref.dead ? b.ref : null; }
+// Popped in time: the orb bursts and the shock recoils into the King.
+function popOrb(o){
+  state.score += o.score;
+  spawnBurst(o.x, o.y, '255,215,106', 26, 200);
+  spawnBurst(o.x, o.y, '255,90,60', 14, 150);
+  state.ripples.push({ x:o.x, y:o.y, t:0.45, max:0.45, rgb:'255,215,106', r:54 });
+  if (!reduceMotion) state.shake = Math.max(state.shake, 6);
+  Audio_.claim();
+  const a = anglerKing();
+  if (!a) return;
+  state.arcs.push({ ax:o.x, ay:o.y, bx:a.x, by:a.y, t:0.35, max:0.35, col:'255,200,90' });
+  damageEnemy(a, Math.max(1, Math.round(a.maxHp*CONFIG.ORB_RECOIL)));
+  a.y = Math.max(state.topY + 26, a.y - 0.04*state.playH);
+  a.stagger = 0.6;
+  spawnBurst(a.x, a.y, '255,200,90', 20, 160);
+  state.ripples.push({ x:a.x, y:a.y, t:0.5, max:0.5, rgb:'255,200,90', r:a.r*2 });
+  Audio_.tone(180, 0.3, 'sine', 0.12, 70);
+}
+// Reached the reef: it detonates at the lane bottom. It catches you in that lane, crushes and scatters
+// creatures near the blast, and shakes two fast darters loose from the King's flanks either way.
+function detonateOrb(o){
+  o.dead = true; o.processed = true;
+  const i = state.enemies.indexOf(o);
+  if (i >= 0) state.enemies.splice(i,1);
+  const x = laneX(o.lane), y = state.reefY - 6;
+  spawnBurst(x, y, '255,90,60', 26, 200);
+  spawnBurst(x, y, '255,215,106', 16, 160);
+  state.ripples.push({ x:x, y:y, t:0.6, max:0.6, rgb:'255,120,60', r:laneW()*0.85 });
+  state.laneFlash[o.lane] = 1;
+  if (!reduceMotion) state.shake = Math.max(state.shake, 10);
+  Audio_.noise(0.4, 0.2, 260, 50);
+  Audio_.tone(90, 0.4, 'sine', 0.1, 50);
+  for (let k=0;k<state.enemies.length;k++){
+    const e = state.enemies[k];
+    if (e.dead || e.boss || e.lane !== o.lane || e.y < state.reefY - 0.3*state.playH) continue;
+    damageEnemy(e, CONFIG.ORB_CRUSH*hpMul());
+    e.y -= 0.05*state.playH; e.latchedGate = null;
+  }
+  const a = anglerKing();
+  if (a){
+    const flanks = [o.lane - 1, o.lane + 1].filter(function(l){ return l >= 0 && l < CONFIG.LANES; });
+    for (let k=0;k<2;k++){
+      const d = newEnemy('darter', flanks[k % flanks.length], a.y + a.r*0.3 - k*18, { clone:false });
+      d.dashAt = a.y + 0.22*state.playH; // dashes early: it comes in from the flank
+    }
+  }
+  if (state.player.lane === o.lane) bossHitPlayer('Lantern blast · stunned', CONFIG.ORB_STUN, o.lane);
+}
+// A boss strike that lands on you: a shell and a short stun.
+function bossHitPlayer(msg, stun, lane){
+  state.player.shells -= 1;
+  state.player.stunUntil = state.time + stun;
+  state.zoneLeaks++;
+  state.laneFlash[lane] = 1;
+  state.dangerFlash = 1;
+  if (state.pet) state.pet.until -= CONFIG.PET_LEAK_COST;
+  if (!reduceMotion) state.shake = Math.max(state.shake, 12);
+  state.ripples.push({ x:state.player.x, y:state.reefY, t:0.55, max:0.55, rgb:'255,46,99', r:60 });
+  spawnBurst(state.player.x, state.reefY, '255,46,99', 18, 160);
+  if (!BOT && !reduceMotion) try { if (navigator.vibrate) navigator.vibrate(60); } catch(err){}
+  Audio_.leak();
+  toast(msg, '#FF2E63');
+  if (state.player.shells <= 0){ state.player.shells = 0; gameOver(); return; }
+  if (state.player.shells <= 2 && !state.flareUsed) reefFlare();
+}
+// Brood Hive: an egg sac slides out on a cord to a resting spot in a lane and hatches a swarm unless popped.
+function extrudeSac(hive, rage){
+  const used = [false,false,false];
+  let n = 0;
+  for (let i=0;i<state.gates.length;i++) if (state.gates[i].kind === 'sac'){ used[state.gates[i].lane] = true; n++; }
+  if (n >= 2) return;
+  const free = [];
+  for (let l=0;l<CONFIG.LANES;l++) if (!used[l]) free.push(l);
+  const away = free.filter(function(l){ return l !== state.player.lane; });
+  const pool = camping() && away.length ? away : free;
+  const lane = pool[Math.floor(state.rng()*pool.length)];
+  const hatchT = CONFIG.SAC_HATCH[rage ? 1 : 0]*Math.max(0.85, bossTight());
+  const y0 = hive.y + hive.r*0.4;
+  state.gates.push({
+    id: state.nextId++, lane:lane, x:hive.x, y:y0, x0:hive.x, y0:y0,
+    restY: state.topY + state.playH*(0.32 + 0.12*state.rng()),
+    kind:'sac', hostile:true, pearl:null, pack:null,
+    charge:0, needed: Math.max(1, Math.round(CONFIG.SAC_HP*hpMul())),
+    clones:0, age:0, eaten:0, dead:false, leeched:false, hatch:hatchT, hatchMax:hatchT, rage:rage
+  });
+  spawnBurst(hive.x, y0, '255,120,200', 10, 80);
+  // Brood guards swim out ahead of the sac: clear them or race for the sac, not both.
+  const guards = rage ? ['drifter','drifter','splitter'] : ['drifter','drifter'];
+  for (let k=0;k<guards.length;k++){
+    const gd = newEnemy(guards[k], lane, state.topY + state.playH*0.3 - k*26, { clone:false });
+    gd.xoff = (k%2 ? 1 : -1)*laneW()*0.12;
+  }
+  Audio_.tone(240, 0.25, 'sine', 0.06, 120);
+}
+function updateSac(g, dt){
+  g.age += dt;
+  const k = clamp(g.age/0.8, 0, 1), ease = 1 - (1-k)*(1-k)*(1-k);
+  g.x = lerp(g.x0, laneX(g.lane), ease);
+  g.y = lerp(g.y0, g.restY, ease) + Math.sin(state.time*2 + g.id)*3*ease;
+  if (!(state.frostUntil > state.time)) g.hatch -= dt; // frost stalls the brood too
+  return g.hatch <= 0;
+}
+function hatchSac(g){
+  spawnKrillCluster(g.lane, g.y + 10);
+  for (let k=0;k<2;k++){ const d = newEnemy('drifter', g.lane, g.y + 4 - k*22, { clone:false }); d.xoff = (k ? 1 : -1)*laneW()*0.15; }
+  if (g.rage) for (let k=0;k<2;k++) newEnemy('darter', g.lane, g.y - k*16, { clone:false });
+  // The brood feeds its mother: an unpopped sac heals the Hive.
+  const hive = state.boss && state.boss.kind === 'hive' ? state.boss.ref : null;
+  if (hive && !hive.dead){
+    hive.hp = Math.min(hive.maxHp, hive.hp + hive.maxHp*CONFIG.SAC_FEED);
+    state.arcs.push({ ax:g.x, ay:g.y, bx:hive.x, by:hive.y, t:0.3, max:0.3, col:'255,106,61' });
+  }
+  spawnBurst(g.x, g.y, '255,120,200', 22, 150);
+  spawnBurst(g.x, g.y, '255,106,61', 10, 110);
+  state.ripples.push({ x:g.x, y:g.y, t:0.5, max:0.5, rgb:'255,106,61', r:46 });
+  toast('Egg hatched · Hive heals', '#FF8A6A');
+  Audio_.noise(0.3, 0.14, 700, 200);
+}
+function popSac(g){
+  state.score += 250;
+  spawnBurst(g.x, g.y, '255,160,230', 26, 180);
+  spawnBurst(g.x, g.y, '143,247,210', 10, 120);
+  state.ripples.push({ x:g.x, y:g.y, t:0.45, max:0.45, rgb:'255,160,230', r:52 });
+  if (!reduceMotion) state.shake = Math.max(state.shake, 5);
+  addGlow(CONFIG.SAC_GLOW, 2);
+  const hive = state.boss && state.boss.kind === 'hive' ? state.boss.ref : null;
+  if (hive && !hive.dead) state.pulses.push({ x:g.x, y:g.y, t:0, max:0.3 });
+  Audio_.claim();
+}
+// The Kraken's lane slam: a telegraph ('warn'), a short strike ('active') that costs a shell and stuns
+// whoever stands in the lane, then a retract.
+const HAZARD_FX = {
+  slam:   { crush:'KRAKEN_CRUSH', stun:'KRAKEN_STUN', rgb:'255,46,99',   rgb2:'190,60,170',  msg:'Slammed · stunned' }
+};
+function strikeHazard(h){
+  const F = HAZARD_FX[h.kind] || HAZARD_FX.slam;
+  if (!reduceMotion) state.shake = Math.max(state.shake, 9);
+  spawnBurst(laneX(h.lane), state.reefY - 8, F.rgb, 16, 160);
+  spawnBurst(laneX(h.lane), state.reefY - 8, F.rgb2, 10, 120);
+  state.ripples.push({ x:laneX(h.lane), y:state.reefY, t:0.45, max:0.45, rgb:F.rgb, r:laneW()*0.6 });
+  state.ripples.push({ x:laneX(h.lane), y:state.reefY, t:0.7, max:0.7, rgb:'255,170,215', r:laneW()*1.1 });
+  Audio_.noise(0.26, 0.2, 320, 60);
+  // The strike crushes whatever swims in that lane.
+  for (let k=0;k<state.enemies.length;k++){
+    const o = state.enemies[k];
+    if (o.boss || o.lane !== h.lane) continue;
+    damageEnemy(o, CONFIG[F.crush]*hpMul());
+  }
+}
+function updateHazards(dt){
+  for (let i=state.hazards.length-1;i>=0;i--){
+    const h = state.hazards[i];
+    if (h.warn > 0){
+      h.warn -= dt;
+      if (h.warn <= 0){
+        h.warn = 0;
+        h.active = h.maxActive;
+        strikeHazard(h);
+      }
+    } else if (h.active > 0){
+      if (!h.hit && state.player.lane === h.lane){
+        const F = HAZARD_FX[h.kind] || HAZARD_FX.slam;
+        h.hit = true;
+        bossHitPlayer(F.msg, CONFIG[F.stun], h.lane);
+        if (state.screen !== 'playing') return;
+      }
+      h.active -= dt;
+      if (h.active <= 0){ h.active = 0; h.retract = 0.3; }
+    } else {
+      h.retract -= dt;
+      if (h.retract <= 0) state.hazards.splice(i,1);
     }
   }
 }
@@ -1391,15 +2023,37 @@ function fireFrom(lane, damage, pierce, y, noGate){
 function frozen(e){ return !e.boss && state.frostUntil > state.time; }
 function damageEnemy(e, dmg){
   if (!e || e.dead) return;
+  if (e.seg) dmg *= coreMul(e);
   e.hp -= frozen(e) ? dmg*CONFIG.FROST_DMG : dmg;
   if (e.hp <= 0){ e.dead = true; state.deathQueue.push(e); }
 }
+function spawnSpark(x, y, vx, vy, life, rgb, size){
+  if (state.particles.length >= CONFIG.MAX_PARTICLES) return;
+  const p = particlePool.pop() || {};
+  p.x = x; p.y = y; p.vx = vx; p.vy = vy; p.life = life; p.max = life; p.rgb = rgb; p.size = size;
+  state.particles.push(p);
+}
+// Shellback: normal shots glance off the front shell and ricochet sideways; piercing shots punch through.
 function hitEnemy(e, bullet){
-  damageEnemy(e, bullet.damage);
+  let dmg = bullet.damage;
+  if (e.type === 'shellback'){
+    if (bullet.pierce > 0){
+      e.pierceT = state.time + 0.14;
+      for (let k=0;k<5;k++){ const a = -Math.PI/2 + (fx()-0.5)*0.9, sp = 170 + fx()*120; spawnSpark(bullet.x, e.y - e.r*0.2, Math.cos(a)*sp, Math.sin(a)*sp, 0.25 + fx()*0.15, '184,255,242', 1.6 + fx()*1.4); }
+    } else {
+      dmg *= CONFIG.SHELLBACK_ARMOR;
+      e.glintT = state.time + 0.12;
+      const dir = bullet.x < e.x - 2 ? -1 : (bullet.x > e.x + 2 ? 1 : (fx() < 0.5 ? -1 : 1));
+      for (let k=0;k<3;k++){ const a = (dir > 0 ? 0.28 : Math.PI - 0.28) + (fx()-0.5)*0.5, sp = 170 + fx()*110; spawnSpark(bullet.x, e.y + e.r*0.85, Math.cos(a)*sp, Math.sin(a)*sp, 0.18 + fx()*0.12, k ? '255,227,176' : '255,236,190', 1.3 + fx()*1.2); }
+    }
+  }
+  // Maelstrom: shots glance off an armoured head in cold violet sparks.
+  if (e.seg && coreMul(e) < 1 && fx() < 0.5){ const sd = fx() < 0.5 ? -1 : 1; spawnSpark(bullet.x, e.y + e.r*0.7, sd*(120 + fx()*90), -40 - fx()*60, 0.2, '170,150,255', 1.4); }
+  damageEnemy(e, dmg);
   if (e.dead) return;
   if (bullet.slow > 0){ e.slowUntil = state.time + 1.5; e.slowMul = 1 - bullet.slow; }
-  spawnBurst(e.x, e.y, e.glow, 3, 60);
-  Audio_.hit();
+  if (e.glintT > state.time) Audio_.tone(1400, 0.03, 'triangle', 0.025, 1900);
+  else { spawnBurst(e.x, e.y, e.glow, 3, 60); Audio_.hit(); }
 }
 // Particles are recycled through a pool: every hit and kill spawns a few, hundreds a second late in a run.
 const particlePool = [];
@@ -1414,26 +2068,46 @@ function spawnBurst(x,y,rgb,n,sp){
   }
 }
 function onDeath(e){
+  if (e.type === 'lanternorb'){ popOrb(e); return; }
   if (e.seg || e.type === 'maelstrom'){
     const b = state.boss;
-    spawnBurst(e.x, e.y, '121,40,202', 16, 130);
+    // A broken head shatters: violet shell shards and a golden flash.
+    spawnBurst(e.x, e.y, '121,40,202', 22, 160);
+    spawnBurst(e.x, e.y, '255,205,90', 14, 200);
+    for (let k=0;k<12;k++){ const a = k/12*6.2832, sp = 160 + fx()*140; spawnSpark(e.x, e.y, Math.cos(a)*sp, Math.sin(a)*sp, 0.45 + fx()*0.3, k % 2 ? '200,170,255' : '255,215,106', 2 + fx()*2); }
+    state.ripples.push({ x:e.x, y:e.y, t:0.6, max:0.6, rgb:'255,205,90', r:e.r*2.6 });
+    if (!reduceMotion) state.shake = Math.max(state.shake, 9);
     if (b && b.kind === 'maelstrom'){
       let alive = 0;
       for (let i=0;i<b.segments.length;i++) if (!b.segments[i].dead) alive++;
       if (alive === 0) onBossDefeated();
+      else {
+        b.broken = b.segments.length - alive;
+        if (b.segments[b.open].dead) b.open = nextCore(b);
+        b.rotT = coreRotate(b);
+        if (state.zone >= 5 && !b.current) b.currentT = Math.min(b.currentT, 1.2);
+        for (let i=0;i<b.segments.length;i++){
+          const o = b.segments[i];
+          if (o.dead) continue;
+          o.spin = 1.2;
+          spawnBurst(o.x, o.y, '255,205,90', 14, 140);
+          state.ripples.push({ x:o.x, y:o.y, t:0.6, max:0.6, rgb:'150,110,255', r:o.r*2 });
+        }
+        toast(alive === 1 ? 'Last head · its core stays open' : 'Head broken · the Maelstrom spins faster', '#FFD76A');
+      }
     }
     Audio_.kill();
     return;
   }
-  if (e.type === 'anglerking'){
-    spawnBurst(e.x, e.y, '150,50,210', 40, 200);
+  if (e.type === 'anglerking' || e.type === 'kraken' || e.type === 'broodhive'){
+    spawnBurst(e.x, e.y, e.glow || '150,50,210', 42, 210);
     onBossDefeated();
     Audio_.kill();
     return;
   }
   state.kills++;
   state.score += e.score;
-  if (state.vent === 'needle' && (e.type === 'bulwark' || e.type === 'splitter' || e.type === 'shade')) setGlow(state.glow + 0.25);
+  if (state.vent === 'needle' && (e.type === 'bulwark' || e.type === 'shellback' || e.type === 'splitter' || e.type === 'shade')) setGlow(state.glow + 0.25);
   if (state.vent === 'spore' && ++state.gardenKills % 5 === 0){
     for (let k=state.sentries.length-1;k>=0;k--) if (state.sentries[k].lane === e.lane) state.sentries.splice(k,1);
     state.sentries.push({ lane:e.lane, x:laneX(e.lane), cd:0, rate:4, damage:1, until: state.time + 6, max: 6 });
@@ -1446,6 +2120,7 @@ function onDeath(e){
       k.x = e.x + (i-1)*14;
     }
   }
+  if (state.frostLv >= 2 && frozen(e)) frostShatter(e);
   // Storm: every kill arcs to the frontmost enemy in an adjacent lane. Arc kills
   // enter the same death queue, so chains resolve in processDeaths' guarded loop.
   if (state.stormUntil > state.time && !e.boss){
@@ -1483,16 +2158,17 @@ function leak(e){
   state.player.shells -= Math.max(1, e.leak);
   // Reef burst: the leaking creature explodes and takes the crowd behind it along,
   // so one breach costs a shell instead of the whole horde.
-  const burstR = CONFIG.LEAK_BURST_RANGE*state.playH*(1 + boon('burst'));
+  const burstR = CONFIG.LEAK_BURST_RANGE*state.playH;
   const burstY = state.reefY - burstR;
   for (let i=0;i<state.enemies.length;i++){
     const o = state.enemies[i];
     if (o === e || o.lane !== lane || o.boss) continue;
     if (o.y >= burstY) damageEnemy(o, CONFIG.LEAK_BURST_DMG*hpMul());
     o.y -= 0.15*state.playH;
+    o.latchedGate = null;
   }
   state.ripples.push({ x:laneX(lane), y:state.reefY, t:0.6, max:0.6, rgb:'255,106,61', r:burstR });
-  triggerCallout('leak:burst', 'Reef burst', 'A creature that breaks through costs a shell, but it bursts and takes the creatures right behind it along.', laneX(lane), state.reefY - 30);
+  triggerCallout('leak:burst', 'Reef burst', 'An enemy reaching the bottom costs 1 shell, then explodes and clears enemies right behind it.', laneX(lane), state.reefY - 30);
   state.laneFlash[lane] = 1;
   state.dangerFlash = 1;
   setGlow(state.glow - CONFIG.LEAK_GLOW - (e.type === 'shade' ? CONFIG.SHADE_DRAIN : 0));
@@ -1512,17 +2188,18 @@ function leak(e){
 // Reef flare: a breather when the reef is nearly lost, so a bad zone can still be turned around.
 function reefFlare(){
   state.flareUsed = true;
-  for (let i=0;i<state.enemies.length;i++){ const o = state.enemies[i]; if (!o.boss) o.y -= CONFIG.FLARE_PUSH*state.playH; }
+  for (let i=0;i<state.enemies.length;i++){ const o = state.enemies[i]; if (!o.boss){ o.y -= CONFIG.FLARE_PUSH*state.playH; o.latchedGate = null; } }
   state.ripples.push({ x:state.W/2, y:state.reefY, t:0.9, max:0.9, rgb:'255,201,222', r:state.playH*0.5 });
   spawnBurst(state.W/2, state.reefY - 40, '255,201,222', 30, 180);
-  toast('Reef flare · the tide pushes them back', '#FFC9DE');
-  triggerCallout('reef:flare', 'Reef flare', 'Once per zone, when you drop to 2 shells, the reef pushes every creature back up the lanes. Use the breather.', state.W/2, state.reefY - 30);
+  toast('Reef flare · enemies pushed back', '#FFC9DE');
+  triggerCallout('reef:flare', 'Reef flare', 'Once per zone, dropping to 2 shells pushes all enemies back up the lanes.', state.W/2, state.reefY - 30);
 }
 
 /* ============================ PEARLS ============================ */
 // A pearl you already hold levels up (max III); otherwise it takes a free slot, or is lost.
 function addPearl(key, lvl){
   if (!PEARLS[key]) return false;
+  markSeen('pearl:' + key);
   const roman = ['','I','II','III'];
   const held = state.pearls.indexOf(key);
   if (held >= 0 && state.pearlLv[held] < 3){
@@ -1541,7 +2218,6 @@ function addPearl(key, lvl){
   state.pearlLv[slot] = lvl;
   toast(PEARLS[key].name + (lvl > 1 ? ' ' + roman[lvl] : ''), PEARLS[key].col);
   spawnBurst(state.layout.trayCx[slot], state.layout.trayCy, '255,233,243', 12, 80);
-  triggerGuide('pearl:'+key, state.layout.trayCx[slot], state.layout.trayCy);
   return true;
 }
 function usePearl(i){
@@ -1565,6 +2241,7 @@ function usePearl(i){
     state.frostUntil = Math.max(state.frostUntil, state.time + v);
     state.thawUntil = state.frostUntil + CONFIG.FROST_THAW;
     state.frostMax = state.frostUntil - state.time;
+    state.frostLv = L;
     for (let k=0;k<state.enemies.length;k++) spawnBurst(state.enemies[k].x, state.enemies[k].y, '169,236,255', 4, 50);
     state.ripples.push({ x:state.player.x, y:state.reefY - 20, t:0.5, max:0.5, rgb:'169,236,255', r:state.playH*0.3 });
   } else if (key === 'undertow'){
@@ -1573,6 +2250,7 @@ function usePearl(i){
       const o = state.enemies[k];
       if (o.boss) continue;
       o.y -= v*state.playH;
+      o.latchedGate = null;
       if (stun) o.stunUntil = state.time + stun;
     }
     // The wave grows with the level: a ripple per lane reaching as far as the push.
@@ -1593,22 +2271,43 @@ function usePearl(i){
       damageEnemy(o, dmg);
       spawnBurst(o.x, o.y, '154,107,255', 6, 100);
     }
+    for (let k=state.gates.length-1;k>=0;k--){
+      const g = state.gates[k];
+      if (g.kind !== 'sac' || g.lane !== lane) continue;
+      g.charge += dmg;
+      if (g.charge >= g.needed){ claimGate(g); state.gates.splice(k,1); }
+    }
     spawnBurst(laneX(lane), state.reefY - state.playH*0.35, '154,107,255', 30, 190);
     state.ripples.push({ x:laneX(lane), y:state.reefY - state.playH*0.35, t:0.5, max:0.5, rgb:'154,107,255', r: state.playH*0.3 });
   } else if (key === 'mend'){
     state.player.shells = Math.min(CONFIG.BASE_SHELLS, state.player.shells + v);
     spawnBurst(state.player.x, state.reefY-10, '255,201,222', 16, 110);
   }
+  // Resonant pearls: every pearl holds the Glow drain and adds a little.
+  const rs = boon('resonant');
+  if (rs){
+    addGlow(CONFIG.RESONANT_GLOW[rs], CONFIG.RESONANT_PAUSE[rs]);
+    spawnBurst(state.layout.glowX + state.layout.glowW*0.5, state.layout.glowY, '79,240,224', 10, 80);
+  }
   return true;
 }
 function claimGate(g){
+  if (g.kind === 'sac'){ popSac(g); return; }
   const stage = gateStage(g);
   state.gatesClaimed++;
   state.score += 200*stage;
   spawnBurst(g.x, g.y, gateRgb(g), 24 + 12*(stage-1), 150);
   if (!reduceMotion) state.shake = Math.max(state.shake, 5);
   const bonus = 0.5*(stage-1);
+  g.dead = true;
+  shatterTwin(g);
   if (stage === 3 && g.kind !== 'rot') hatch();
+  // Ripe shockwave: a ripe claim blasts up its lane and shoves back what was coming through the gate.
+  if (stage === 3 && g.kind !== 'rot' && boon('ripeburst')){
+    addWave(g.lane, g.y, g.y - CONFIG.RIPEBURST_R*state.playH, CONFIG.RIPEBURST_DMG[boon('ripeburst')]*state.stats.damage,
+      { push:CONFIG.RIPEBURST_PUSH, boss:0.5, speed:3, rgb:'143,247,210', crest:'255,224,130' });
+    Audio_.tone(392, 0.22, 'sine', 0.08, 196);
+  }
   if (g.kind === 'pearl'){
     addPearl(g.pearl, Math.min(3, stage + boon('diver'))); // the gate label shows this level
   } else if (g.kind === 'rot'){
@@ -1628,7 +2327,7 @@ function pearlWasted(g){
   const h = state.pearls.indexOf(g.pearl);
   return h < 0 || state.pearlLv[h] >= 3;
 }
-function gateRgb(g){ return g.kind === 'pearl' ? '255,233,243' : (g.kind === 'rot' ? '180,227,90' : '255,215,106'); }
+function gateRgb(g){ return g.kind === 'sac' ? '255,120,200' : (g.kind === 'pearl' ? '255,233,243' : (g.kind === 'rot' ? '180,227,90' : '255,215,106')); }
 // A claim pauses the drain (longer for ripe gates); Glow above the cap extends the pause and scores.
 function addGlow(n, pause){
   const over = state.glow + n - glowCap();
@@ -1649,6 +2348,10 @@ function updatePlayer(dt){
   const tx = laneX(p.lane);
   const tau = CONFIG.PLAYER_GLIDE/2.6;
   p.x += (tx - p.x) * (1 - Math.exp(-dt/Math.max(0.001,tau)));
+  if (p.stunUntil > state.time){
+    updatePet(dt);
+    return;
+  }
   state.fireCd -= dt;
   if (state.fireCd <= 0){
     state.fireCd = 1/state.stats.fireRate;
@@ -1661,7 +2364,11 @@ function updatePlayer(dt){
     if (state.sideAcc >= 1 - 1e-9){
       state.sideAcc -= 1;
       const adj = [(p.lane+1)%CONFIG.LANES, (p.lane+CONFIG.LANES-1)%CONFIG.LANES];
-      for (let i=0;i<adj.length;i++) fireFrom(adj[i], s.damage, s.pierce, state.reefY-16, true);
+      const prism = boon('prism') > 0 && state.glowTier >= 4;
+      for (let i=0;i<adj.length;i++){
+        fireFrom(adj[i], s.damage, s.pierce, state.reefY-16, true);
+        if (prism) state.bullets[state.bullets.length-1].prism = true;
+      }
     }
     Audio_.shot();
   }
@@ -1680,6 +2387,7 @@ function petLane(){
 function updatePet(dt){
   const pet = state.pet;
   if (!pet) return;
+  if (state.phase !== 'waves') pet.until += dt; // held like Glow while the boss is here (no gates renew it)
   if (pet.until <= state.time){ state.pet = null; toast('Your hatchling swam off', null, true); return; }
   pet.lane = petLane();
   pet.x += (laneX(pet.lane) + (pet.lane === state.player.lane ? 34 : 0) - pet.x)*(1 - Math.exp(-dt*6));
@@ -1713,10 +2421,23 @@ function hatch(){
   }
   spawnBurst(state.pet.x, state.reefY - 10, '143,247,210', 24, 140);
 }
+function leechable(g){ return (g.kind === 'glow' || g.kind === 'pearl') && g.charge < g.needed; }
 function updateGates(dt){
   for (let i=state.gates.length-1;i>=0;i--){
     const g = state.gates[i];
-    g.y += CONFIG.GATE_SPEED*state.playH*dt;
+    if (g.kind === 'sac'){
+      if (updateSac(g, dt)){ state.gates.splice(i,1); hatchSac(g); }
+      continue;
+    }
+    // Latched Leeches drag the gate down and siphon its charge.
+    let leeches = 0;
+    for (let j=0;j<state.enemies.length;j++){
+      const e = state.enemies[j];
+      if (!e.dead && e.latchedGate === g && !(state.frostUntil > state.time) && !(e.stunUntil > state.time)) leeches++;
+    }
+    g.leeched = leeches > 0;
+    g.y += CONFIG.GATE_SPEED*(leeches ? CONFIG.LEECH_PULL : 1)*state.playH*dt;
+    if (leeches && g.charge > 0) g.charge = Math.max(0, g.charge - CONFIG.LEECH_DRAIN*g.needed*leeches*dt);
     const stage = gateStage(g);
     g.age += dt;
     if (gateStage(g) > stage) triggerGuide('gate:ripe', g.x, g.y);
@@ -1725,6 +2446,52 @@ function updateGates(dt){
       spawnBurst(g.x, state.reefY, '255,215,106', 10, 70);
       state.gates.splice(i,1);
     }
+  }
+}
+// Leech: hunts the nearest open gate ahead, steps lane by lane towards it, latches under its rim.
+function updateLeech(e, dt){
+  const g0 = e.latchedGate;
+  if (g0 && (g0.dead || state.gates.indexOf(g0) < 0)) e.latchedGate = null;
+  const g = e.latchedGate;
+  if (g){
+    e.lane = g.lane;
+    e.x = g.x + e.latchOff + Math.sin(state.time*7 + e.phase)*2;
+    e.y = g.y + CONFIG.GATE_H*0.5 + e.r*1.05;
+    e.curSlow = CONFIG.GATE_SPEED*CONFIG.LEECH_PULL/Math.max(0.01, e.speed);
+    e.sparkT -= dt;
+    if (e.sparkT <= 0 && g.charge > 0 && e.curSlow > 0){
+      e.sparkT = 0.07;
+      const sx = e.x + (fx()-0.5)*laneW()*0.5, sy = g.y + (fx()-0.3)*CONFIG.GATE_H*0.5;
+      const ty = e.y - e.r*0.8;
+      spawnSpark(sx, sy, (e.x - sx)/0.22, (ty - sy)/0.22, 0.22, fx() < 0.5 ? '255,215,106' : '255,240,190', 1.4 + fx()*1.2);
+    }
+    return;
+  }
+  let target = null, best = Infinity;
+  for (let i=0;i<state.gates.length;i++){
+    const t = state.gates[i];
+    if (!leechable(t) || t.y < e.y - 4) continue;
+    const d = Math.abs(t.lane - e.lane)*laneW()*1.5 + (t.y - e.y);
+    if (d < best){ best = d; target = t; }
+  }
+  e.seekCd -= dt;
+  if (target && target.lane !== e.lane && e.seekCd <= 0 && e.dashT >= 0.3){
+    e.dashDir = target.lane > e.lane ? 1 : -1;
+    e.dashX0 = e.x; e.lane += e.dashDir; e.dashT = 0; e.seekCd = 0.6;
+  }
+  if (e.dashT < 0.3){
+    e.dashT += dt;
+    const k = clamp(e.dashT/0.3, 0, 1);
+    e.x = lerp(e.dashX0, laneX(e.lane), 1 - (1-k)*(1-k));
+  } else {
+    e.x = laneX(e.lane) + Math.sin(state.time*5 + e.phase)*4;
+  }
+  e.y += e.speed*state.playH*dt*e.curSlow;
+  if (target && target.lane === e.lane && e.dashT >= 0.3 && e.y >= target.y - CONFIG.GATE_H*0.5){
+    e.latchedGate = target;
+    e.latchOff = (state.rng()-0.5)*laneW()*0.3;
+    spawnBurst(e.x, target.y + CONFIG.GATE_H*0.5, '212,255,106', 10, 90);
+    Audio_.tone(260, 0.12, 'square', 0.04, 520);
   }
 }
 function updateEnemies(dt){
@@ -1741,6 +2508,18 @@ function updateEnemies(dt){
     }
     if (e.stunUntil > state.time && !e.boss) slow = 0;
     e.curSlow = slow;
+    if (e.behavior === 'leech'){
+      updateLeech(e, dt);
+      if (e.y >= state.reefY) leak(e);
+      continue;
+    }
+    if (e.behavior === 'orb'){
+      e.x += (laneX(e.lane) + Math.sin(state.time*1.8 + e.id)*4 - e.x)*(1 - Math.exp(-dt*4));
+      if (e.hold > 0) e.hold -= dt;
+      else e.y += e.speed*playH*dt*e.curSlow;
+      if (e.y >= state.reefY){ detonateOrb(e); if (state.screen !== 'playing') return; }
+      continue;
+    }
     // behaviour
     if (e.behavior === 'wiggle'){
       e.x = laneX(e.lane) + Math.sin(state.time*6 + e.phase)*e.r*0.7;
@@ -1756,9 +2535,13 @@ function updateEnemies(dt){
       } else {
         e.x = laneX(e.lane);
       }
+    } else if (e.type === 'broodhive' || e.type === 'kraken' || e.type === 'anglerking'){
+      e.x += (laneX(e.lane) - e.x) * (1 - Math.exp(-dt*(e.type === 'anglerking' ? 14 : 5)));
     } else {
       e.x = laneX(e.lane) + (e.xoff||0);
     }
+    // Cross-Lane Current: ease over from where the sweep caught it.
+    if (e.shiftT > 0){ e.shiftT = Math.max(0, e.shiftT - dt); const k = e.shiftT/0.4; e.x = lerp(e.x, e.shiftFrom, k*k); }
     // move
     e.y += e.speed*playH*dt*e.curSlow;
     // cloning
@@ -1771,10 +2554,10 @@ function updateEnemies(dt){
   }
 }
 function checkClone(e){
-  if (e.boss || !e.cloneable || e.leak > 1) return;
+  if (e.boss || !e.cloneable || e.leak > 1 || e.type === 'leech') return;
   for (let i=0;i<state.gates.length;i++){
     const g = state.gates[i];
-    if (g.lane !== e.lane || g.kind === 'rot') continue;
+    if (g.lane !== e.lane || g.kind === 'rot' || g.kind === 'sac') continue;
     if (e.prevY < g.y && e.y >= g.y){
       e.cloneable = false;
       if (gateStage(g) > 1){
@@ -1831,7 +2614,7 @@ function updateBullets(dt){
     }
     for (let j=0;j<state.gates.length;j++){
       const g = state.gates[j];
-      if (b.noGate || g.lane !== b.lane) continue;
+      if ((b.noGate && !(b.prism && prismTarget(g))) || g.lane !== b.lane) continue;
       if (b.hits && b.hits[g.id]) continue;
       const rad = CONFIG.GATE_H*0.5 + CONFIG.BULLET_R;
       if (g.y + rad >= b.y && g.y - rad <= b.prevY){ if (g.y > bestY){ bestY = g.y; best = g; bestIsGate = true; } }
@@ -1841,9 +2624,12 @@ function updateBullets(dt){
     if (b.pierce > 0) (b.hits || (b.hits = {}))[best.id] = true;
     if (bestIsGate){
       const g = best;
-      g.charge += b.damage * state.stats.gateChargeMul;
+      const add = b.damage * (g.kind === 'sac' ? 1 : state.stats.gateChargeMul);
+      // Prism Bloom: half rate, and only up to the prime cap unless the gate is ripe or slipping away.
+      if (b.prism) g.charge = prismClaims(g) ? g.charge + add*0.5 : Math.min(g.needed*CONFIG.PRISM_CAP, g.charge + add*0.5);
+      else g.charge += add;
       Audio_.charge(clamp(g.charge/g.needed,0,1));
-      spawnBurst(b.x, g.y, '255,215,106', 3, 60);
+      spawnBurst(b.x, g.y, g.kind === 'sac' ? '255,120,200' : '255,215,106', 3, 60);
       if (g.charge >= g.needed){
         claimGate(g);
         const gi = state.gates.indexOf(g);
@@ -1854,6 +2640,53 @@ function updateBullets(dt){
     }
     if (b.pierce > 0) b.pierce--; else state.bullets.splice(i,1);
   }
+}
+// Prism Bloom side shots touch only Glow and pearl gates (never rot, sacs or a gate already primed to the cap).
+function prismClaims(g){ return gateStage(g) === 3 || g.y >= state.reefY - CONFIG.PRISM_EXIT*state.playH; }
+function prismTarget(g){ return (g.kind === 'glow' || g.kind === 'pearl') && (prismClaims(g) || g.charge < g.needed*CONFIG.PRISM_CAP - 1e-6); }
+// Ripe shockwave: a front rises from y0 to stopY in one lane, hitting each creature once as it passes.
+// Bosses take `boss` x damage and are never pushed.
+function addWave(lane, y0, stopY, dmg, o){
+  state.waves.push({ lane:lane, y0:y0, y:y0, stopY:stopY, dmg:dmg, push:o.push || 0, stun:o.stun || 0, boss:o.boss || 0,
+    speed:o.speed, rgb:o.rgb, crest:o.crest, fade:0, hit:{} });
+}
+function updateWaves(dt){
+  for (let i=state.waves.length-1;i>=0;i--){
+    const w = state.waves[i];
+    if (w.y <= w.stopY){
+      w.fade += dt;
+      if (w.fade > 0.35) state.waves.splice(i,1);
+      continue;
+    }
+    w.y = Math.max(w.stopY, w.y - w.speed*state.playH*dt);
+    for (let j=0;j<state.enemies.length;j++){
+      const e = state.enemies[j];
+      if (e.dead || w.hit[e.id] || (w.lane >= 0 && e.lane !== w.lane)) continue;
+      if (e.y + e.r < w.y || e.y - e.r > w.y0) continue;
+      w.hit[e.id] = true;
+      damageEnemy(e, e.boss ? w.dmg*w.boss : w.dmg);
+      spawnBurst(e.x, e.y, w.rgb, 4, 90);
+      if (e.boss || e.dead) continue;
+      if (w.push){ e.y -= w.push*state.playH; e.latchedGate = null; }
+      if (w.stun) e.stunUntil = Math.max(e.stunUntil || 0, state.time + w.stun);
+    }
+  }
+}
+function frostShatter(e){
+  const lv = state.frostLv, R = CONFIG.SHATTER_R[lv]*state.playH, dmg = CONFIG.SHATTER_DMG[lv]*hpMul();
+  for (let i=0;i<state.enemies.length;i++){
+    const o = state.enemies[i];
+    if (o.dead || o === e || o.lane !== e.lane || Math.abs(o.y - e.y) > R) continue;
+    damageEnemy(o, dmg);
+    state.arcs.push({ ax:e.x, ay:e.y, bx:o.x, by:o.y, t:0.16, max:0.16, col:'169,236,255' });
+  }
+  for (let k=0;k<10;k++){
+    const a = fx()*6.2832, sp = 140 + fx()*160;
+    spawnSpark(e.x, e.y, Math.cos(a)*sp, Math.sin(a)*sp*0.8 - 30, 0.3 + fx()*0.25, k % 2 ? '169,236,255' : '224,250,255', 1.6 + fx()*1.8);
+  }
+  state.ripples.push({ x:e.x, y:e.y, t:0.32, max:0.32, rgb:'169,236,255', r:R*0.8 });
+  Audio_.tone(1900 + fx()*500, 0.07, 'triangle', 0.035, 2600);
+  triggerGuide('pearl:frost_shatter', e.x, e.y);
 }
 function updateParticles(dt){
   for (let i=state.particles.length-1;i>=0;i--){
@@ -1895,21 +2728,32 @@ function update(dt){
   state.playTime += dt;
   // Drain grows with Glow: high tiers need upkeep, low tiers stay stable. A claim pauses it briefly.
   const glowFloor = state.vent === 'lantern' && state.glow >= 1 ? 1 : 0;
-  if (state.glow > glowFloor && state.time >= state.glowGraceUntil){
+  // Glow holds during the final wave, the boss arrival and the fight (no gates fall then).
+  if (state.phase === 'waves' && state.glow > glowFloor && state.time >= state.glowGraceUntil){
     const drain = (CONFIG.GLOW_DRAIN_BASE + CONFIG.GLOW_DRAIN_PER*state.glow) * (state.zone === 1 ? CONFIG.ZONE1_DRAIN_MUL : 1) * Math.pow(0.65, boon('steady')) * (mod('riptide') ? 0.7 : 1) * (state.vent === 'tidecaller' ? (state.flood ? 1.6 : 0) : 1);
     setGlow(Math.max(glowFloor, state.glow - dt*drain));
   }
   const playH = state.playH;
+  if (state.player.lane !== state.lastLane){ state.lastLane = state.player.lane; state.laneSince = state.time; }
   if (state.phase === 'waves'){
     state.tZone += dt;
     state.waveTimer -= dt;
     if (state.waveTimer <= 0){ state.waveTimer = waveInterval(); scheduleWave(); }
-    if (state.tZone >= CONFIG.ZONE_DURATION) startBoss();
+    state.gateTimer -= dt;
+    if (state.gateTimer <= 0){ state.gateTimer = gateInterval()/(1 + oysterExtra()); spawnGate(); }
+    if (state.tZone >= CONFIG.ZONE_DURATION) startClearing();
   } else {
     state.tZone += dt;
+    if (state.phase === 'clearing' && waterClear()) startArrival();
+    if (state.phase === 'arrival'){
+      state.arrivalT -= dt;
+      if (!reduceMotion) state.shake = Math.max(state.shake, 1.5 + 2.5*(1 - state.arrivalT/CONFIG.ARRIVAL_TIME));
+      if (state.arrivalT <= 0) startBoss();
+    }
   }
-  state.gateTimer -= dt;
-  if (state.gateTimer <= 0){ state.gateTimer = gateInterval()/(1 + oysterExtra()); spawnGate(); }
+  state.bossDark += ((state.phase === 'arrival' || state.boss ? 1 : 0) - state.bossDark)*(1 - Math.exp(-dt*1.8));
+  if (state.bgMix < 1) state.bgMix = Math.min(1, state.bgMix + dt/2.5);
+  updateAmbience(dt);
   if (state.vent === 'tidecaller' && (Math.floor(state.time/10) % 2 === 1) !== state.flood){
     state.flood = !state.flood;
     recalcStats();
@@ -1923,11 +2767,15 @@ function update(dt){
   updatePlayer(dt);
   updateSpawning(dt);
   updateGates(dt);
+  if (state.screen !== 'playing') return;
   updateEnemies(dt);
   if (state.screen !== 'playing') return;
   updateBoss(dt);
+  updateHazards(dt);
+  if (state.screen !== 'playing') return;
   updateSentries(dt);
   updateBullets(dt);
+  updateWaves(dt);
   processDeaths();
   updateParticles(dt);
   state.shake *= Math.pow(0.001, dt);
@@ -1951,7 +2799,13 @@ function autopilot(dt){
       if (state.pearls[i]){ usePearl(i); break; }
     }
   }
-  if (front[low] >= state.reefY - 0.35*playH){ p.lane = low; return; }
+  // v4: a casual late dodge (last 0.3 s of a telegraph), so the greedy bot can be measured against boss
+  // lane hazards at all. It never steps into a lane that is about to be struck.
+  const hot = [false,false,false];
+  for (let i=0;i<state.hazards.length;i++){ const h = state.hazards[i]; if (h.active > 0 || (h.warn > 0 && h.warn < 0.3)) hot[h.lane] = true; }
+  for (let i=0;i<state.enemies.length;i++){ const o = state.enemies[i]; if (o.type === 'lanternorb' && orbEta(o) < 0.3) hot[o.lane] = true; }
+  const go = function(l){ if (!hot[l]){ p.lane = l; return; } if (hot[p.lane]) for (let k=0;k<CONFIG.LANES;k++) if (!hot[k]){ p.lane = k; return; } };
+  if (front[low] >= state.reefY - 0.35*playH){ go(low); return; }
   let gl = -1, gn = Infinity;
   for (let i=0;i<state.gates.length;i++){
     const g = state.gates[i];
@@ -1960,9 +2814,11 @@ function autopilot(dt){
     for (let j=0;j<state.enemies.length;j++){ const e = state.enemies[j]; if (!e.dead && e.lane === g.lane && e.y > g.y) n++; }
     if (n < gn){ gn = n; gl = g.lane; }
   }
-  if (gl >= 0) p.lane = gl;
-  else if (front[low] > -Infinity) p.lane = low;
+  go(gl >= 0 ? gl : (front[low] > -Infinity ? low : p.lane));
 }
+
+// Seconds until a Lantern Orb reaches the reef.
+function orbEta(o){ return (o.hold > 0 ? o.hold : 0) + (state.reefY - o.y)/Math.max(1, o.speed*state.playH*(o.curSlow > 0 ? o.curSlow : 0.01)); }
 
 /* ============================ HUD ============================ */
 let hudCache = { score:-1, depth:-1, zone:-1, boss:-1 };
@@ -1972,6 +2828,8 @@ function updateHud(){
   if (depth !== hudCache.depth){ hudCache.depth = depth; hDepthEl.textContent = depth+'m'; }
   const frac = state.phase === 'waves' ? clamp(state.tZone/CONFIG.ZONE_DURATION,0,1) : 1;
   zoneFillEl.style.width = (frac*100).toFixed(1)+'%';
+  const fin = state.phase === 'clearing';
+  if (fin !== hudCache.fin){ hudCache.fin = fin; zoneFillEl.classList.toggle('final', fin); }
   if (state.boss){
     const f = bossHpFrac();
     bossfillEl.style.width = (f*100).toFixed(1)+'%';
@@ -1981,16 +2839,22 @@ function updateHud(){
 /* ============================ RENDER ============================ */
 function render(){
   const W = state.W, H = state.H;
-  if (bgZone !== state.zone) buildBg();
   ctx.setTransform(state.dpr,0,0,state.dpr,0,0);
   ctx.save();
   if (state.shake > 0.2 && !reduceMotion && state.screen === 'playing' && !state.callout){
     ctx.translate((fx()-0.5)*state.shake, (fx()-0.5)*state.shake);
   }
-  ctx.fillStyle = bgGrad || '#04121F';
-  ctx.fillRect(-20,-20,W+40,H+40);
+  drawBackdrop(W, H);
   drawKelp();
   drawAmbience();
+  // Boss arena: the water darkens while a boss rises and stays dim during the fight.
+  if (state.bossDark > 0.01){
+    ctx.fillStyle = 'rgba(1,4,12,' + (0.32*state.bossDark).toFixed(3) + ')';
+    ctx.fillRect(-20,-20,W+40,H+40);
+  }
+  // The water dims further while the Angler King's Lantern Orb is out.
+  const ak = anglerKing(), lureDim = ak ? ak.dim : 0;
+  if (lureDim > 0.01){ ctx.fillStyle = 'rgba(1,3,10,' + (0.26*lureDim).toFixed(3) + ')'; ctx.fillRect(-20,-20,W+40,H+40); }
   drawLaneFloor();
   drawIncoming();
   // lane flashes
@@ -2004,12 +2868,18 @@ function render(){
       ctx.fillRect(l*laneW(), state.topY, laneW(), state.reefY-state.topY);
     }
   }
+  drawHazards();
+  drawTethers();
   drawGates();
   drawSentries();
+  drawBossUnder();
   drawEnemies();
+  drawSlams();
+  drawBossOver();
   drawBullets();
   drawArcs();
   drawRipples();
+  drawWaves();
   drawParticles();
   if (state.screen !== 'title' && state.screen !== 'intro'){ drawPlayer(); drawPet(); }
   drawShells();
@@ -2023,7 +2893,7 @@ function render(){
 }
 function drawKelp(){
   ctx.save();
-  ctx.strokeStyle = 'rgba(27,58,92,0.55)';
+  ctx.strokeStyle = biomeInfo(state.zone).kelp;
   ctx.lineWidth = 1.5;
   for (let l=1;l<CONFIG.LANES;l++){
     const base = l*laneW();
@@ -2054,6 +2924,135 @@ function drawLaneFloor(){
     g.addColorStop(1, 'rgba('+CONFIG.LANE_PLAYER_TINT_RGB+',0)');
     ctx.fillStyle = g;
     ctx.fillRect(p.lane*w, top, w, bottom-top);
+  }
+  ctx.restore();
+}
+// Kraken slam telegraph on the lane itself: a caution rim marches down both lane edges, the reef end
+// warms and a target ring closes in. The arm itself (drawSlams) curls out of the Kraken's body.
+function drawHazards(){
+  if (!state.hazards.length) return;
+  const w = laneW(), top = state.topY, bottom = state.reefY, H = bottom - top, t = state.time;
+  ctx.save();
+  for (let i=0;i<state.hazards.length;i++){
+    const h = state.hazards[i];
+    if (h.warn <= 0) continue;
+    const p = clamp(1 - h.warn/h.maxWarn, 0, 1), cx = laneX(h.lane);
+    const lock = h.warn < 0.25 ? 1 - h.warn/0.25 : 0;
+    // The reef end of the lane warms up.
+    const g = ctx.createLinearGradient(0, bottom - H*0.45, 0, bottom);
+    g.addColorStop(0, 'rgba(255,46,99,0)');
+    g.addColorStop(1, 'rgba(255,46,99,' + (0.08 + 0.22*p + 0.15*lock).toFixed(3) + ')');
+    ctx.fillStyle = g; ctx.fillRect(cx - w/2, bottom - H*0.45, w, H*0.45);
+    // Caution rim: dashes march down both lane edges, faster as the strike nears; pale when it locks on.
+    ctx.strokeStyle = lock > 0 ? 'rgba(255,220,235,' + (0.6 + 0.4*lock).toFixed(3) + ')' : 'rgba(255,70,110,' + (0.25 + 0.55*p).toFixed(3) + ')';
+    ctx.lineWidth = 2 + 1.5*p;
+    ctx.setLineDash([12, 9]); ctx.lineDashOffset = -t*(60 + 140*p);
+    for (let sd=-1;sd<=1;sd+=2){ const x = cx + sd*(w/2 - 4); ctx.beginPath(); ctx.moveTo(x, top); ctx.lineTo(x, bottom); ctx.stroke(); }
+    ctx.setLineDash([]);
+    // Target ring closing in on the reef.
+    ctx.globalCompositeOperation = 'lighter';
+    drawGlow('255,46,99', cx, bottom, 26 + 22*p, 0.2 + 0.45*p);
+    ctx.globalCompositeOperation = 'source-over';
+    const rad = lerp(w*0.44, 16, p);
+    ctx.strokeStyle = 'rgba(255,110,150,' + (0.45 + 0.5*p).toFixed(3) + ')';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.ellipse(cx, bottom + 4, rad, rad*0.38, 0, 0, 6.2832); ctx.stroke();
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.ellipse(cx, bottom + 4, rad*0.5, rad*0.19, 0, 0, 6.2832); ctx.stroke();
+  }
+  ctx.restore();
+}
+// The Kraken's striking arm, drawn over creatures and attached to its body. In the wind-up it curls out of
+// the rim towards the lane and points down it; on the strike it shoots down to the reef and slams; then it
+// whips back up. The body leans into the lane and lunges with it (krakenPose).
+function drawSlams(){
+  if (!state.hazards.length) return;
+  const k = state.boss && state.boss.kind === 'kraken' && !state.boss.ref.dead ? state.boss.ref : null;
+  if (!k) return;
+  const P = krakenPose(k), t = state.time, r = k.r;
+  for (let i=0;i<state.hazards.length;i++){
+    const h = state.hazards[i];
+    const ex = laneX(h.lane), side = clamp(Math.round((ex - k.x)/laneW()), -1, 1);
+    const sx = k.x + P.dx + side*r*0.55, sy = k.y + P.dy + r*0.3;
+    const reach = sy + r*0.9 + state.playH*0.14;
+    let tx = ex, ey, curl, hot;
+    if (h.warn > 0){
+      const p = clamp(1 - h.warn/h.maxWarn, 0, 1), e3 = 1 - Math.pow(1 - Math.min(1, p*2.2), 3);
+      ey = lerp(sy + r*0.5, reach, e3);
+      tx = lerp(sx + side*r*0.4, ex, 0.4 + 0.6*e3);
+      curl = (side || 1)*((1 - p)*30 + 10) + Math.sin(t*(30 + 30*p))*2*p; // coiled, trembling as it tenses
+      hot = p;
+    } else if (h.active > 0){
+      const sh = clamp((h.maxActive - h.active)/0.08, 0, 1);
+      ey = lerp(reach, state.reefY + 10, 1 - (1 - sh)*(1 - sh));
+      curl = (side || 1)*4; hot = 1;
+    } else {
+      const kk = clamp(h.retract/0.3, 0, 1);
+      ey = lerp(sy + r*0.5, state.reefY + 10, kk*kk);
+      curl = (side || 1)*(18*(1 - kk) + 4); hot = kk;
+    }
+    if (h.active > 0){
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      drawGlow('255,46,99', ex, state.reefY, 72, 0.85*(h.active/h.maxActive));
+      ctx.restore();
+    }
+    drawTentacle(sx, sy, tx, ey, 28, 8, t*9 + h.lane*2, curl, k.rage);
+    if (h.warn > 0){
+      const throb = 0.7 + 0.3*Math.sin(t*(8 + 22*hot)), lock = h.warn < 0.25 ? 1 - h.warn/0.25 : 0;
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      drawGlow('255,46,99', tx, ey, 10 + 14*hot, (0.3 + 0.6*hot)*throb);
+      if (lock > 0) drawGlow('255,220,235', tx, ey, 10 + 10*lock, 0.7*lock);
+      ctx.restore();
+    }
+  }
+}
+// The Kraken leans towards the lanes it aims at, rises a little as it coils, and lunges down on the strike.
+function krakenPose(e){
+  let lean = 0, lunge = 0, coil = 0;
+  for (let i=0;i<state.hazards.length;i++){
+    const h = state.hazards[i];
+    const dir = clamp((laneX(h.lane) - e.x)/laneW(), -1, 1);
+    if (h.warn > 0){ const p = 1 - h.warn/h.maxWarn; lean += dir*p; coil = Math.max(coil, p); }
+    else if (h.active > 0){ lean += dir; lunge = 1; }
+    else { const k = clamp(h.retract/0.3, 0, 1); lean += dir*k; lunge = Math.max(lunge, k); }
+  }
+  lean = clamp(lean, -1, 1);
+  return { dx: lean*e.r*0.3, dy: lunge*e.r*0.4 - coil*e.r*0.15, rot: lean*0.18 };
+}
+// A tapered, muscular arm along an S-curve (curl bends it), suction cups down one side. Raging, it flushes
+// crimson with a glowing vein.
+function drawTentacle(sx, sy, ex, ey, w0, w1, ph, curl, rage){
+  const c1x = sx + curl, c1y = lerp(sy, ey, 0.3), c2x = ex - curl*0.7 + Math.sin(ph)*3, c2y = lerp(sy, ey, 0.66);
+  const N = 18, L = [], R = [], C = [], M = [];
+  for (let i=0;i<=N;i++){
+    const t = i/N, u = 1 - t;
+    const x = u*u*u*sx + 3*u*u*t*c1x + 3*u*t*t*c2x + t*t*t*ex, y = u*u*u*sy + 3*u*u*t*c1y + 3*u*t*t*c2y + t*t*t*ey;
+    const dx = 3*u*u*(c1x - sx) + 6*u*t*(c2x - c1x) + 3*t*t*(ex - c2x), dy = 3*u*u*(c1y - sy) + 6*u*t*(c2y - c1y) + 3*t*t*(ey - c2y);
+    const len = Math.hypot(dx, dy) || 1, nx = -dy/len, ny = dx/len;
+    const w = lerp(w0, w1, t)*(1 + 0.08*Math.sin(t*12 + ph))/2;
+    L.push(x + nx*w, y + ny*w); R.push(x - nx*w, y - ny*w); C.push(x + nx*w*0.5, y + ny*w*0.5, w); M.push(x, y);
+  }
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(L[0], L[1]);
+  for (let i=2;i<L.length;i+=2) ctx.lineTo(L[i], L[i+1]);
+  for (let i=R.length-2;i>=0;i-=2) ctx.lineTo(R[i], R[i+1]);
+  ctx.closePath();
+  ctx.fillStyle = rage ? '#6E1248' : '#4E1870'; ctx.fill();
+  ctx.strokeStyle = rage ? 'rgba(255,70,110,0.95)' : 'rgba(255,46,99,0.85)'; ctx.lineWidth = 2; ctx.stroke();
+  if (rage){
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.strokeStyle = 'rgba(255,60,90,0.75)'; ctx.lineWidth = 1.6; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(M[0], M[1]);
+    for (let i=2;i<M.length;i+=2) ctx.lineTo(M[i], M[i+1]);
+    ctx.stroke();
+    ctx.globalCompositeOperation = 'source-over';
+  }
+  ctx.fillStyle = rage ? 'rgba(255,150,170,0.9)' : 'rgba(255,170,210,0.85)';
+  for (let i=6;i<C.length;i+=6){
+    ctx.beginPath(); ctx.arc(C[i], C[i+1], Math.max(1.4, C[i+2]*0.3), 0, 6.2832); ctx.fill();
   }
   ctx.restore();
 }
@@ -2091,9 +3090,16 @@ function drawPet(){
   ctx.save();
   ctx.strokeStyle = 'rgba(143,247,210,0.18)'; ctx.lineWidth = 2;
   ctx.beginPath(); ctx.arc(x, y, 12*sc, 0, 6.2832); ctx.stroke();
-  const blink = left < 5 && Math.sin(state.time*(left < 2 ? 24 : 12)) < 0;
-  ctx.strokeStyle = blink ? 'rgba(255,201,222,0.9)' : 'rgba(143,247,210,0.75)';
-  ctx.beginPath(); ctx.arc(x, y, 12*sc, -Math.PI/2, -Math.PI/2 + 6.2832*clamp(left/pet.max, 0, 1)); ctx.stroke();
+  const held = state.phase !== 'waves', frac = clamp(left/pet.max, 0, 1);
+  const blink = !held && left < 5 && Math.sin(state.time*(left < 2 ? 24 : 12)) < 0;
+  ctx.strokeStyle = blink ? 'rgba(255,201,222,0.9)' : 'rgba(143,247,210,' + (held ? 0.6 + 0.3*Math.sin(state.time*3) : 0.75).toFixed(3) + ')';
+  ctx.beginPath(); ctx.arc(x, y, 12*sc, -Math.PI/2, -Math.PI/2 + 6.2832*frac); ctx.stroke();
+  if (held){
+    // Held during the boss: a light sweeps along the ring, like the paused Glow meter.
+    const a = -Math.PI/2 + 6.2832*frac*((state.time*0.8) % 1);
+    ctx.strokeStyle = 'rgba(234,251,255,0.7)'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(x, y, 12*sc, Math.max(-Math.PI/2, a - 0.45), a); ctx.stroke();
+  }
   ctx.fillStyle = '#8FF7D2';
   ctx.beginPath(); ctx.ellipse(x, y, 7*sc, 6*sc, 0, 0, 6.2832); ctx.fill();
   ctx.fillStyle = '#04121F';
@@ -2105,9 +3111,10 @@ function drawPet(){
 function drawPlayer(){
   const p = state.player;
   const tier = state.glowTier;
+  const stunned = p.stunUntil > state.time;
   ctx.save();
   ctx.globalCompositeOperation = 'lighter';
-  drawGlow('79,240,224', p.x, state.reefY, 46 + tier*9, 0.85 + tier*0.03);
+  drawGlow('79,240,224', p.x, state.reefY, 46 + tier*9, (0.85 + tier*0.03)*(stunned ? 0.45 : 1));
   ctx.restore();
   // body shell
   ctx.save();
@@ -2121,7 +3128,7 @@ function drawPlayer(){
       ctx.fill();
     }
   }
-  ctx.fillStyle = '#4FF0E0';
+  ctx.fillStyle = stunned ? '#7FA8C8' : '#4FF0E0';
   ctx.beginPath();
   ctx.moveTo(0,-20);
   ctx.bezierCurveTo(15,-14,18,8,0,18);
@@ -2133,11 +3140,20 @@ function drawPlayer(){
   ctx.fillStyle = 'rgba(4,18,31,0.8)';
   ctx.beginPath(); ctx.arc(-3,-8,2,0,6.2832); ctx.fill();
   ctx.beginPath(); ctx.arc(3,-8,2,0,6.2832); ctx.fill();
+  if (stunned){
+    // Stunned by a slam: a violet ring of three dazed sparks circles the vent.
+    const sp = clamp((p.stunUntil - state.time) / CONFIG.KRAKEN_STUN, 0, 1);
+    ctx.strokeStyle = 'rgba(190,120,255,' + (0.3 + 0.4*sp).toFixed(3) + ')';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.ellipse(0, -24, 16, 5, 0, 0, 6.2832); ctx.stroke();
+    ctx.fillStyle = '#FFB8E0';
+    for (let k=0;k<3;k++){ const a = state.time*7 + k*2.094; ctx.beginPath(); ctx.arc(Math.cos(a)*16, -24 + Math.sin(a)*5, 2, 0, 6.2832); ctx.fill(); }
+  }
   ctx.restore();
 }
 // Creatures whose body never animates are drawn once into a cached sprite (per radius, icy and dpr);
 // late zones put 50+ on screen, and per-creature vector paths were the main cost of a frame.
-const STATIC_BODIES = { krill: drawKrill, darter: drawDarter, bulwark: drawBulwark, splitter: drawSplitter };
+const STATIC_BODIES = { krill: drawKrill, darter: drawDarter, bulwark: drawBulwark, splitter: drawSplitter, shellback: drawShellback };
 const bodyCache = {};
 function bodySprite(e, icy){
   // Each creature keeps its two sprites (normal, icy), so the shared lookup runs once per creature.
@@ -2206,6 +3222,170 @@ function drawEnemyGlows(){
   ctx.drawImage(glowLayer, 0, y0, glowLayer.width, y1 - y0, 0, y0/S, glowLayer.width/S, (y1 - y0)/S);
   ctx.restore();
 }
+// Brood Hive: glowing cords run from the Hive to each egg sac; nutrient beads flow down them. A popped
+// sac sends a bright shock up the cord into the Hive.
+function drawBrood(){
+  const b = state.boss;
+  const hv = b && b.kind === 'hive' && !b.ref.dead ? b.ref : null;
+  if (!hv) return;
+  const t = state.time;
+  ctx.save();
+  ctx.lineCap = 'round';
+  for (let i=0;i<state.gates.length;i++){
+    const g = state.gates[i];
+    if (g.kind !== 'sac') continue;
+    const sx = hv.x + (g.x - hv.x)*0.25, sy = hv.y + hv.r*0.45, ex = g.x, ey = g.y - 15;
+    const qx = (sx + ex)/2 + Math.sin(t*1.5 + g.id)*8, qy = (sy + ey)/2 + 12;
+    const p = 1 - g.hatch/g.hatchMax;
+    ctx.beginPath(); ctx.moveTo(sx, sy); ctx.quadraticCurveTo(qx, qy, ex, ey);
+    ctx.strokeStyle = '#3B1260'; ctx.lineWidth = 7; ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,120,200,' + (0.4 + 0.3*p + 0.15*Math.sin(t*6 + g.id)).toFixed(3) + ')'; ctx.lineWidth = 2.4; ctx.stroke();
+    ctx.globalCompositeOperation = 'lighter';
+    for (let j=0;j<3;j++){
+      const u = (t*(0.8 + p) + j/3) % 1, v = 1 - u;
+      drawGlow('255,120,200', v*v*sx + 2*v*u*qx + u*u*ex, v*v*sy + 2*v*u*qy + u*u*ey, 7, 0.9);
+    }
+    ctx.globalCompositeOperation = 'source-over';
+  }
+  for (let i=0;i<state.gates.length;i++){
+    const g = state.gates[i];
+    if (g.kind === 'sac') drawSac(g);
+  }
+  ctx.globalCompositeOperation = 'lighter';
+  for (let i=0;i<state.pulses.length;i++){
+    const q = state.pulses[i], u = clamp(q.t/q.max, 0, 1);
+    const px = lerp(q.x, hv.x, u*u), py = lerp(q.y, hv.y + hv.r*0.3, u*u);
+    ctx.strokeStyle = 'rgba(184,255,242,0.9)'; ctx.lineWidth = 3.5;
+    ctx.beginPath(); ctx.moveTo(lerp(q.x, px, 0.6), lerp(q.y, py, 0.6)); ctx.lineTo(px, py); ctx.stroke();
+    drawGlow('184,255,242', px, py, 22, 1);
+  }
+  ctx.restore();
+}
+// Under the creatures: the Brood Hive's cords and sacs, and the Angler King's Lantern Orb filaments with
+// the target ring each orb closes on the reef (it flashes in the last stretch: be out of that lane).
+function drawBossUnder(){
+  drawBrood();
+  const a = anglerKing();
+  if (!a) return;
+  const t = state.time, w = laneW(), bottom = state.reefY;
+  const ax = a.x + a.r*0.2 + Math.sin(t*2)*a.r*0.3, ay = a.y - a.r*1.2;
+  ctx.save();
+  ctx.lineCap = 'round';
+  if (a.dropT > 0){
+    const p = 1 - a.dropT/CONFIG.ORB_DROP;
+    for (let i=0;i<a.dropLanes.length;i++){
+      const rad = w*0.42;
+      ctx.strokeStyle = 'rgba(255,170,90,' + (0.35*p).toFixed(3) + ')'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.ellipse(laneX(a.dropLanes[i]), bottom + 4, rad, rad*0.38, 0, 0, 6.2832); ctx.stroke();
+    }
+  }
+  for (let i=0;i<state.enemies.length;i++){
+    const o = state.enemies[i];
+    if (o.type !== 'lanternorb' || o.dead) continue;
+    const prog = clamp((o.y - o.y0)/Math.max(1, bottom - o.y0), 0, 1);
+    const fin = prog > 0.72 ? (prog - 0.72)/0.28 : 0, flash = fin ? 0.5 + 0.5*Math.sin(t*(14 + 16*fin)) : 0;
+    // A tenuous filament back to the lure, fading as the orb sinks.
+    ctx.strokeStyle = 'rgba(255,150,110,' + (0.12 + 0.5*(1 - prog)).toFixed(3) + ')'; ctx.lineWidth = 1.3;
+    ctx.beginPath();
+    for (let k=0;k<=14;k++){
+      const u = k/14, x = lerp(ax, o.x, u) + Math.sin(u*Math.PI)*16 + Math.sin(u*10 - t*4)*2, y = lerp(ay, o.y - o.r, u);
+      if (k) ctx.lineTo(x, y); else ctx.moveTo(x, y);
+    }
+    ctx.stroke();
+    const cx = laneX(o.lane), rad = lerp(w*0.42, 18, prog);
+    if (fin > 0){
+      const g = ctx.createLinearGradient(0, bottom - state.playH*0.3, 0, bottom);
+      g.addColorStop(0, 'rgba(255,60,50,0)');
+      g.addColorStop(1, 'rgba(255,60,50,' + (0.1 + 0.3*fin*(0.5 + 0.5*flash)).toFixed(3) + ')');
+      ctx.fillStyle = g; ctx.fillRect(cx - w/2, bottom - state.playH*0.3, w, state.playH*0.3);
+    }
+    ctx.strokeStyle = fin > 0 && flash > 0.5 ? 'rgba(255,235,200,0.95)' : 'rgba(255,170,90,' + (0.3 + 0.5*prog).toFixed(3) + ')';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.ellipse(cx, bottom + 4, rad, rad*0.38, 0, 0, 6.2832); ctx.stroke();
+    ctx.globalCompositeOperation = 'lighter';
+    drawGlow('255,90,60', cx, bottom, 20 + 30*prog, 0.15 + 0.4*prog + 0.3*fin*flash);
+    ctx.globalCompositeOperation = 'source-over';
+  }
+  ctx.restore();
+}
+// Over the creatures, Maelstrom only: the golden arc that shows which head opens its core next, and the
+// Cross-Lane Current (ribbons with marching chevrons; they brighten and race when the sweep hits).
+function drawBossOver(){
+  const b = state.boss;
+  if (!b || b.dead || b.kind !== 'maelstrom') return;
+  const t = state.time, W = state.W;
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  let alive = 0;
+  for (let i=0;i<b.segments.length;i++) if (!b.segments[i].dead) alive++;
+  if (alive > 1 && b.rotT < CONFIG.CORE_TELL){
+    const a = b.segments[b.open], n = b.segments[nextCore(b)], u = clamp(1 - b.rotT/CONFIG.CORE_TELL, 0, 1);
+    const mx = (a.x + n.x)/2, my = Math.min(a.y, n.y) - 40 - Math.abs(a.x - n.x)*0.18;
+    ctx.strokeStyle = 'rgba(255,215,106,' + (0.35 + 0.5*u).toFixed(3) + ')'; ctx.lineWidth = 2.5 + 2*u;
+    ctx.setLineDash([10, 7]); ctx.lineDashOffset = -t*90*Math.sign(n.x - a.x || 1);
+    ctx.beginPath(); ctx.moveTo(a.x, a.y - a.r*0.6); ctx.quadraticCurveTo(mx, my, n.x, n.y - n.r*0.6); ctx.stroke();
+    ctx.setLineDash([]);
+    const v = 1 - u, bx = v*v*a.x + 2*v*u*mx + u*u*n.x, by = v*v*(a.y - a.r*0.6) + 2*v*u*my + u*u*(n.y - n.r*0.6);
+    drawGlow('255,215,106', bx, by, 16, 0.95);
+    ctx.strokeStyle = 'rgba(255,215,106,' + (0.9*u).toFixed(3) + ')'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.arc(n.x, n.y, n.r*(1.6 - 0.45*u), 0, 6.2832); ctx.stroke();
+  }
+  const c = b.current;
+  if (c){
+    const warnP = c.warn > 0 ? 1 - c.warn/CONFIG.CURRENT_WARN : 1;
+    const a = c.warn > 0 ? 0.25 + 0.6*warnP : 1 - c.t/CONFIG.CURRENT_DUR;
+    const speed = c.warn > 0 ? 70 : 520;
+    for (let k=0;k<3;k++){
+      const y0 = state.topY + state.playH*(0.3 + 0.22*k);
+      for (let pass=0;pass<2;pass++){
+        ctx.strokeStyle = pass ? 'rgba(255,215,106,' + (0.75*a).toFixed(3) + ')' : 'rgba(79,240,200,' + (0.2*a).toFixed(3) + ')';
+        ctx.lineWidth = pass ? 2 : 12;
+        ctx.beginPath();
+        for (let x=0;x<=W;x+=12){ const y = y0 + Math.sin(x*0.03 - t*6*c.dir + k)*4; if (x) ctx.lineTo(x, y); else ctx.moveTo(x, y); }
+        ctx.stroke();
+      }
+      ctx.strokeStyle = 'rgba(255,240,190,' + (0.9*a).toFixed(3) + ')'; ctx.lineWidth = 3;
+      for (let j=0;j<6;j++){
+        const x = (((j/6)*W + c.dir*t*speed + k*37) % W + W) % W, y = y0 + Math.sin(x*0.03 - t*6*c.dir + k)*4;
+        ctx.beginPath(); ctx.moveTo(x - c.dir*7, y - 7); ctx.lineTo(x + c.dir*2, y); ctx.lineTo(x - c.dir*7, y + 7); ctx.stroke();
+      }
+    }
+  }
+  ctx.restore();
+}
+function drawSac(g){
+  const t = state.time, p = clamp(1 - g.hatch/g.hatchMax, 0, 1), late = p > 0.72;
+  const R = 16 + 4*p + Math.sin(t*(3 + 7*p) + g.id)*1.2;
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  drawGlow(late ? '255,106,61' : '255,120,200', g.x, g.y, R*2.3, 0.45 + 0.35*p);
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.translate(g.x, g.y);
+  ctx.fillStyle = 'rgba(96,22,92,0.78)';
+  ctx.beginPath(); ctx.ellipse(0, 0, R*0.9, R, 0, 0, 6.2832); ctx.fill();
+  for (let j=0;j<4;j++){
+    const bx = Math.cos(t*(2.5 + p*4) + j*1.6)*R*0.38, by = Math.sin(t*(3.2 + p*4) + j*2.1)*R*0.42;
+    ctx.fillStyle = j % 2 ? '#FF9E5C' : '#FF6A3D';
+    ctx.beginPath(); ctx.ellipse(bx, by, 2.6 + p*1.6, 2 + p*1.2, t*3 + j, 0, 6.2832); ctx.fill();
+  }
+  ctx.strokeStyle = '#FF8AD0'; ctx.lineWidth = 1.8;
+  ctx.beginPath(); ctx.ellipse(0, 0, R*0.9, R, 0, 0, 6.2832); ctx.stroke();
+  ctx.fillStyle = 'rgba(255,220,240,0.5)';
+  ctx.beginPath(); ctx.ellipse(-R*0.35, -R*0.45, R*0.22, R*0.12, -0.6, 0, 6.2832); ctx.fill();
+  // hatch countdown: the ring fills and turns coral, then blinks just before the swarm breaks out
+  const blink = late && Math.sin(t*22) > 0;
+  ctx.strokeStyle = 'rgba(255,255,255,0.12)'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.arc(0, 0, R + 6, 0, 6.2832); ctx.stroke();
+  ctx.strokeStyle = late ? (blink ? '#FFE9B8' : '#FF6A3D') : '#FF8AD0';
+  ctx.beginPath(); ctx.arc(0, 0, R + 6, -Math.PI/2, -Math.PI/2 + 6.2832*p); ctx.stroke();
+  if (g.charge > 0){
+    const hf = clamp(1 - g.charge/g.needed, 0, 1);
+    ctx.fillStyle = 'rgba(4,18,31,0.75)'; ctx.fillRect(-15, R + 12, 30, 3);
+    ctx.fillStyle = '#B8FFF2'; ctx.fillRect(-15, R + 12, 30*hf, 3);
+  }
+  ctx.restore();
+}
 function drawEnemies(){
   drawEnemyGlows();
   // Pass 2: bodies and health bars.
@@ -2221,11 +3401,16 @@ function drawEnemies(){
       ctx.translate(e.x, e.y);
       if (e.type === 'drifter') drawDrifter(e, icy);
       else if (e.type === 'shade') drawShade(e, icy);
+      else if (e.type === 'leech') drawLeech(e, icy);
       else if (e.type === 'maelstrom') drawMaelstrom(e);
+      else if (e.type === 'lanternorb') drawOrb(e);
       else if (e.type === 'anglerking') drawAngler(e);
+      else if (e.type === 'kraken') drawKraken(e);
+      else if (e.type === 'broodhive') drawHive(e);
       ctx.restore();
     }
-    if (e.maxHp > 6 && !e.boss){
+    if (e.type === 'shellback') drawShellShield(e, icy);
+    if (e.maxHp > 6 && !e.boss && e.type !== 'lanternorb'){
       const w = e.r*2, hf = clamp(e.hp/e.maxHp,0,1);
       ctx.fillStyle = 'rgba(4,18,31,0.7)';
       ctx.fillRect(e.x-w/2, e.y-e.r-9, w, 3);
@@ -2327,33 +3512,177 @@ function drawShade(e, icy){
   ctx.fillStyle = '#1B0733';
   ctx.beginPath(); ctx.arc(0,-r*0.1, 1.5, 0, 6.2832); ctx.fill();
 }
-function drawMaelstrom(e){
+// Leech: a slender lamprey, chartreuse-mint with crimson eyes. Head first while hunting; latched, it
+// hangs under the gate's rim, head up, siphoning amber sparks while its tail lashes.
+function drawLeech(e, icy){
+  const r = e.r, t = state.time, latched = !!e.latchedGate;
+  if (latched){
+    const pulse = 0.5 + 0.5*Math.sin(t*10 + e.phase);
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    drawGlow('212,255,106', 0, -r*1.05, 14 + 5*pulse, 0.55 + 0.35*pulse);
+    ctx.restore();
+    ctx.rotate(Math.PI);
+  } else if (e.dashT < 0.3){
+    ctx.rotate(-e.dashDir*0.6*(1 - e.dashT/0.3));
+  }
+  const body = icy ? '#BFEFFF' : '#6FF0B0', stripe = icy ? '#EAFBFF' : '#E4FF7A';
+  const sp = t*(latched ? 13 : 9) + e.phase, seg = r*0.42;
+  const P = [0, r*0.35];
+  for (let k=1;k<=7;k++) P.push(Math.sin(sp - k*0.75)*(1 + k*0.95), r*0.35 - k*seg);
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.strokeStyle = body;
+  for (let k=1;k<=7;k++){
+    ctx.lineWidth = r*(0.9 - k*0.09);
+    ctx.beginPath(); ctx.moveTo(P[k*2-2], P[k*2-1]); ctx.lineTo(P[k*2], P[k*2+1]); ctx.stroke();
+  }
+  ctx.strokeStyle = stripe; ctx.lineWidth = r*0.16;
+  ctx.beginPath(); ctx.moveTo(P[0], P[1]);
+  for (let k=1;k<=6;k++) ctx.lineTo(P[k*2], P[k*2+1]);
+  ctx.stroke();
+  const tx = P[14], ty = P[15];
+  ctx.fillStyle = stripe;
+  ctx.beginPath(); ctx.moveTo(tx, ty + 2); ctx.lineTo(tx - r*0.35, ty - r*0.5); ctx.lineTo(tx + r*0.35, ty - r*0.5); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = body;
+  ctx.beginPath(); ctx.ellipse(0, r*0.5, r*0.56, r*0.6, 0, 0, 6.2832); ctx.fill();
+  ctx.fillStyle = '#1E5A40';
+  ctx.beginPath(); ctx.arc(0, r*0.9, r*0.2, 0, 6.2832); ctx.fill();
+  ctx.strokeStyle = stripe; ctx.lineWidth = 1.6;
+  ctx.beginPath(); ctx.arc(0, r*0.9, r*0.24, 0, 6.2832); ctx.stroke();
+  ctx.fillStyle = '#FF2E63';
+  ctx.beginPath(); ctx.arc(-r*0.27, r*0.42, r*0.13, 0, 6.2832); ctx.arc(r*0.27, r*0.42, r*0.13, 0, 6.2832); ctx.fill();
+  ctx.fillStyle = '#FFE9B8';
+  ctx.beginPath(); ctx.arc(-r*0.24, r*0.39, 0.9, 0, 6.2832); ctx.arc(r*0.3, r*0.39, 0.9, 0, 6.2832); ctx.fill();
+}
+// Shellback: a heavy nautilus, its coiled shell facing the reef behind a glowing front carapace (the
+// shield arc is drawn per frame so it can glint). The body is a cached sprite.
+function drawShellback(e, icy){
   const r = e.r;
-  ctx.strokeStyle = '#7928CA';
-  ctx.lineWidth = 3;
-  for (let i=0;i<3;i++){
+  ctx.lineCap = 'round';
+  ctx.strokeStyle = icy ? '#CDEFFF' : '#FF6A3D'; ctx.lineWidth = 2.2;
+  for (let i=-2;i<=2;i++){
+    ctx.beginPath(); ctx.moveTo(i*r*0.2, r*0.55); ctx.quadraticCurveTo(i*r*0.32, r*0.95, i*r*0.26, r*1.2); ctx.stroke();
+  }
+  ctx.fillStyle = icy ? '#8FCDEB' : '#8A4A2A';
+  ctx.beginPath(); ctx.arc(0, -r*0.08, r*0.92, 0, 6.2832); ctx.fill();
+  ctx.strokeStyle = icy ? '#DFF6FF' : '#E9B37A'; ctx.lineWidth = r*0.13;
+  for (let i=0;i<6;i++){
+    const a = -2.7 + i*0.62;
     ctx.beginPath();
-    for (let a=0;a<=6.2832;a+=0.3){
-      const rad = r*(0.4+i*0.28) + Math.sin(a*3 + state.time*3 + e.phase)*5;
-      const x = Math.cos(a+state.time*1.5*(i%2?1:-1))*rad;
-      const y = Math.sin(a+state.time*1.5*(i%2?1:-1))*rad;
-      if (a===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
-    }
+    ctx.moveTo(Math.cos(a)*r*0.86, -r*0.08 + Math.sin(a)*r*0.86);
+    ctx.quadraticCurveTo(Math.cos(a + 0.5)*r*0.55, -r*0.08 + Math.sin(a + 0.5)*r*0.55, Math.cos(a + 0.9)*r*0.3, -r*0.08 + Math.sin(a + 0.9)*r*0.3);
     ctx.stroke();
   }
+  ctx.strokeStyle = icy ? '#5FA6C8' : '#4A2212'; ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  for (let a=0;a<=10.5;a+=0.35){
+    const rad = r*0.06 + a*r*0.078;
+    const x = Math.cos(a)*rad, y = -r*0.08 + Math.sin(a)*rad;
+    if (a === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+  ctx.fillStyle = icy ? '#5FA6C8' : '#3A1A0E';
+  ctx.beginPath(); ctx.ellipse(0, r*0.62, r*0.78, r*0.3, 0, 0, Math.PI); ctx.fill();
   ctx.fillStyle = '#FF2E63';
-  ctx.beginPath(); ctx.arc(0,0, r*0.28 + Math.sin(state.time*5)*2,0,6.2832); ctx.fill();
+  ctx.beginPath(); ctx.arc(-r*0.34, r*0.6, r*0.09, 0, 6.2832); ctx.arc(r*0.34, r*0.6, r*0.09, 0, 6.2832); ctx.fill();
 }
+function drawShellShield(e, icy){
+  const r = e.r, t = state.time;
+  const glint = e.glintT > t ? (e.glintT - t)/0.12 : 0, pierce = e.pierceT > t ? (e.pierceT - t)/0.14 : 0;
+  const cy = e.y - r*0.02, a0 = Math.PI*0.14, a1 = Math.PI*0.86;
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.lineCap = 'round';
+  ctx.strokeStyle = 'rgba(255,214,150,' + (0.22 + 0.1*Math.sin(t*3 + e.phase) + 0.5*glint).toFixed(3) + ')';
+  ctx.lineWidth = 8 + 4*glint;
+  ctx.beginPath(); ctx.arc(e.x, cy, r*1.02, a0, a1); ctx.stroke();
+  ctx.strokeStyle = glint ? '#FFD38A' : (icy ? '#EAF8FF' : '#FFE3B0'); // a warm glint, never a white flash
+  ctx.lineWidth = 2.6;
+  ctx.beginPath(); ctx.arc(e.x, cy, r*1.02, a0, a1); ctx.stroke();
+  if (pierce > 0){
+    ctx.strokeStyle = 'rgba(184,255,242,' + pierce.toFixed(3) + ')';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(e.x - 4, cy + r*1.25); ctx.lineTo(e.x + 3, cy + r*0.85); ctx.lineTo(e.x - 3, cy + r*0.45); ctx.lineTo(e.x + 2, cy);
+    ctx.stroke();
+    drawGlow('184,255,242', e.x, cy + r, 16, pierce);
+  }
+  ctx.restore();
+}
+// Maelstrom head: counter-rotating rings. Winding up a surge, the rings pull in and a cyan eye opens;
+// after a head breaks the rest spin up (e.rot accumulates, e.spin is the burst).
+// Maelstrom head. Armoured: its three current rings pull in tight, thick and dark violet, over a dim shut
+// core. Open: the rings spread and turn amber around a bright golden core, ringed by a swirling energy arc.
+function drawMaelstrom(e){
+  const r = e.r, rot = e.rot || 0, t = state.time, k = e.openK || 0;
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  if (k > 0.02) drawGlow('255,190,80', 0, 0, r*(1.5 + 0.2*Math.sin(t*6)), 0.3 + 0.55*k);
+  if (e.spin > 0) drawGlow('150,110,255', 0, 0, r*1.4, 0.4*e.spin/1.2);
+  ctx.restore();
+  ctx.lineCap = 'round';
+  const col = 'rgb(' + mixArr([46,20,102], [255,176,72], k).join(',') + ')';
+  for (let i=0;i<3;i++){
+    ctx.strokeStyle = col;
+    ctx.lineWidth = lerp(5.5, 2.4, k);
+    ctx.beginPath();
+    for (let a=0;a<=6.2832;a+=0.3){
+      const rad = r*(0.4 + i*0.28)*lerp(0.82, 1.12, k) + Math.sin(a*3 + t*3 + e.phase)*(2 + 3*k);
+      const x = Math.cos(a + rot*(i%2?1:-1))*rad, y = Math.sin(a + rot*(i%2?1:-1))*rad;
+      if (a===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+    }
+    ctx.closePath();
+    ctx.stroke();
+  }
+  if (k < 0.6){
+    // Armour sheen: cold arcs sliding round the shell.
+    ctx.strokeStyle = 'rgba(160,130,255,' + (0.55*(1 - k)).toFixed(3) + ')'; ctx.lineWidth = 1.6;
+    for (let j=0;j<3;j++){ const a0 = -rot*1.3 + j*2.094; ctx.beginPath(); ctx.arc(0, 0, r*0.98, a0, a0 + 0.9); ctx.stroke(); }
+  }
+  if (k > 0.1){
+    // Energy arcs whirling round the open core.
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.strokeStyle = 'rgba(255,225,140,' + (0.85*k).toFixed(3) + ')'; ctx.lineWidth = 3;
+    for (let j=0;j<2;j++){ const a0 = t*5 + j*3.1416; ctx.beginPath(); ctx.arc(0, 0, r*1.2, a0, a0 + 1.9); ctx.stroke(); }
+    ctx.restore();
+  }
+  const cr = lerp(r*0.16, r*0.34, k) + Math.sin(t*7)*1.5*k;
+  ctx.fillStyle = k > 0.5 ? '#FFC94D' : '#3A1F70';
+  ctx.beginPath(); ctx.arc(0, 0, cr, 0, 6.2832); ctx.fill();
+  if (k > 0.5){
+    ctx.fillStyle = '#FFF6D6';
+    ctx.beginPath(); ctx.arc(0, 0, cr*0.5, 0, 6.2832); ctx.fill();
+  } else {
+    ctx.fillStyle = 'rgba(170,140,255,0.7)';
+    ctx.beginPath(); ctx.arc(-cr*0.3, -cr*0.3, 1.6, 0, 6.2832); ctx.fill();
+  }
+}
+// Angler King. Its lure swells and dips before it lets an orb go, and its stalk stays dark while one is
+// out. Abyssal Hunt (below half health): a crimson aura, a glowing jaw and flaring eyes.
 function drawAngler(e){
-  const r = e.r;
-  ctx.fillStyle = '#6B21B0';
+  const r = e.r, t = state.time, rage = e.rage;
+  const st = e.stagger > 0 ? e.stagger/0.6 : 0;
+  if (st > 0) ctx.translate(Math.sin(t*50)*4*st, -st*r*0.15);
+  const drop = e.dropT > 0 ? 1 - e.dropT/CONFIG.ORB_DROP : 0;
+  ctx.translate(0, Math.sin(drop*Math.PI)*r*0.25);
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  if (rage) drawGlow('255,46,99', 0, 0, r*1.7, 0.32 + 0.15*Math.sin(t*7));
+  ctx.restore();
+  ctx.fillStyle = rage ? '#74207A' : '#6B21B0';
   ctx.beginPath(); ctx.ellipse(0,0,r,r*0.8,0,0,6.2832); ctx.fill();
-  ctx.fillStyle = '#7928CA';
+  ctx.fillStyle = rage ? '#93309A' : '#7928CA';
   ctx.beginPath(); ctx.ellipse(0,-r*0.15,r*0.9,r*0.6,0,0,6.2832); ctx.fill();
   // jaw
   ctx.fillStyle = '#4A1480';
   ctx.beginPath();
   ctx.moveTo(-r*0.6,r*0.1); ctx.lineTo(r*0.6,r*0.1); ctx.lineTo(0,r*0.85); ctx.closePath(); ctx.fill();
+  if (rage){
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    drawGlow('255,90,60', 0, r*0.4, r*0.6, 0.5 + 0.2*Math.sin(t*9));
+    ctx.restore();
+  }
   // teeth
   ctx.fillStyle = '#FFE9B8';
   for (let i=-2;i<=2;i++){
@@ -2361,20 +3690,192 @@ function drawAngler(e){
     ctx.beginPath(); ctx.moveTo(x-2,r*0.12); ctx.lineTo(x+2,r*0.12); ctx.lineTo(x,r*0.36); ctx.closePath(); ctx.fill();
   }
   // eye
-  ctx.fillStyle = '#FF2E63';
-  ctx.beginPath(); ctx.arc(-r*0.35,-r*0.25, r*0.16,0,6.2832); ctx.fill();
+  if (rage){
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    drawGlow('255,40,60', -r*0.35, -r*0.25, r*0.6, 0.85 + 0.15*Math.sin(t*11));
+    ctx.restore();
+    ctx.fillStyle = '#FFE6E6';
+    ctx.beginPath(); ctx.arc(-r*0.35,-r*0.25, r*0.19,0,6.2832); ctx.fill();
+    ctx.fillStyle = '#FF2E63';
+    ctx.beginPath(); ctx.arc(-r*0.35,-r*0.25, r*0.08,0,6.2832); ctx.fill();
+  } else {
+    ctx.fillStyle = '#FF2E63';
+    ctx.beginPath(); ctx.arc(-r*0.35,-r*0.25, r*0.16,0,6.2832); ctx.fill();
+  }
   // lure
-  const lx = Math.sin(state.time*2)*r*0.3;
+  const lx = r*0.2 + Math.sin(t*2)*r*0.3, ly = -r*1.2;
   ctx.strokeStyle = '#7928CA'; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.moveTo(r*0.3,-r*0.5); ctx.quadraticCurveTo(r*0.9,-r*1.1, lx - -r*0.2,-r*1.2); ctx.stroke();
-  const flick = e.lureFlash>0 ? 1 : (0.5+0.5*Math.sin(state.time*6));
+  ctx.beginPath(); ctx.moveTo(r*0.3,-r*0.5); ctx.quadraticCurveTo(r*0.9,-r*1.1, lx, ly); ctx.stroke();
+  let out = false;
+  for (let i=0;i<state.enemies.length;i++) if (state.enemies[i].type === 'lanternorb'){ out = true; break; }
   ctx.save();
   ctx.globalCompositeOperation='lighter';
-  drawGlow('255,46,99', lx - -r*0.2, -r*1.2, r*0.5, flick);
+  if (out) drawGlow('255,90,60', lx, ly, r*0.22, 0.3);
+  else {
+    const sw = 1 + 0.9*drop;
+    drawGlow(rage ? '255,60,60' : '255,120,70', lx, ly, r*0.5*sw, (rage ? 0.8 : 0.55) + 0.25*Math.sin(t*6) + 0.3*drop);
+    ctx.fillStyle = '#FFD9A0';
+    ctx.beginPath(); ctx.arc(lx, ly, 3.2*sw, 0, 6.2832); ctx.fill();
+  }
   ctx.restore();
 }
+// Lantern Orb: a crimson-gold lure-bomb. A pulse ring radiates from it, a gold ring shows the health it
+// has left and cracks spread as you shoot it. In the last stretch it swells and throbs faster.
+function drawOrb(e){
+  const t = state.time, prog = clamp((e.y - e.y0)/Math.max(1, state.reefY - e.y0), 0, 1);
+  const swell = prog > 0.72 ? (prog - 0.72)/0.28 : 0;
+  const R = e.r*(1 + 0.5*swell), hf = clamp(e.hp/e.maxHp, 0, 1);
+  const beat = 0.5 + 0.5*Math.sin(t*(5 + 14*swell));
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  drawGlow('255,90,50', 0, 0, R*2.6, 0.4 + 0.3*beat*(0.6 + swell));
+  const u = (t*1.4) % 1;
+  ctx.strokeStyle = 'rgba(255,180,90,' + (0.55*(1 - u)).toFixed(3) + ')'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.arc(0, 0, R*(1.1 + 1.2*u), 0, 6.2832); ctx.stroke();
+  ctx.globalCompositeOperation = 'source-over';
+  const g = ctx.createRadialGradient(-R*0.25, -R*0.25, 1, 0, 0, R);
+  g.addColorStop(0, '#FFF1C2'); g.addColorStop(0.35, '#FFB347'); g.addColorStop(0.8, '#E0303C'); g.addColorStop(1, '#7A0F2A');
+  ctx.fillStyle = g;
+  ctx.beginPath(); ctx.arc(0, 0, R, 0, 6.2832); ctx.fill();
+  const cracks = Math.floor((1 - hf)*7);
+  ctx.strokeStyle = 'rgba(60,4,18,0.85)'; ctx.lineWidth = 1.4;
+  for (let k=0;k<cracks;k++){
+    const a = k*2.4 + e.id, a2 = a + 0.5;
+    ctx.beginPath(); ctx.moveTo(Math.cos(a)*R*0.2, Math.sin(a)*R*0.2); ctx.lineTo(Math.cos(a2)*R*0.6, Math.sin(a2)*R*0.6); ctx.lineTo(Math.cos(a)*R*0.98, Math.sin(a)*R*0.98); ctx.stroke();
+  }
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = 'rgba(4,18,31,0.6)';
+  ctx.beginPath(); ctx.arc(0, 0, R + 5, 0, 6.2832); ctx.stroke();
+  ctx.strokeStyle = '#FFD76A';
+  ctx.beginPath(); ctx.arc(0, 0, R + 5, -Math.PI/2, -Math.PI/2 + 6.2832*hf); ctx.stroke();
+  ctx.restore();
+}
+// Kraken: a looming violet cephalopod. Eight arms sway and reach into the side lanes, photophores run in
+// waves along the mantle, and its amber eyes flare while a slam is coming. The arm aimed at a lane is
+// drawn by drawSlams, straight out of the body. Raging, the mantle flushes crimson-magenta, the eyes burn
+// scarlet-white, the arms writhe faster with glowing veins and embers drift off it (updateBoss).
+const KRAKEN_ARM = [0, 1, 3, 6, 7]; // arm per lane offset -2..2 from the Kraken
+function drawKraken(e){
+  const r = e.r, t = state.time, rage = e.rage, w = laneW();
+  const P = krakenPose(e);
+  ctx.translate(P.dx, P.dy); ctx.rotate(P.rot);
+  let warn = 0;
+  const aim = {};
+  for (let i=0;i<state.hazards.length;i++){
+    const h = state.hazards[i];
+    aim[KRAKEN_ARM[clamp(Math.round((laneX(h.lane) - e.x)/w), -2, 2) + 2]] = true;
+    if (h.warn > 0) warn = Math.max(warn, 1 - h.warn/h.maxWarn);
+  }
+  const pulse = 0.5 + 0.5*Math.sin(t*5);
+  if (rage){
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    drawGlow('255,30,110', 0, -r*0.45, r*2, 0.35 + 0.2*pulse);
+    ctx.restore();
+  }
+  ctx.lineCap = 'round';
+  for (let i=0;i<8;i++){
+    if (aim[i]) continue; // the striking arm is drawn by drawSlams, straight out of the body
+    const s = (i - 3.5)/3.5;
+    const spread = s*r*(1.3 + 0.25*Math.sin(t*0.8 + i));
+    let px = s*r*0.55, py = r*0.3;
+    for (let k=1;k<=6;k++){
+      const f = k/6;
+      const x = s*r*0.55 + spread*f + Math.sin(t*(rage ? 4.6 : 2.2) + i*1.3 - k*0.7)*(3 + (rage ? 10 : 7)*f);
+      const y = r*0.3 + f*r*(1.25 - 0.4*Math.abs(s)) + Math.cos(t*(rage ? 3 : 1.7) + i - k*0.6)*3*f;
+      ctx.strokeStyle = rage ? (k < 4 ? '#5A1040' : '#7A1A55') : (k < 4 ? '#3E1259' : '#5A1A7A');
+      ctx.lineWidth = lerp(10, 2.2, f);
+      ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(x, y); ctx.stroke();
+      if (rage){ ctx.strokeStyle = 'rgba(255,60,95,' + (0.45 + 0.35*pulse).toFixed(3) + ')'; ctx.lineWidth = 1.2; ctx.stroke(); }
+      px = x; py = y;
+    }
+    if (rage){ ctx.save(); ctx.globalCompositeOperation = 'lighter'; drawGlow('255,46,99', px, py, 7, 0.8); ctx.restore(); }
+    ctx.fillStyle = rage ? '#FF3355' : '#FF7AA8';
+    ctx.beginPath(); ctx.arc(px, py, rage ? 2.8 : 2, 0, 6.2832); ctx.fill();
+  }
+  ctx.fillStyle = rage ? '#6A0F45' : '#3E1259';
+  ctx.beginPath();
+  ctx.moveTo(-r*0.8, r*0.35);
+  ctx.bezierCurveTo(-r*0.98, -r*0.4, -r*0.5, -r*1.3, 0, -r*1.42);
+  ctx.bezierCurveTo(r*0.5, -r*1.3, r*0.98, -r*0.4, r*0.8, r*0.35);
+  ctx.quadraticCurveTo(0, r*0.62, -r*0.8, r*0.35);
+  ctx.fill();
+  ctx.fillStyle = rage ? 'rgb(' + Math.round(150 + 40*pulse) + ',30,' + Math.round(95 + 20*pulse) + ')' : '#5E2088';
+  ctx.beginPath();
+  ctx.moveTo(-r*0.5, r*0.05);
+  ctx.bezierCurveTo(-r*0.62, -r*0.5, -r*0.3, -r*1.15, 0, -r*1.25);
+  ctx.bezierCurveTo(r*0.3, -r*1.15, r*0.62, -r*0.5, r*0.5, r*0.05);
+  ctx.quadraticCurveTo(0, r*0.25, -r*0.5, r*0.05);
+  ctx.fill();
+  ctx.fillStyle = rage ? '#6A0F45' : '#3E1259';
+  ctx.beginPath(); ctx.moveTo(-r*0.55, -r*0.9); ctx.quadraticCurveTo(-r*1.05, -r*1.05, -r*0.85, -r*1.35); ctx.quadraticCurveTo(-r*0.5, -r*1.2, -r*0.38, -r*1.2); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(r*0.55, -r*0.9); ctx.quadraticCurveTo(r*1.05, -r*1.05, r*0.85, -r*1.35); ctx.quadraticCurveTo(r*0.5, -r*1.2, r*0.38, -r*1.2); ctx.fill();
+  const spd = rage ? 9 : 4;
+  for (let j=0;j<7;j++){
+    const f = j/6, a = 0.25 + 0.75*Math.max(0, Math.sin(t*spd - j*0.8));
+    const yy = -r*1.05 + f*r*1.05, xx = r*(0.28 + 0.3*Math.sin(f*Math.PI*0.9));
+    ctx.fillStyle = (rage ? 'rgba(255,90,110,' : 'rgba(255,122,168,') + a.toFixed(3) + ')';
+    ctx.beginPath(); ctx.arc(-xx, yy, 2.2, 0, 6.2832); ctx.arc(xx, yy, 2.2, 0, 6.2832); ctx.fill();
+  }
+  if (warn > 0 || rage){
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    const ec = rage ? '255,40,60' : '255,215,106', ea = Math.max(rage ? 0.75 + 0.25*pulse : 0, 0.5 + 0.5*warn);
+    drawGlow(ec, -r*0.4, r*0.15, 12 + 14*Math.max(warn, rage ? 0.7 : 0), ea);
+    drawGlow(ec, r*0.4, r*0.15, 12 + 14*Math.max(warn, rage ? 0.7 : 0), ea);
+    ctx.restore();
+  }
+  ctx.fillStyle = rage ? '#FFF0F0' : '#FFD76A';
+  ctx.beginPath();
+  ctx.ellipse(-r*0.4, r*0.15, r*0.18, r*0.14, 0.2, 0, 6.2832);
+  ctx.ellipse(r*0.4, r*0.15, r*0.18, r*0.14, -0.2, 0, 6.2832);
+  ctx.fill();
+  ctx.fillStyle = rage ? '#C0001E' : '#1B0726';
+  const pw = r*0.13*(1 - 0.5*warn);
+  ctx.fillRect(-r*0.4 - pw, r*0.15 - 1.6, pw*2, 3.2);
+  ctx.fillRect(r*0.4 - pw, r*0.15 - 1.6, pw*2, 3.2);
+}
+// A cocked arm: base on the mantle, coiled back up and away from the lane, tip turned down at the lane head.
+// Brood Hive: a bulbous brood mother of violet lobes with glowing egg cells and a crimson maw. It
+// shudders when a shock from a popped sac reaches it.
+const HIVE_LOBES = [[0,-0.1,0.78],[-0.58,0.05,0.52],[0.58,0.05,0.52],[-0.32,-0.55,0.48],[0.32,-0.55,0.48],[-0.36,0.45,0.44],[0.36,0.45,0.44]];
+function drawHive(e){
+  const r = e.r, t = state.time, st = e.stagger > 0 ? e.stagger/0.6 : 0;
+  const br = 1 + 0.035*Math.sin(t*(e.rage ? 4 : 2.4));
+  if (st > 0) ctx.translate(Math.sin(t*55)*4*st, 0);
+  ctx.scale(br, 2 - br);
+  if (e.rage){
+    const sw = 0.5 + 0.5*Math.sin(t*4.2);
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    drawGlow('255,46,140', 0, 0, r*(1.55 + 0.25*sw), 0.3 + 0.25*sw);
+    ctx.restore();
+  }
+  ctx.strokeStyle = '#3B1260'; ctx.lineWidth = 3; ctx.lineCap = 'round';
+  for (let i=0;i<5;i++){
+    const x = (i - 2)*r*0.32, sw = Math.sin(t*2 + i*1.4)*5;
+    ctx.beginPath(); ctx.moveTo(x, r*0.55); ctx.quadraticCurveTo(x + sw, r*0.85, x - sw*0.5, r*1.08); ctx.stroke();
+  }
+  ctx.fillStyle = '#3B1260';
+  for (let i=0;i<HIVE_LOBES.length;i++){ const L = HIVE_LOBES[i]; ctx.beginPath(); ctx.arc(L[0]*r, L[1]*r, L[2]*r, 0, 6.2832); ctx.fill(); }
+  ctx.fillStyle = e.rage ? '#7A2072' : '#56208A';
+  for (let i=0;i<HIVE_LOBES.length;i++){ const L = HIVE_LOBES[i]; ctx.beginPath(); ctx.arc(L[0]*r - L[2]*r*0.15, L[1]*r - L[2]*r*0.2, L[2]*r*0.68, 0, 6.2832); ctx.fill(); }
+  if (st > 0){
+    ctx.strokeStyle = 'rgba(184,255,242,' + (0.85*st).toFixed(3) + ')'; ctx.lineWidth = 2.2;
+    for (let i=0;i<HIVE_LOBES.length;i++){ const L = HIVE_LOBES[i]; ctx.beginPath(); ctx.arc(L[0]*r, L[1]*r, L[2]*r, 0, 6.2832); ctx.stroke(); }
+  }
+  for (let i=1;i<HIVE_LOBES.length;i++){
+    const L = HIVE_LOBES[i], a = 0.35 + 0.55*Math.max(0, Math.sin(t*3 + i*1.3));
+    ctx.fillStyle = 'rgba(255,120,200,' + a.toFixed(3) + ')';
+    ctx.beginPath(); ctx.ellipse(L[0]*r, L[1]*r, L[2]*r*0.32, L[2]*r*0.38, 0, 0, 6.2832); ctx.fill();
+  }
+  ctx.fillStyle = '#1A0630';
+  ctx.beginPath(); ctx.ellipse(0, r*0.08, r*0.34, r*0.24, 0, 0, 6.2832); ctx.fill();
+  ctx.fillStyle = '#FF2E63';
+  ctx.beginPath(); ctx.arc(0, r*0.08, r*(0.13 + 0.03*Math.sin(t*5)), 0, 6.2832); ctx.fill();
+  ctx.fillStyle = '#FFE9B8';
+  ctx.beginPath(); ctx.arc(-r*0.04, r*0.04, 2.2, 0, 6.2832); ctx.fill();
+}
 function gateInDanger(g){
-  if (g.charge >= g.needed || g.kind === 'rot') return false;
+  if (g.charge >= g.needed || g.kind === 'rot' || g.kind === 'sac') return false;
   const range = CONFIG.GATE_WARN_RANGE * state.playH;
   for (let i=0;i<state.enemies.length;i++){
     const e = state.enemies[i];
@@ -2387,6 +3888,7 @@ function gateInDanger(g){
 function drawGates(){
   for (let i=0;i<state.gates.length;i++){
     const g = state.gates[i];
+    if (g.kind === 'sac') continue;
     const w = laneW() - 12;
     const x = g.x - w/2, y = g.y - CONFIG.GATE_H/2;
     const ratio = clamp(g.charge/g.needed,0,1);
@@ -2401,7 +3903,7 @@ function drawGates(){
     const pulse = danger ? (0.5+0.5*Math.sin(state.time*CONFIG.GATE_CLONE_PULSE)) : 0;
     const hatch = !rot && stage === 3 && !g.clones;
     const hp = hatch ? 0.25 + 0.25*Math.sin(state.time*4) : 0;
-    drawGlow(danger ? '255,46,99' : (hatch ? '143,247,210' : rgb), g.x, g.y, w*(0.45 + 0.12*stage), 0.4 + 0.15*stage + 0.3*pulse + 0.3*hp);
+    drawGlow(g.leeched ? '212,255,106' : (danger ? '255,46,99' : (hatch ? '143,247,210' : rgb)), g.x, g.y, w*(0.45 + 0.12*stage), 0.4 + 0.15*stage + 0.3*pulse + 0.3*hp);
     ctx.restore();
     ctx.save();
     const grd = ctx.createLinearGradient(x,y,x,y+CONFIG.GATE_H);
@@ -2416,7 +3918,10 @@ function drawGates(){
     }
     ctx.fillStyle = grd;
     rr(x,y,w,CONFIG.GATE_H,10); ctx.fill();
-    if (warn){
+    if (g.leeched){
+      ctx.strokeStyle = 'rgba(212,255,106,' + (0.55 + 0.45*Math.sin(state.time*14)).toFixed(3) + ')';
+      ctx.lineWidth = 2.4;
+    } else if (warn){
       const wa = CONFIG.GATE_WARN_ALPHA_MIN + (1-CONFIG.GATE_WARN_ALPHA_MIN)*(0.5+0.5*Math.sin(state.time*CONFIG.GATE_WARN_PULSE));
       ctx.strokeStyle = 'rgba('+CONFIG.GATE_WARN_RGB+','+wa+')';
       ctx.lineWidth = CONFIG.GATE_WARN_WIDTH;
@@ -2425,7 +3930,7 @@ function drawGates(){
       ctx.lineWidth = CONFIG.GATE_BORDER_W;
     }
     if (rot) ctx.setLineDash([5,4]);
-    if (hatch && !warn && !danger) ctx.strokeStyle = '#8FF7D2';
+    if (hatch && !warn && !danger && !g.leeched) ctx.strokeStyle = '#8FF7D2';
     rr(x+0.5,y+0.5,w-1,CONFIG.GATE_H-1,10); ctx.stroke();
     ctx.setLineDash([]);
     // rotten: the caged pack wriggles inside the gate
@@ -2457,15 +3962,15 @@ function drawGates(){
     drawGlyph(pearl ? g.pearl : (rot ? 'rot' : 'sun'), x + 18, g.y, 10, col);
     const wasted = pearlWasted(g);
     if (wasted) ctx.globalAlpha = 0.45;
-    const label = pearl ? PEARLS[g.pearl].name.toUpperCase() + ' ' + ['','I','II','III'][Math.min(3, stage + boon('diver'))] + (wasted ? ' · FULL' : '') : (rot ? 'ROT +' + CONFIG.ROT_GLOW : 'GLOW +' + (1 + 0.5*(stage-1)));
-    ctx.fillStyle = pearl ? '#FFF4FA' : (rot ? '#E4F7C2' : '#FFF2CF');
+    const label = g.leeched ? 'SIPHONED' : (pearl ? PEARLS[g.pearl].name.toUpperCase() + ' ' + ['','I','II','III'][Math.min(3, stage + boon('diver'))] + (wasted ? ' · FULL' : '') : (rot ? 'ROT +' + CONFIG.ROT_GLOW : 'GLOW +' + (1 + 0.5*(stage-1))));
+    ctx.fillStyle = g.leeched ? '#E8FFB8' : (pearl ? '#FFF4FA' : (rot ? '#E4F7C2' : '#FFF2CF'));
     ctx.font = "600 11px Sora, system-ui, sans-serif";
     ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
     ctx.fillText(label, x + 34, g.y - 4);
     // charge bar
     ctx.fillStyle = 'rgba(4,18,31,0.7)';
     ctx.fillRect(x+34, g.y+5, w-46, 4);
-    ctx.fillStyle = col;
+    ctx.fillStyle = g.leeched ? '#D4FF6A' : col;
     ctx.fillRect(x+34, g.y+5, (w-46)*ratio, 4);
     // clone counter
     if (g.clones > 0){
@@ -2537,8 +4042,8 @@ function drawArcs(){
   for (let i=0;i<state.arcs.length;i++){
     const a = state.arcs[i];
     const seg = 7;
-    ctx.strokeStyle = 'rgba(127,233,255,'+(a.t/a.max)+')';
-    ctx.lineWidth = 2.5;
+    ctx.strokeStyle = 'rgba('+(a.col || '127,233,255')+','+(a.t/a.max)+')';
+    ctx.lineWidth = a.col ? 3.4 : 2.5;
     ctx.beginPath();
     ctx.moveTo(a.ax,a.ay);
     for (let s=1;s<seg;s++){
@@ -2629,8 +4134,8 @@ function drawGlowMeter(){
       ctx.fillText(GLOW_TIERS[i+1].short, sx + segW/2, y - 3);
     }
   }
-  // Drain paused (after a claim): a light sweeps along the filled part.
-  if (state.time < state.glowGraceUntil && state.glow > 0){
+  // Drain paused (after a claim, or while a boss is here): a light sweeps along the filled part.
+  if ((state.time < state.glowGraceUntil || state.phase !== 'waves') && state.glow > 0){
     const fw = (state.glow/n)*w, sx = x + ((state.time*1.6) % 1)*fw;
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
@@ -2926,15 +4431,32 @@ function drawCallout(){
 function drawBanner(){
   if (!state.banner) return;
   const b = state.banner;
-  const t = 1 - b.t/b.max;
-  const a = b.t > b.max-0.3 ? (b.max-b.t)/0.3 : (b.t < 0.4 ? b.t/0.4 : 1);
+  const a = clamp(b.t > b.max-0.3 ? (b.max-b.t)/0.3 : (b.t < 0.4 ? b.t/0.4 : 1), 0, 1);
+  const y = state.H*0.42;
   ctx.save();
-  ctx.globalAlpha = clamp(a,0,1);
+  ctx.globalAlpha = a;
   ctx.textAlign='center'; ctx.textBaseline='middle';
-  ctx.font = "900 40px Unbounded, system-ui, sans-serif";
-  ctx.fillStyle = '#EAFBFF';
-  ctx.shadowColor = 'rgba(79,240,224,0.6)';
-  ctx.fillText(b.text, state.W/2, state.H*0.42);
+  if (b.boss){
+    ctx.globalCompositeOperation = 'lighter';
+    drawGlow('190,60,170', state.W/2, y, state.W*0.42, 0.35*a);
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.globalAlpha = a;
+  }
+  ctx.font = "900 " + (b.boss ? 34 : 40) + "px Unbounded, system-ui, sans-serif";
+  ctx.fillStyle = b.boss ? '#FFE3F0' : '#EAFBFF';
+  ctx.fillText(b.text, state.W/2, y);
+  if (b.sub){
+    const sub = b.sub.toUpperCase();
+    ctx.font = "600 11px Sora, system-ui, sans-serif";
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '3px';
+    ctx.fillStyle = b.boss ? '#FF9AC8' : biomeInfo(state.zone).accent;
+    ctx.globalAlpha = a*0.9;
+    ctx.fillText(sub, state.W/2, y + 34);
+    const hw = Math.min(state.W*0.36, ctx.measureText(sub).width*0.5 + 18);
+    ctx.globalAlpha = a*0.35;
+    ctx.fillRect(state.W/2 - hw, y + 49, hw*2, 1);
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+  }
   ctx.restore();
 }
 
@@ -3012,6 +4534,15 @@ function scrollToDive(i, smooth){
   $('diveList').scrollTo({ left: i*diveStep(), behavior: smooth && !reduceMotion ? 'smooth' : 'auto' });
   selectDive(i);
 }
+function updateDeepDropUI(){
+  const wrap = $('deepDropWrap');
+  const key = DIVE_KEYS[diveIdx];
+  const show = key !== 'daily' && save.unlocked.indexOf(key) >= 0;
+  if (wrap) wrap.classList.toggle('hidden', !show);
+  const bStd = $('btnModeStd'), bDeep = $('btnModeDeep');
+  if (bStd) bStd.classList.toggle('on', !deepDropMode);
+  if (bDeep) bDeep.classList.toggle('on', !!deepDropMode);
+}
 function selectDive(i){
   if (i === diveIdx) return;
   diveIdx = i;
@@ -3026,11 +4557,22 @@ function selectDive(i){
   } else if (save.unlocked.indexOf(key) >= 0){
     state.daily = false;
     if (save.vent !== key){ save.vent = key; persist(); }
-    play.disabled = false; play.textContent = 'Dive';
+    play.disabled = false; play.textContent = deepDropMode ? 'Deep Dive' : 'Dive';
   } else {
     play.disabled = true; play.textContent = 'Locked';
   }
+  updateDeepDropUI();
 }
+$('btnModeStd').addEventListener('click', function(){
+  deepDropMode = false;
+  updateDeepDropUI();
+  if (DIVE_KEYS[diveIdx] !== 'daily' && !$('btnPlay').disabled) $('btnPlay').textContent = 'Dive';
+});
+$('btnModeDeep').addEventListener('click', function(){
+  deepDropMode = true;
+  updateDeepDropUI();
+  if (DIVE_KEYS[diveIdx] !== 'daily' && !$('btnPlay').disabled) $('btnPlay').textContent = 'Deep Dive';
+});
 $('diveList').addEventListener('scroll', function(){
   selectDive(clamp(Math.round($('diveList').scrollLeft / diveStep()), 0, DIVE_KEYS.length-1));
 }, { passive:true });
@@ -3066,7 +4608,7 @@ function buildGuide(){
 const INTRO_CARDS = [
   {
     title: 'Hold the reef',
-    text: 'Creatures of the deep drift down three lanes. You fire automatically. Swipe to switch lanes. Every creature that reaches the reef costs a shell.',
+    text: 'Enemies drift down 3 lanes. You shoot automatically. Swipe left or right to switch lanes. Every enemy that reaches the bottom costs 1 shell.',
     svg: '<svg viewBox="0 0 280 150">' +
       '<defs><radialGradient id="ia1" cx="50%" cy="50%" r="50%">' +
       '<stop offset="0" stop-color="#4FF0E0" stop-opacity=".55"/><stop offset="1" stop-color="#4FF0E0" stop-opacity="0"/></radialGradient></defs>' +
@@ -3094,7 +4636,7 @@ const INTRO_CARDS = [
   },
   {
     title: 'Glow',
-    text: 'Shoot a gate to claim it. Glow gates make your shots stronger, but Glow fades, so keep claiming. Leave a gate alone and every creature passing through it is copied.',
+    text: 'Shoot a gate to claim it. Glow gates upgrade your shots, but Glow drains over time. Enemies passing through an open gate get copied.',
     svg: '<svg viewBox="0 0 280 150">' +
       '<defs><radialGradient id="ia2" cx="50%" cy="50%" r="50%">' +
       '<stop offset="0" stop-color="#FFD76A" stop-opacity=".5"/><stop offset="1" stop-color="#FFD76A" stop-opacity="0"/></radialGradient></defs>' +
@@ -3120,7 +4662,7 @@ const INTRO_CARDS = [
   },
   {
     title: 'Pearls and bosses',
-    text: 'Pearl gates give you an item. Tap it in the tray to use it when things get tight. A boss waits at the end of every zone.',
+    text: 'Pearl gates give you an item. Tap it in your bottom tray to use it in tough moments. Beat the boss at the end of each zone to pick an upgrade.',
     svg: '<svg viewBox="0 0 280 150">' +
       '<defs><radialGradient id="ia3" cx="50%" cy="50%" r="50%">' +
       '<stop offset="0" stop-color="#FFC9DE" stop-opacity=".5"/><stop offset="1" stop-color="#FFC9DE" stop-opacity="0"/></radialGradient></defs>' +
@@ -3403,6 +4945,77 @@ function frame(now){
   botTick(dt);
 }
 
+// Linked gates: the tether undulates calmly; charging either gate strains it (tighter, faster, warmer)
+// and past half charge it starts to fracture.
+function drawTethers(){
+  for (let i=0;i<state.gates.length;i++){
+    const g = state.gates[i], t = twinOf(g);
+    if (!t || g.lane > t.lane) continue;
+    const hw = (laneW() - 12)/2;
+    const ax = g.x + hw, ay = g.y, bx = t.x - hw, by = t.y;
+    const stress = clamp(Math.max(g.charge/g.needed, t.charge/t.needed), 0, 1);
+    const rgb = mixArr([143,247,232], [255,122,92], stress).join(',');
+    const amp = 6 - 3*stress, freq = 3 + 2*stress, spd = 3 + 9*stress;
+    const n = 28, broken = stress > 0.45 ? (stress - 0.45)*1.3 : 0, tick = Math.floor(state.time*12);
+    const pt = function(k){
+      const u = k/n, env = Math.sin(u*Math.PI);
+      const jit = stress > 0.6 ? (((k*7919 + tick*31) % 13)/13 - 0.5)*6*stress*env : 0;
+      return [lerp(ax, bx, u), lerp(ay, by, u) + Math.sin(u*Math.PI*freq*2 - state.time*spd)*amp*env + jit];
+    };
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.lineCap = 'round';
+    for (let pass=0;pass<2;pass++){
+      ctx.strokeStyle = 'rgba(' + rgb + ',' + (pass ? 0.9 : 0.22) + ')';
+      ctx.lineWidth = pass ? 1.8 : 7;
+      ctx.beginPath();
+      let p0 = pt(0);
+      for (let k=1;k<=n;k++){
+        const p1 = pt(k);
+        if (!(broken && ((k*37 + tick*7) % 17)/17 < broken)){ ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]); }
+        p0 = p1;
+      }
+      ctx.stroke();
+    }
+    ctx.restore();
+    // "OR" knot in the middle, so the choice reads at a glance.
+    const mx = (ax + bx)/2, my = (ay + by)/2;
+    ctx.save();
+    ctx.fillStyle = 'rgba(4,18,31,0.85)';
+    ctx.strokeStyle = 'rgba(' + rgb + ',0.8)'; ctx.lineWidth = 1.2;
+    rr(mx - 13, my - 8, 26, 16, 8); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = 'rgb(' + rgb + ')';
+    ctx.font = "700 9px Unbounded, system-ui, sans-serif";
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('OR', mx, my + 0.5);
+    ctx.restore();
+  }
+}
+// Ripe shockwave fronts.
+function drawWaves(){
+  if (!state.waves.length) return;
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  for (let i=0;i<state.waves.length;i++){
+    const w = state.waves[i];
+    const x0 = w.lane < 0 ? 0 : w.lane*laneW(), x1 = w.lane < 0 ? state.W : x0 + laneW(), xm = (x0 + x1)/2;
+    const life = (w.y - w.stopY)/Math.max(1, w.y0 - w.stopY);
+    const a = (0.35 + 0.65*life)*(1 - w.fade/0.35);
+    const bulge = (x1 - x0)*0.06, tail = Math.min(80, w.y0 - w.y + 10);
+    const grd = ctx.createLinearGradient(0, w.y - bulge, 0, w.y + tail);
+    grd.addColorStop(0, 'rgba(' + w.rgb + ',' + (0.34*a).toFixed(3) + ')');
+    grd.addColorStop(1, 'rgba(' + w.rgb + ',0)');
+    ctx.fillStyle = grd;
+    ctx.beginPath(); ctx.moveTo(x0, w.y + tail); ctx.lineTo(x0, w.y); ctx.quadraticCurveTo(xm, w.y - 2*bulge, x1, w.y); ctx.lineTo(x1, w.y + tail); ctx.closePath(); ctx.fill();
+    for (let pass=0;pass<2;pass++){
+      ctx.strokeStyle = 'rgba(' + (pass ? w.crest : w.rgb) + ',' + ((pass ? 0.9 : 0.5)*a).toFixed(3) + ')';
+      ctx.lineWidth = pass ? 2 : 8;
+      ctx.beginPath(); ctx.moveTo(x0, w.y); ctx.quadraticCurveTo(xm, w.y - 2*bulge, x1, w.y); ctx.stroke();
+    }
+  }
+  ctx.restore();
+}
+
 /* ============================ INIT ============================ */
 window.GT = {
   CONFIG: CONFIG,
@@ -3411,6 +5024,44 @@ window.GT = {
   ENEMY_TYPES: ENEMY_TYPES,
   PEARLS: PEARLS,
   GLOW_TIERS: GLOW_TIERS,
+  BOT_EXT: {
+    // Lanes a Kraken slam is about to hit or is hitting, and lanes where a Lantern Orb is about to blow.
+    // (Lantern Orbs are creatures too, so the bot shoots them as threats until then.)
+    dangerLanes: function(s){
+      const out = [];
+      if (!s || !s.hazards) return out;
+      for (let i=0;i<s.hazards.length;i++){
+        const h = s.hazards[i];
+        if (((h.warn > 0 && h.warn <= 0.6) || h.active > 0) && out.indexOf(h.lane) < 0) out.push(h.lane);
+      }
+      for (let i=0;i<s.enemies.length;i++){
+        const o = s.enemies[i];
+        if (o.type === 'lanternorb' && !o.dead && orbEta(o) < 0.5 && out.indexOf(o.lane) < 0) out.push(o.lane);
+      }
+      return out;
+    },
+    // A gate with a Leech on it is sinking and losing charge: go kill the Leech.
+    // Linked gates: commit to the twin that already holds more charge (switching wastes it), and prefer
+    // Glow when Glow is low. Prism-primed gates are cheap to finish.
+    gateBonus: function(g, s){
+      let b = g.leeched ? 35 : 0;
+      const t = twinOf(g);
+      if (t){
+        if (t.charge > g.charge + 0.5) b -= 30;
+        else b += 6;
+        if (g.kind === 'glow' && s.glow < 2) b += 10;
+      }
+      if (g.charge >= g.needed*CONFIG.PRISM_CAP*0.9) b += 8;
+      return b;
+    },
+    scoreBoon: function(k){
+      if (k === 'prism') return 82;
+      if (k === 'resonant') return 74 + 6*boon('resonant');
+      if (k === 'ripeburst') return 66 + 4*boon('ripeburst');
+      return undefined;
+    }
+  },
+
   fn: { hpMul: hpMul, waveSize: waveSize, waveInterval: waveInterval, availableTypes: availableTypes } // for test/model.js
 };
 loadSave();
