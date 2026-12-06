@@ -21,7 +21,7 @@
 
 ---
 
-Creatures drift down three lanes toward your reef. Swipe to switch lanes; you fire automatically.
+Creatures drift down three lanes toward your reef. Touch a lane to move there; you fire automatically.
 Upgrade gates fall between the hordes, but every creature that passes an unclaimed gate gets
 cloned. Charge the gate or defend the lane: that choice is the whole game.
 
@@ -52,7 +52,7 @@ Updates arrive automatically the next time you open the game online.
 
 | Action | Touch | Keyboard |
 | --- | --- | --- |
-| Change lane | Swipe left/right | ← → |
+| Change lane | Touch or slide to a lane | ← → |
 | Fire | Automatic | Automatic |
 | Use a pearl | Tap it in the tray | |
 

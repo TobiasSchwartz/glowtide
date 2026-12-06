@@ -12,7 +12,7 @@ reef; warm, rotting deep-sea creatures drift down. Everything is drawn procedura
 `#FF6A3D`/`#FF2E63`, gates amber `#FFD76A`, pearls `#FFE9F3`, bosses and Shade violet `#7928CA`.
 Fonts: Unbounded (display), Sora (UI). Single deliberate dark look.
 
-**Controls.** Swipe left/right to change lanes (a flick moves one lane, a long drag several).
+**Controls.** The lane under your finger is your lane: touch a lane to jump there, slide to follow.
 Firing is automatic into the current lane. Taps are reserved for the pearl tray. Arrow keys on desktop.
 
 **Core loop.** Waves come down the three lanes; each creature reaching the reef costs shells
@@ -267,6 +267,10 @@ untested by the sim and needs real play.
   particles, batched bullets, catch-up steps instead of slow motion, still screens stop redrawing.
 - v3.7: feedback "too hard, no comebacks, Pearl diver looks broken". Reef flare, flatter HP curve,
   pearl gate labels show the pearl level.
+- v4.1: feedback "controls feel awkward, too much text on first play". The lane under the finger is
+  the player's lane (tap or slide, with hysteresis and a haptic tick) instead of a 28 px relative
+  swipe; first play shows one intro card, obvious enemies get no pop-up, pop-ups use a short tip
+  while the Guide keeps the full text.
 
 ## Ideas not done yet
 
