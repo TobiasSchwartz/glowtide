@@ -28,6 +28,9 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 .hudStat .val{font-family:'Unbounded',system-ui,sans-serif;font-weight:700;font-size:19px;color:#EAFBFF;text-shadow:0 0 12px rgba(79,240,224,.5)}
 #hudBtns{display:flex;gap:8px;pointer-events:auto}
 #hudBtns button{min-height:40px;width:44px;padding:0;font-size:17px;background:rgba(12,42,66,.72);color:#9fe8f2;border:1px solid #24506f}
+#btnSpeed{display:grid;place-items:center;font-family:'Unbounded',system-ui,sans-serif;font-weight:700;font-size:13px;transition:background .15s,border-color .15s,color .15s,box-shadow .15s}
+#btnSpeed svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#btnSpeed.fast{background:rgba(255,215,106,.2);color:var(--amber);border-color:var(--amber);box-shadow:0 0 12px rgba(255,215,106,.28)}
 #zoneBar{margin-top:8px;height:5px;border-radius:4px;background:rgba(27,58,92,.7);overflow:hidden;max-width:340px}
 #zoneFill{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--amber));transition:width .1s linear}
 #zoneFill.final{background:linear-gradient(90deg,#7928CA,#B98CFF);animation:finalPulse 1.1s ease-in-out infinite}
@@ -215,6 +218,7 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
     <div class="hudStat"><span class="lbl">SCORE</span><span class="val" id="hScore">0</span></div>
     <div class="hudStat"><span class="lbl" id="hDepthLbl">DEPTH</span><span class="val" id="hDepth">0m</span></div>
     <div id="hudBtns">
+      <button id="btnSpeed" aria-label="Speed 1x, tap for 2x" title="Speed 1x"></button>
       <button id="btnPause" aria-label="Pause">II</button>
       <button id="btnMute" aria-label="Mute">&#9835;</button>
     </div>
@@ -653,34 +657,34 @@ const GUIDE_ENTRIES = [
   { sec:'Enemies', id:'enemy:drifter', quiet:true,  name:'Drifter',  text:'Slow enemy. Stop it before it reaches the reef.' },
   { sec:'Enemies', id:'enemy:krill', quiet:true,    name:'Krill',    text:'Weak, but comes in big groups.' },
   { sec:'Enemies', id:'enemy:darter', quiet:true,   name:'Darter',   text:'Fast enemy that jumps between lanes.' },
-  { sec:'Enemies', id:'enemy:bulwark',  name:'Bulwark',  text:'Heavy armor. Costs 2 shells if it reaches the reef.' },
+  { sec:'Enemies', id:'enemy:bulwark', quiet:true,  name:'Bulwark',  text:'Heavy armor. Costs 2 shells if it reaches the reef.' },
   { sec:'Enemies', id:'enemy:splitter', quiet:true, name:'Splitter', text:'Splits into small Krill when killed.' },
-  { sec:'Enemies', id:'enemy:shade',    name:'Shade',    text:'If it reaches the reef, you lose 1 full Glow tier.' },
-  { sec:'Enemies', id:'enemy:leech', tip:'Grabs your gates and drags them down. Shoot it first.',    name:'Leech',    text:'Targets your gates. It grabs a gate, drains its charge, and pulls it down fast. Shoot it first.' },
-  { sec:'Enemies', id:'enemy:shellback', tip:'Armored front. Piercing shots, Ink or Storm get through.',name:'Shellback',text:'Front armor blocks half of normal shot damage. Use piercing shots, Ink, or Storm to hit through it.' },
-  { sec:'Glow',    id:'glow:tiers', tip:'More Glow means stronger shots. It drains, so keep claiming gates.',     name:'Glow tiers', text:'I Rapid: faster shots. II Twin: extra bullet. III Pierce: shots pass through enemies. IV Bloom: side-lane shots. Low Glow charges gates faster.' },
-  { sec:'Bosses',  id:'boss:maelstrom4', tip:'Shoot the glowing gold head. Dark heads block most shots.', name:'Maelstrom', text:'Three heads share one health bar. Shoot the glowing gold head for full damage; dark heads block most shots. A gold arc shows which head opens next. In later levels, yellow arrows show currents that push enemies 1 lane sideways.' },
-  { sec:'Bosses',  id:'boss:angler4', tip:'Shoot the orb it drops. If it lands, leave that lane.',   name:'Angler King', text:'Drops a glowing orb down a lane. Shoot the orb to break it and hurt the boss. If it hits the bottom, move out of that lane: it explodes and spawns 2 fast Darters.' },
-  { sec:'Bosses',  id:'boss:arena4', tip:'Clear the last wave to face the boss.',    name:'Boss arena', text:'On a boss depth, finish the last wave to face the boss. Open gates stay on screen, and Glow and Hatchling timers pause during the fight.' },
-  { sec:'Bosses',  id:'boss:kraken', tip:'A tentacle marks a lane. Leave it before the ring closes.',    name:'Kraken', text:'Curls a tentacle down a lane before slamming it. Leave that lane before the ring closes, or lose 1 shell and get stunned. Below 50% HP it glows red and slams 2 lanes at once.' },
-  { sec:'Bosses',  id:'boss:hive', tip:'Shoot the egg sacs before they hatch.',      name:'Brood Hive', text:'Sends egg sacs into the lanes. Shoot a sac before it hatches: popping it shocks and pushes the boss back.' },
-  { sec:'Gates',   id:'gate:glow', tip:'Shoot it to claim it. Glow makes your shots stronger.',      name:'Glow gate', text:'Shoot to charge and claim. Raises your Glow level, which slowly drains over time.' },
-  { sec:'Gates',   id:'gate:pearl', tip:'Shoot it to get a pearl. Tap the pearl below to use it.',     name:'Pearl gate', text:'Shoot to store a pearl in your bottom tray. Tap a pearl to use it.' },
-  { sec:'Gates',   id:'gate:ripe', tip:'Gates ripen as they fall (1 to 3 dots). Riper gates give more.',      name:'Ripe gate', text:'Gates grow stronger as they fall (1 to 3 dots). Ripe gates give more Glow or higher-level pearls. Enemies passing through eat a dot first, then copy themselves.' },
-  { sec:'Gates',   id:'gate:hatch', tip:'Claim a 3-dot gate to hatch a helper that guards another lane.',     name:'Hatchling', text:'Claiming a 3-dot gate (green egg) hatches a helper for 30 s. It shoots the busiest other lane. Claim another 3-dot gate to upgrade and extend it. Leaks cut 8 s.' },
-  { sec:'Pearls',  id:'tray:full', tip:'Tray full: new pearls are lost, but duplicates level up.',      name:'Tray full', text:'All pearl slots are full, so new pearls are lost. Duplicate pearls still upgrade up to level III.' },
-  { sec:'Gates',   id:'gate:twin', tip:'Claim one, and the other breaks.',      name:'Linked gates', text:'Two linked gates: you can only claim one. When you claim one, the other breaks. Pick the one you want.' },
-  { sec:'Gates',   id:'gate:rot',       name:'Rotten gate', text:'Gives +2 Glow, but frees the enemies trapped inside. Leave it alone to stay safe.' },
-  { sec:'Pearls',  id:'pearl:polyp', tip:'Places a turret in your lane.',    name:'Polyp',    text:PEARLS.polyp.desc },
-  { sec:'Pearls',  id:'pearl:frost', tip:'Freezes all enemies for a few seconds.',    name:'Frost',    text:PEARLS.frost.desc },
-  { sec:'Pearls',  id:'pearl:undertow', tip:'Pushes all enemies back up the lanes.', name:'Undertow', text:PEARLS.undertow.desc },
-  { sec:'Pearls',  id:'pearl:storm', tip:'For a few seconds, each kill zaps a nearby lane.',    name:'Storm',    text:PEARLS.storm.desc },
-  { sec:'Pearls',  id:'pearl:ink', tip:'Heavy damage to all enemies in your lane.',      name:'Ink',      text:PEARLS.ink.desc },
-  { sec:'Pearls',  id:'pearl:mend', tip:'Heals shells.',     name:'Mend',     text:PEARLS.mend.desc },
-  { sec:'Pearls',  id:'pearl:frost_shatter', tip:'Frozen enemies burst into ice shards when killed.', name:'Frost shatter', text:'Frost II and III: killing a frozen enemy bursts ice shards that hit nearby enemies in that lane.' },
-  { sec:'Boons',   id:'boon:prism',     name:'Prism Bloom', text:'At Full Bloom, side shots charge other-lane gates up to 85% and auto-claim ripe or low gates. Skips rotten gates and egg sacs.' },
-  { sec:'Boons',   id:'boon:resonant',  name:'Resonant pearls', text:'Using any pearl pauses Glow drain for a few seconds and adds a little Glow.' },
-  { sec:'Boons',   id:'boon:ripeburst', name:'Ripe shockwave', text:'Claiming a 3-dot gate blasts that lane, damaging and pushing back enemies behind it.' }
+  { sec:'Enemies', id:'enemy:shade', quiet:true,    name:'Shade',    text:'If it reaches the reef, you lose 1 full Glow tier.' },
+  { sec:'Enemies', id:'enemy:leech', quiet:true,    name:'Leech',    text:'Targets your gates. It grabs a gate, drains its charge, and pulls it down fast. Shoot it first.' },
+  { sec:'Enemies', id:'enemy:shellback', quiet:true,name:'Shellback',text:'Front armor blocks half of normal shot damage. Use piercing shots, Ink, or Storm to hit through it.' },
+  { sec:'Glow',    id:'glow:tiers', quiet:true,     name:'Glow tiers', text:'I Rapid: faster shots. II Twin: extra bullet. III Pierce: shots pass through enemies. IV Bloom: side-lane shots. Low Glow charges gates faster.' },
+  { sec:'Bosses',  id:'boss:maelstrom4', quiet:true,name:'Maelstrom', text:'Three heads share one health bar. Shoot the glowing gold head for full damage; dark heads block most shots. A gold arc shows which head opens next. In later levels, yellow arrows show currents that push enemies 1 lane sideways.' },
+  { sec:'Bosses',  id:'boss:angler4', quiet:true,   name:'Angler King', text:'Drops a glowing orb down a lane. Shoot the orb to break it and hurt the boss. If it hits the bottom, move out of that lane: it explodes and spawns 2 fast Darters.' },
+  { sec:'Bosses',  id:'boss:arena4', quiet:true,    name:'Boss arena', text:'On a boss depth, finish the last wave to face the boss. Open gates stay on screen, and Glow and Hatchling timers pause during the fight.' },
+  { sec:'Bosses',  id:'boss:kraken', quiet:true,    name:'Kraken', text:'Curls a tentacle down a lane before slamming it. Leave that lane before the ring closes, or lose 1 shell and get stunned. Below 50% HP it glows red and slams 2 lanes at once.' },
+  { sec:'Bosses',  id:'boss:hive', quiet:true,      name:'Brood Hive', text:'Sends egg sacs into the lanes. Shoot a sac before it hatches: popping it shocks and pushes the boss back.' },
+  { sec:'Gates',   id:'gate:glow', tip:'Shoot amber gates to build Glow (stronger shots). Glow drains over time, so keep claiming gates.', name:'Glow gate', text:'Shoot to charge and claim. Raises your Glow level, which slowly drains over time.' },
+  { sec:'Gates',   id:'gate:pearl', quiet:true,     name:'Pearl gate', text:'Shoot to store a pearl in your bottom tray. Tap a pearl to use it.' },
+  { sec:'Gates',   id:'gate:ripe', tip:'Gates ripen as they fall (1–3 dots) for bigger rewards. Enemies passing through eat a dot or clone.', name:'Ripe gate', text:'Gates grow stronger as they fall (1 to 3 dots). Ripe gates give more Glow or higher-level pearls. Enemies passing through eat a dot first, then copy themselves.' },
+  { sec:'Gates',   id:'gate:hatch', tip:'3-dot egg gate! Claim it to hatch a helper that guards another lane.', name:'Hatchling', text:'Claiming a 3-dot gate (green egg) hatches a helper for 30 s. It shoots the busiest other lane. Claim another 3-dot gate to upgrade and extend it. Leaks cut 8 s.' },
+  { sec:'Pearls',  id:'tray:full', quiet:true,      name:'Tray full', text:'All pearl slots are full, so new pearls are lost. Duplicate pearls still upgrade up to level III.' },
+  { sec:'Gates',   id:'gate:twin', quiet:true,      name:'Linked gates', text:'Two linked gates: you can only claim one. When you claim one, the other breaks. Pick the one you want.' },
+  { sec:'Gates',   id:'gate:rot', quiet:true,       name:'Rotten gate', text:'Gives +2 Glow, but frees the enemies trapped inside. Leave it alone to stay safe.' },
+  { sec:'Pearls',  id:'pearl:polyp', quiet:true,    name:'Polyp',    text:PEARLS.polyp.desc },
+  { sec:'Pearls',  id:'pearl:frost', quiet:true,    name:'Frost',    text:PEARLS.frost.desc },
+  { sec:'Pearls',  id:'pearl:undertow', quiet:true, name:'Undertow', text:PEARLS.undertow.desc },
+  { sec:'Pearls',  id:'pearl:storm', quiet:true,    name:'Storm',    text:PEARLS.storm.desc },
+  { sec:'Pearls',  id:'pearl:ink', quiet:true,      name:'Ink',      text:PEARLS.ink.desc },
+  { sec:'Pearls',  id:'pearl:mend', quiet:true,     name:'Mend',     text:PEARLS.mend.desc },
+  { sec:'Pearls',  id:'pearl:frost_shatter', quiet:true, name:'Frost shatter', text:'Frost II and III: killing a frozen enemy bursts ice shards that hit nearby enemies in that lane.' },
+  { sec:'Boons',   id:'boon:prism', quiet:true,     name:'Prism Bloom', text:'At Full Bloom, side shots charge other-lane gates up to 85% and auto-claim ripe or low gates. Skips rotten gates and egg sacs.' },
+  { sec:'Boons',   id:'boon:resonant', quiet:true,  name:'Resonant pearls', text:'Using any pearl pauses Glow drain for a few seconds and adds a little Glow.' },
+  { sec:'Boons',   id:'boon:ripeburst', quiet:true, name:'Ripe shockwave', text:'Claiming a 3-dot gate blasts that lane, damaging and pushing back enemies behind it.' }
 ];
 const GUIDE_BY_ID = {};
 for (let i=0;i<GUIDE_ENTRIES.length;i++) GUIDE_BY_ID[GUIDE_ENTRIES[i].id] = GUIDE_ENTRIES[i];
@@ -795,7 +799,7 @@ const state = {
   screen:'title',
   rng:mulberry32(1), seed:1, daily:false,
   W:0,H:0,dpr:1, topY:CONFIG.TOP_Y, reefY:0, playH:1,
-  time:0,
+  time:0, speed:1,
   player:{ lane:1, x:0, shells:CONFIG.BASE_SHELLS, stunUntil:0 },
   enemies:[], bullets:[], gates:[], particles:[], sentries:[], arcs:[], hazards:[], pulses:[], waves:[], frostLv:0,
   spawnQueue:[], deathQueue:[],
@@ -1390,7 +1394,6 @@ function onGlowTier(oldTier, tier){
     triggerGuide('glow:tiers', state.layout.glowX + state.layout.glowW*0.5, state.layout.glowY);
   } else if (oldTier > 0){
     if (!quiet){ toast('Glow faded \u00b7 ' + GLOW_TIERS[oldTier].name + ' lost', null, true); state.glowToastAt = state.time; }
-    triggerCallout('glow:lost', 'Glow faded', 'Claim amber gates to get it back. While Glow is low, gates charge faster.', state.layout.glowX + state.layout.glowW*0.5, state.layout.glowY);
   }
 }
 function gameOver(){
@@ -2530,7 +2533,6 @@ function leak(e){
     o.latchedGate = null;
   }
   state.ripples.push({ x:laneX(lane), y:state.reefY, t:0.6, max:0.6, rgb:'255,106,61', r:burstR });
-  triggerCallout('leak:burst', 'Reef burst', 'Each enemy that gets through costs 1 shell and blasts the ones behind it.', laneX(lane), state.reefY - 30);
   state.laneFlash[lane] = 1;
   state.dangerFlash = 1;
   setGlow(state.glow - CONFIG.LEAK_GLOW - (e.type === 'shade' ? CONFIG.SHADE_DRAIN : 0));
@@ -2554,7 +2556,6 @@ function reefFlare(){
   state.ripples.push({ x:state.W/2, y:state.reefY, t:0.9, max:0.9, rgb:'255,201,222', r:state.playH*0.5 });
   spawnBurst(state.W/2, state.reefY - 40, '255,201,222', 30, 180);
   toast('Reef flare · enemies pushed back', '#FFC9DE');
-  triggerCallout('reef:flare', 'Reef flare', 'Once per depth, dropping to 2 shells pushes all enemies back up the lanes.', state.W/2, state.reefY - 30);
 }
 
 /* ============================ PEARLS ============================ */
@@ -2930,7 +2931,6 @@ function checkClone(e){
         spawnClone(e, g);
         g.clones++;
         spawnBurst(g.x, g.y, '255,46,99', 6, 80);
-        triggerCallout('clone:first', 'Cloned!', 'Creatures passing an unclaimed gate are copied.', g.x, g.y);
         if (g.clones >= CONFIG.GATE_MAX_CLONES){
           spawnBurst(g.x, g.y, '255,46,99', 18, 130);
           state.gates.splice(i,1);
@@ -5260,6 +5260,21 @@ function updateMuteUI(){
     $(id).title = label;
   });
 }
+function updateSpeedUI(){
+  const b = $('btnSpeed');
+  if (!b) return;
+  const fast = state.speed > 1;
+  b.classList.toggle('fast', fast);
+  b.innerHTML = fast ? '2\u00d7' : '<svg viewBox="0 0 24 24"><path d="M5 6l6 6-6 6M13 6l6 6-6 6"/></svg>';
+  const label = fast ? '2x speed on, tap for 1x' : '1x speed, tap for 2x';
+  b.setAttribute('aria-label', label);
+  b.setAttribute('aria-pressed', String(fast));
+  b.title = label;
+}
+function toggleSpeed(){
+  state.speed = state.speed > 1 ? 1 : 2;
+  updateSpeedUI();
+}
 
 /* ============================ INPUT ============================ */
 let gesture = null;
@@ -5320,6 +5335,7 @@ window.addEventListener('keydown', function(ev){
   }
   if (ev.key === 'ArrowLeft'){ state.player.lane = clamp(state.player.lane-1,0,CONFIG.LANES-1); }
   else if (ev.key === 'ArrowRight'){ state.player.lane = clamp(state.player.lane+1,0,CONFIG.LANES-1); }
+  else if (ev.key === 'f' || ev.key === 'F'){ toggleSpeed(); }
 });
 window.addEventListener('keydown', function(ev){
   if (state.screen !== 'intro') return;
@@ -5372,6 +5388,9 @@ $('btnMuteTitle').addEventListener('click', function(){
 });
 $('btnMute').addEventListener('click', function(){
   save.muted = !save.muted; persist(); Audio_.setMuted(save.muted); updateMuteUI();
+});
+$('btnSpeed').addEventListener('click', function(){
+  toggleSpeed();
 });
 $('btnPause').addEventListener('click', function(){
   if (state.screen === 'playing'){ state.screen='paused'; showScreen('paused'); }
@@ -5456,7 +5475,7 @@ function frame(now){
   if (state.screen === 'playing'){
     // A callout hard-pauses the run; no time passes until it is dismissed.
     if (!state.callout){
-      let left = dt;
+      let left = dt * (BOT ? 1 : state.speed);
       while (left > 1e-6 && state.screen === 'playing' && !state.callout){
         const step = Math.min(left, 1/30);
         update(step);
@@ -5607,6 +5626,7 @@ resize();
 
 updateTitleExtras();
 updateMuteUI();
+updateSpeedUI();
 showScreen('title');
 requestAnimationFrame(frame);
 // lab build: no sw
