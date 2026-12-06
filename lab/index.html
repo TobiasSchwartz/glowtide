@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#04121F">
+<title>Glowtide — A/B Lab</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600&family=Unbounded:wght@700;900&display=swap">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg0: #04121F;
+    --bg1: #0A2540;
+    --cyan: #4FF0E0;
+    --amber: #FFD76A;
+    --coral: #FF6A3D;
+    --mint: #8FF7D2;
+    --violet: #C77DFF;
+    --ink: #CBE6F5;
+    --muted: #7CA4C0;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    min-height: 100%;
+    background: radial-gradient(120% 70% at 50% 0%, var(--bg1), var(--bg0) 68%);
+    color: var(--ink);
+    font-family: 'Sora', system-ui, -apple-system, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .wrap {
+    max-width: 460px;
+    margin: 0 auto;
+    padding: calc(env(safe-area-inset-top, 0px) + 22px) 16px calc(env(safe-area-inset-bottom, 0px) + 28px);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  header { text-align: center; padding-bottom: 4px; }
+  h1 {
+    margin: 0;
+    font-family: 'Unbounded', system-ui, sans-serif;
+    font-weight: 900;
+    font-size: 30px;
+    letter-spacing: .04em;
+    color: #EAFBFF;
+    text-shadow: 0 0 24px rgba(79,240,224,.45);
+  }
+  .sub {
+    margin-top: 6px;
+    font-size: 12px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .note {
+    font-size: 12px;
+    line-height: 1.5;
+    color: #93B7D0;
+    background: rgba(10,37,64,.55);
+    border: 1px solid #1B3E5E;
+    border-radius: 14px;
+    padding: 10px 13px;
+  }
+  .card {
+    --tint: 79,240,224;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+    border-radius: 20px;
+    background: radial-gradient(110% 90% at 100% 0%, rgba(var(--tint),.16), rgba(var(--tint),0) 62%), rgba(8,30,52,.86);
+    border: 1px solid rgba(var(--tint),.38);
+    box-shadow: 0 10px 28px rgba(0,0,0,.28);
+    text-decoration: none;
+    color: inherit;
+    transition: transform .15s, border-color .15s;
+  }
+  .card:active { transform: scale(.985); }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .tag {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: rgb(var(--tint));
+  }
+  .meta { font-size: 11px; color: var(--muted); }
+  .name {
+    font-family: 'Unbounded', system-ui, sans-serif;
+    font-weight: 700;
+    font-size: 19px;
+    color: #EAFBFF;
+  }
+  .desc { font-size: 13px; line-height: 1.48; color: #A9C6D8; margin: 0; }
+  .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+  .pill {
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 99px;
+    background: rgba(4,18,31,.65);
+    border: 1px solid rgba(var(--tint),.35);
+    color: #DDF7FF;
+  }
+  .cta {
+    margin-top: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    border-radius: 13px;
+    background: rgb(var(--tint));
+    color: #04121F;
+    font-family: 'Unbounded', system-ui, sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: .06em;
+  }
+  .card.base { --tint: 143,180,204; }
+  .card.la { --tint: 255,106,61; }
+  .card.lb { --tint: 255,215,106; }
+  .card.lc { --tint: 143,247,210; }
+  footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding-top: 4px;
+  }
+  .btn-reset {
+    background: transparent;
+    border: 1px solid #264B6B;
+    color: #8FB4CC;
+    border-radius: 12px;
+    padding: 8px 12px;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .status { font-size: 11px; color: var(--muted); }
+</style>
+<body>
+<div class="wrap">
+  <header>
+    <h1>GLOWTIDE LAB</h1>
+    <div class="sub">v4 A/B Playtest Lab · Lantern</div>
+  </header>
+
+  <div class="note">
+    <b>Lab A, B &amp; C</b> all share the new <b>v4 Base</b> (final-wave clearing, upgraded Boss Mode, 45 s zones, Deep Drop Z5, Leech &amp; Shellback). <b>B</b> adds Buildcraft &amp; Linked Gates; <b>C</b> adds Micro, Active Pearls &amp; Pressure. Isolated saves — main Glowtide is untouched.
+  </div>
+
+  <a class="card la" href="a.html">
+    <div class="top"><span class="tag">Lab A · v4 Base</span><span class="meta">Boss Mode &amp; Pacing</span></div>
+    <div class="name">v4 Base</div>
+    <p class="desc">No more free wave-wipe on boss arrival: survive the final wave, then face upgraded Maelstrom, Angler King, Kraken, and Brood Hive.</p>
+    <div class="pills">
+      <span class="pill">Final-Wave Clearing</span>
+      <span class="pill">Upgraded Maelstrom &amp; Angler</span>
+      <span class="pill">Kraken &amp; Hive</span>
+      <span class="pill">45 s Zones</span>
+      <span class="pill">Deep Drop (Z5)</span>
+    </div>
+    <div class="cta">PLAY V4 BASE (A)</div>
+  </a>
+
+  <a class="card lb" href="b.html">
+    <div class="top"><span class="tag">Lab B · v4 Base +</span><span class="meta">Buildcraft &amp; Linked Gates</span></div>
+    <div class="name">v4 Buildcraft</div>
+    <p class="desc">Everything in v4 Base, plus mutually exclusive Linked Gates, Abyssal Pulse Glow overflow, Frost Shatter, and Lantern Keystones.</p>
+    <div class="pills">
+      <span class="pill">Linked Gates</span>
+      <span class="pill">Abyssal Pulse</span>
+      <span class="pill">Solar Flare &amp; Prism</span>
+      <span class="pill">Resonant Pearls</span>
+      <span class="pill">Frost Shatter</span>
+    </div>
+    <div class="cta">PLAY V4 BUILDCRAFT (B)</div>
+  </a>
+
+  <a class="card lc" href="c.html">
+    <div class="top"><span class="tag">Lab C · v4 Base +</span><span class="meta">Micro, Pearls &amp; Pressure</span></div>
+    <div class="name">v4 Micro &amp; Pearls</div>
+    <p class="desc">Everything in v4 Base, plus Clean-Gate Tide Streaks, Ripeness Ring + 1-hit Ripe-Egg Shell, Aegis &amp; Vortex pearls, and Pressure P0–P2.</p>
+    <div class="pills">
+      <span class="pill">Tide Streak</span>
+      <span class="pill">Aegis &amp; Vortex</span>
+      <span class="pill">Ripeness Ring + Shell</span>
+      <span class="pill">Pressure P0–P2</span>
+    </div>
+    <div class="cta">PLAY V4 MICRO &amp; PEARLS (C)</div>
+  </a>
+
+  <a class="card base" href="base.html">
+    <div class="top"><span class="tag">Control</span><span class="meta">v3.10.1 Unmodified</span></div>
+    <div class="name">v3.10.1 Baseline</div>
+    <p class="desc">Pure v3.10.1 Lantern baseline with isolated storage for direct side-by-side comparison.</p>
+    <div class="cta">PLAY BASELINE</div>
+  </a>
+
+  <footer>
+    <span class="status" id="st">Isolated lab saves active</span>
+    <button class="btn-reset" id="btnReset">Reset lab saves</button>
+  </footer>
+</div>
+<script>
+  document.getElementById('btnReset').addEventListener('click', function () {
+    ['base', 'a', 'b', 'c'].forEach(function (k) {
+      try { localStorage.removeItem('glowtide.lab.' + k); } catch (e) {}
+    });
+    document.getElementById('st').textContent = 'All lab saves cleared!';
+  });
+</script>
+</body>
+</html>
