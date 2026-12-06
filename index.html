@@ -4779,6 +4779,14 @@ canvas.addEventListener('pointermove', function(ev){
   if (!gesture || state.screen !== 'playing' || state.callout) return;
   followFinger(ev.clientX);
 });
+// iOS Safari throttles or cancels pointermove while it checks a drag for its own gestures.
+// Claiming the touch stops that, and raw touchmove keeps the lane following at full rate.
+canvas.addEventListener('touchstart', function(ev){ ev.preventDefault(); }, { passive:false });
+canvas.addEventListener('touchmove', function(ev){
+  ev.preventDefault();
+  if (!gesture || state.screen !== 'playing' || state.callout) return;
+  followFinger(ev.touches[0].clientX);
+}, { passive:false });
 window.addEventListener('pointerup', function(){ gesture = null; });
 window.addEventListener('pointercancel', function(){ gesture = null; });
 window.addEventListener('keydown', function(ev){

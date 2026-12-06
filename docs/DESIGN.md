@@ -271,6 +271,9 @@ untested by the sim and needs real play.
   the player's lane (tap or slide, with hysteresis and a haptic tick) instead of a 28 px relative
   swipe; first play shows one intro card, obvious enemies get no pop-up, pop-ups use a short tip
   while the Guide keeps the full text.
+- v4.1.1: feedback "sliding feels sluggish on iOS, fine on Android". The canvas claims touches
+  (non-passive touchstart/touchmove with preventDefault) and follows the finger from touchmove, so
+  Safari no longer throttles the drag. Untested on iOS at release.
 
 ## Ideas not done yet
 
