@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="../icons/icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Glowtide ? Lab ? v5 Campaign</title>
+<title>Glowtide · Lab · v5 Campaign</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600&family=Unbounded:wght@700;900&display=swap">
 <style>
 :root{color-scheme:dark;--cyan:#4FF0E0;--amber:#FFD76A;--coral:#FF6A3D;--danger:#FF2E63;--violet:#7928CA;--ink:#04121F}
@@ -25,6 +25,7 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 #hudRow{display:flex;align-items:flex-start;gap:10px;justify-content:space-between}
 .hudStat{display:flex;flex-direction:column;line-height:1}
 .hudStat .lbl{font-size:9px;letter-spacing:.18em;color:#5f86a6;font-weight:600}
+#hScore{display:inline-block;transform-origin:left center}
 .hudStat .val{font-family:'Unbounded',system-ui,sans-serif;font-weight:700;font-size:19px;color:#EAFBFF;text-shadow:0 0 12px rgba(79,240,224,.5)}
 #hudBtns{display:flex;gap:8px;pointer-events:auto}
 #hudBtns button{min-height:40px;width:44px;padding:0;font-size:17px;background:rgba(12,42,66,.72);color:#9fe8f2;border:1px solid #24506f}
@@ -81,6 +82,9 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 .playBtn{width:100%;max-width:340px;min-height:54px;margin-top:10px;font-family:'Unbounded',system-ui,sans-serif;font-weight:700;font-size:17px;letter-spacing:.06em}
 .playBtn:disabled{background:#1d4468;color:#8fb4cc;cursor:not-allowed}
 .playBtn.day{background:var(--amber)}
+#btnPlay:not(:disabled){animation:breathe 2.6s ease-in-out infinite}
+@keyframes breathe{50%{box-shadow:0 0 26px rgba(79,240,224,.5),0 0 54px rgba(79,240,224,.18);transform:scale(1.02)}}
+@media (prefers-reduced-motion:reduce){#btnPlay{animation:none!important}}
 .iconRow{display:flex;gap:16px;margin-top:16px}
 .ibtn{width:52px;height:52px;min-height:0;padding:0;border-radius:50%;background:transparent;border:1px solid #2b4f70;color:#CBE6F5;display:grid;place-items:center}
 .ibtn svg,#btnMute svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -136,13 +140,16 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 .linkbtn{background:transparent;border:0;color:#6fa6c4;font-size:12px;text-decoration:underline;min-height:40px;margin-top:8px;padding:0 8px}
 .boonList{display:flex;flex-direction:column;gap:10px;width:100%;max-width:380px;margin-top:6px}
 .bcard{display:block;width:100%;text-align:left;background:rgba(10,37,64,.85);color:#CBE6F5;border:1px solid #1d4468;border-radius:16px;padding:14px 16px;min-height:64px}
-.bcard:active{transform:scale(.98)}
+.bcard:active{transform:scale(.96)}
 .bcard .vname{font-size:15px}
 .bcard .vdesc{font-size:13px}
 .bcard .vdesc b{color:#EAFBFF}
 .bcard .vnote{font-size:11px;color:#6f93ab;margin-top:3px}
 .bcard .chip{float:right;font-family:'Sora',system-ui,sans-serif;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#6fa6c4;margin-top:2px}
-.bcard{--tc:#6fa6c4;transition:border-color .2s,box-shadow .2s}
+.bcard{--tc:#6fa6c4;position:relative;overflow:hidden;transition:border-color .2s,box-shadow .2s,transform .1s}
+/* Rare and up: a diagonal light sheen sweeps across the card now and then */
+.bcard.t2::after,.bcard.t3::after,.bcard.t4::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.14) 50%,transparent 62%);transform:translateX(-120%);animation:sheen 2.8s ease-in-out .7s infinite}
+@keyframes sheen{0%{transform:translateX(-120%)}40%,100%{transform:translateX(120%)}}
 .bcard.t1{--tc:#6CF0A0;border-color:var(--tc);box-shadow:0 0 14px rgba(108,240,160,.12)}
 .bcard.t2{--tc:#5FB4FF;border-color:var(--tc);box-shadow:0 0 18px rgba(95,180,255,.18)}
 .bcard.t3{--tc:#C77DFF;border-color:var(--tc);box-shadow:0 0 22px rgba(199,125,255,.24)}
@@ -152,7 +159,7 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 .bcard .chip{color:var(--tc)}
 @keyframes tierUp{50%{transform:scale(1.03)}}
 @keyframes legend{to{box-shadow:0 0 40px rgba(255,215,106,.5)}}
-@media (prefers-reduced-motion:reduce){.bcard{animation:none!important;transition:none}}
+@media (prefers-reduced-motion:reduce){.bcard,.bcard::after{animation:none!important;transition:none}.bcard::after{display:none}}
 #hudBoons{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;max-width:340px}
 #hudBoons:empty{display:none}
 .hb{--tc:#6fa6c4;font-family:'Sora',system-ui,sans-serif;font-size:8px;font-weight:600;letter-spacing:.1em;line-height:1;color:#CBE6F5;background:rgba(4,18,31,.55);border:1px solid var(--tc);border-radius:7px;padding:3px 5px;opacity:.85}
@@ -375,7 +382,6 @@ const CONFIG = {
   GATE_INTERVAL: 9,
   GATE_INTERVAL_DEC: 1,
   GATE_INTERVAL_MIN: 8,
-  GATE_FIRST: 6,
   GATE_H: 34,
   GATE_SPEED: 0.05,
   GATE_CHARGE_BASE: 12,
@@ -621,11 +627,11 @@ const R_FULL = R_TRENCH.concat([['leech',1.6],['shellback',1]]);
 const LEVELS = [
   { name:'First Light', stratum:0, depths:3, dz:[1,2], twist:'Shoot gates for Glow and pearls.',
     roster:[['drifter',3],['krill',2,1,0.3],['darter',2,2]], pearls:['frost','ink','mend'],
-    boons:['keen','quick','steady','gates','side','pierce','mend'], ripeMax:1, rot:0, twins:false, waveMul:0.75, drain:0.7,
+    boons:['keen','quick','steady','gates','side','pierce','mend'], ripeMax:1, rot:0, twins:false, waveMul:0.75, drain:0.7, dur:[20,24,26],
     boss:{ kind:'maelstrom' }, unlock:{ vent:'needle', text:['Ripe gates','Polyp','Undertow'] } },
   { name:'Ripening Tide', stratum:0, depths:4, dz:[1.4,3], twist:'Let gates ripen. A 3-dot gate hatches a helper.',
     roster:R_SHELF, pearls:['frost','ink','mend','polyp','undertow'], boons:['hatch','ripeburst','oyster'],
-    ripeMul:0.7, rot:0, twins:false, waveMul:0.9, boss:{ kind:'angler' }, unlock:{ text:['Storm','Linked gates'] } },
+    ripeMul:0.7, rot:0, twins:false, waveMul:0.9, dur:[26,30,34,38], boss:{ kind:'angler' }, unlock:{ text:['Storm','Linked gates'] } },
   { name:'Shadow Reef', stratum:1, depths:4, dz:[2,3.8], twist:'Shades dim your Glow. Linked gates: pick one.',
     roster:R_TRENCH, pearls:PEARL_KEYS, boons:['heart','resonant','pocket'], rot:0,
     mid:{ depth:2, kind:'maelstrom', hp:0.68 }, boss:{ kind:'kraken' }, unlock:{ vent:'spore', text:[] } },
@@ -668,10 +674,10 @@ const GUIDE_ENTRIES = [
   { sec:'Bosses',  id:'boss:arena4', quiet:true,    name:'Boss arena', text:'On a boss depth, finish the last wave to face the boss. Open gates stay on screen, and Glow and Hatchling timers pause during the fight.' },
   { sec:'Bosses',  id:'boss:kraken', quiet:true,    name:'Kraken', text:'Curls a tentacle down a lane before slamming it. Leave that lane before the ring closes, or lose 1 shell and get stunned. Below 50% HP it glows red and slams 2 lanes at once.' },
   { sec:'Bosses',  id:'boss:hive', quiet:true,      name:'Brood Hive', text:'Sends egg sacs into the lanes. Shoot a sac before it hatches: popping it shocks and pushes the boss back.' },
-  { sec:'Gates',   id:'gate:glow', tip:'Shoot amber gates to build Glow (stronger shots). Glow drains over time, so keep claiming gates.', name:'Glow gate', text:'Shoot to charge and claim. Raises your Glow level, which slowly drains over time.' },
+  { sec:'Gates',   id:'gate:glow', tip:'Shoot amber gates to power up your shots. Keep claiming to hold Glow.', name:'Glow gate', text:'Shoot to charge and claim. Raises your Glow level, which slowly drains over time.' },
   { sec:'Gates',   id:'gate:pearl', quiet:true,     name:'Pearl gate', text:'Shoot to store a pearl in your bottom tray. Tap a pearl to use it.' },
-  { sec:'Gates',   id:'gate:ripe', tip:'Gates ripen as they fall (1–3 dots) for bigger rewards. Enemies passing through eat a dot or clone.', name:'Ripe gate', text:'Gates grow stronger as they fall (1 to 3 dots). Ripe gates give more Glow or higher-level pearls. Enemies passing through eat a dot first, then copy themselves.' },
-  { sec:'Gates',   id:'gate:hatch', tip:'3-dot egg gate! Claim it to hatch a helper that guards another lane.', name:'Hatchling', text:'Claiming a 3-dot gate (green egg) hatches a helper for 30 s. It shoots the busiest other lane. Claim another 3-dot gate to upgrade and extend it. Leaks cut 8 s.' },
+  { sec:'Gates',   id:'gate:ripe', tip:'Let gates ripen (1–3 dots) for bigger rewards. Foes eat dots or clone!', name:'Ripe gate', text:'Gates grow stronger as they fall (1 to 3 dots). Ripe gates give more Glow or higher-level pearls. Enemies passing through eat a dot first, then copy themselves.' },
+  { sec:'Gates',   id:'gate:hatch', tip:'3-dot egg! Claim it to hatch a helper that guards another lane.', name:'Hatchling', text:'Claiming a 3-dot gate (green egg) hatches a helper for 30 s. It shoots the busiest other lane. Claim another 3-dot gate to upgrade and extend it. Leaks cut 8 s.' },
   { sec:'Pearls',  id:'tray:full', quiet:true,      name:'Tray full', text:'All pearl slots are full, so new pearls are lost. Duplicate pearls still upgrade up to level III.' },
   { sec:'Gates',   id:'gate:twin', quiet:true,      name:'Linked gates', text:'Two linked gates: you can only claim one. When you claim one, the other breaks. Pick the one you want.' },
   { sec:'Gates',   id:'gate:rot', quiet:true,       name:'Rotten gate', text:'Gives +2 Glow, but frees the enemies trapped inside. Leave it alone to stay safe.' },
@@ -747,6 +753,21 @@ const Audio_ = {
     const g = this.ctx.createGain(); g.gain.value=0.05;
     o.connect(f); o2.connect(f); f.connect(g); g.connect(this.master);
     o.start(); o2.start();
+    this.drone = { o:o, o2:o2, f:f, g:g };
+  },
+  // The drone warms (brighter filter) as Glow rises and drops a fourth and swells during a boss.
+  // Quantized, so the audio params are only touched when the target actually changes.
+  setEnergy:function(glowFrac, boss){
+    const d = this.drone;
+    if (!d) return;
+    const key = boss ? -1 : Math.round(clamp(glowFrac,0,1)*10);
+    if (key === this.energyKey) return;
+    this.energyKey = key;
+    const t = this.ctx.currentTime, k = boss ? 0 : key/10;
+    d.f.frequency.setTargetAtTime(boss ? 130 : 180 + 300*k, t, 0.6);
+    d.g.gain.setTargetAtTime(boss ? 0.08 : 0.05 + 0.014*k, t, 0.6);
+    d.o.frequency.setTargetAtTime(boss ? 41.2 : 55, t, 0.9);
+    d.o2.frequency.setTargetAtTime(boss ? 61.8 : 82.5, t, 0.9);
   },
   tone:function(freq,dur,type,vol,slideTo,delay){
     if (!this.ctx || this.muted) return;
@@ -776,11 +797,37 @@ const Audio_ = {
     g.gain.exponentialRampToValueAtTime(0.0001, t0+dur);
     src.connect(f); f.connect(g); g.connect(this.master); src.start(t0); src.stop(t0+dur);
   },
-  shot:function(){ const t=performance.now(); if (t-this.lastShot < 55) return; this.lastShot=t; this.tone(900,0.04,'triangle',0.028,600); },
+  shot:function(tier){
+    const t=performance.now(); if (t-this.lastShot < 55) return; this.lastShot=t;
+    tier = tier || 0;
+    this.tone(900 + 70*tier,0.04,'triangle',0.028,600 + 60*tier);
+    if (tier >= 2) this.tone(1800 + 140*tier,0.03,'sine',0.004 + 0.002*tier,1300); // a crisp glint on top
+  },
   hit:function(){ this.tone(320,0.05,'square',0.04,220); },
-  kill:function(){ this.tone(680,0.12,'sine',0.07,990); },
+  // Kills climb a major pentatonic scale while a streak runs; from 6 on an octave overtone joins in.
+  KILL_NOTES:[523.25,587.33,659.25,783.99,880,1046.5,1174.66,1318.5],
+  kill:function(streak){
+    const n = Math.max(1, streak || 1), f = this.KILL_NOTES[Math.min(n, 8) - 1];
+    this.tone(f,0.12,'sine',0.065,f*1.3);
+    if (n >= 6) this.tone(f*2,0.09,'sine',0.016,null,0.02);
+  },
   charge:function(r){ this.tone(320+r*560,0.05,'sine',0.045); },
-  claim:function(){ this.tone(523,0.30,'sine',0.09); this.tone(659,0.30,'sine',0.08,null,0.05); this.tone(784,0.42,'sine',0.09,null,0.10); },
+  // Ripe claims add an octave sparkle. A claim plays once even when its toast asks for the chime again.
+  claim:function(stage){
+    if (!this.ctx) return;
+    const t = performance.now(); if (t - (this.lastClaim || 0) < 90) return; this.lastClaim = t;
+    this.tone(523,0.30,'sine',0.09); this.tone(659,0.30,'sine',0.08,null,0.05); this.tone(784,0.42,'sine',0.09,null,0.10);
+    if (stage >= 2) this.tone(1568,0.32,'sine',0.035,null,0.16);
+    if (stage >= 3) this.tone(2093,0.40,'sine',0.03,null,0.22);
+  },
+  lane:function(){ this.noise(0.10,0.03,1600,420); this.tone(260,0.09,'sine',0.02,380); },
+  ripen:function(stage){ const f = stage >= 3 ? 1568 : 1318.5; this.tone(f,0.12,'sine',0.045); this.tone(f*1.5,0.18,'sine',0.04,null,0.07); },
+  glowUp:function(tier){
+    const P = this.KILL_NOTES, i = clamp(tier,1,4) - 1;
+    [P[i], P[i+2], P[i+4]].forEach((f,j)=>this.tone(f,0.5,'triangle',0.045,null,j*0.05));
+    this.tone(P[i+4]*2,0.45,'sine',0.014,null,0.16);
+  },
+  boonPick:function(){ [1568,2093,2637].forEach((f,i)=>this.tone(f,0.35,'sine',0.035,null,i*0.05)); this.tone(3136,0.25,'sine',0.012,null,0.15); },
   leak:function(){ this.noise(0.30,0.22,420,70); this.tone(130,0.34,'sine',0.15,55); },
   roar:function(){ this.noise(1.1,0.28,900,110); this.tone(85,1.0,'sawtooth',0.13,48); },
   zoneClear:function(){ [523,659,784,1047].forEach((f,i)=>this.tone(f,0.28,'sine',0.08,null,i*0.09)); },
@@ -800,7 +847,7 @@ const state = {
   rng:mulberry32(1), seed:1, daily:false,
   W:0,H:0,dpr:1, topY:CONFIG.TOP_Y, reefY:0, playH:1,
   time:0, speed:1,
-  player:{ lane:1, x:0, shells:CONFIG.BASE_SHELLS, stunUntil:0 },
+  player:{ lane:1, x:0, shells:CONFIG.BASE_SHELLS, stunUntil:0, tilt:0, recoil:0, muzzle:0 },
   enemies:[], bullets:[], gates:[], particles:[], sentries:[], arcs:[], hazards:[], pulses:[], waves:[], frostLv:0,
   spawnQueue:[], deathQueue:[],
   nextId:1,
@@ -814,6 +861,7 @@ const state = {
   shake:0, laneFlash:[0,0,0], dangerFlash:0,
   toasts:[], banner:null, nameFlash:null,
   callout:null, calloutQueue:[], ripples:[],
+  hitstop:0, streak:0, streakT:0, streakPop:0, floats:[], motes:[], cue:0, cueOut:false,
   layout:{ safeB:0, shellY:0, shellGap:26, trayCx:[0,0,0], trayCy:0, trayR:CONFIG.TRAY_SLOT_R, glowX:14, glowY:0, glowW:160 },
   ambience:[],
   stats:{ fireRate:VENT_DEFS.lantern.fireRate, damage:1, pierce:0, bullets:1, twin:false, spread:0, slow:0, gateChargeMul:1 }
@@ -1151,7 +1199,7 @@ function resetRun(daily){
   state.zoneLog = [];
   if (deep) for (let z=1;z<CONFIG.DEEP_ZONE;z++) state.zoneLog.push(0);
   state.gardenKills = 0; state.flood = false;
-  state.player = { lane:1, x:laneX(1), shells: state.level && state.level.shells ? state.level.shells : (mod('cracked') ? 3 : CONFIG.BASE_SHELLS), stunUntil:0 };
+  state.player = { lane:1, x:laneX(1), shells: state.level && state.level.shells ? state.level.shells : (mod('cracked') ? 3 : CONFIG.BASE_SHELLS), stunUntil:0, tilt:0, recoil:0, muzzle:0 };
   state.enemies.length = 0; state.bullets.length = 0; state.gates.length = 0;
   state.particles.length = 0; state.sentries.length = 0; state.arcs.length = 0; state.hazards.length = 0; state.pulses.length = 0; state.waves.length = 0; state.frostLv = 0;
   state.arrivalT = 0; state.bossDark = 0; state.bgFrom = null; state.bgMix = 1;
@@ -1159,7 +1207,8 @@ function resetRun(daily){
   state.nextId = 1;
   state.score = 0; state.kills = 0; state.gatesClaimed = 0; state.clones = 0; state.bossesKilled = 0;
   state.zone = deep ? CONFIG.DEEP_ZONE : 1; state.tZone = 0; state.phase = 'waves'; state.laneSince = 0; state.lastLane = 1;
-  state.waveTimer = 2.0; state.gateTimer = deep ? 3.5 : CONFIG.GATE_FIRST;
+  // No dead air: the first wave is queued at once and the first gate follows within seconds.
+  state.waveTimer = 0.35; state.gateTimer = state.level && state.level.id === 1 ? 1.8 : (deep ? 3.0 : 4.2);
   state.lastWaveLanes.length = 0; state.boss = null; state.advanceTimer = 0; state.boons = {}; state.zoneLeaks = 0; state.dryOffers = 0; state.springPick = []; state.flareUsed = false;
   state.glow = 0; state.glowTier = 0; state.glowGraceUntil = 0; state.glowToastAt = -99;
   if (state.level && state.level.glow){ state.glow = Math.min(state.level.glow, glowCap()); state.glowTier = Math.floor(state.glow); }
@@ -1173,6 +1222,8 @@ function resetRun(daily){
   state.shake = 0; state.laneFlash = [0,0,0]; state.dangerFlash = 0;
   state.toasts.length = 0; state.banner = null; state.nameFlash = null;
   state.callout = null; state.calloutQueue.length = 0; state.ripples.length = 0;
+  state.floats.length = 0; state.motes.length = 0; state.hitstop = 0; state.streak = 0; state.streakT = 0; state.streakPop = 0;
+  state.cue = !BOT && save.seen.indexOf('moved') < 0 ? 1 : 0; state.cueOut = false;
   toastEl.innerHTML = '';
   recalcStats();
   buildBg();
@@ -1320,6 +1371,8 @@ function offerBoons(){
     else if (reduceMotion || !tier) show(tier);
     else { show(0); for (let t = 1; t <= tier; t++) setTimeout(show, 160 + i*120 + t*230, t); }
     b.addEventListener('click', function(){ takeBoon(k); });
+    if (!reduceMotion && b.animate) b.animate([{ opacity:0, translate:'0 22px' }, { opacity:1, translate:'0 -3px', offset:0.7 }, { opacity:1, translate:'0 0' }],
+      { duration:420, delay:i*70, easing:'cubic-bezier(.2,.9,.3,1)', fill:'backwards' });
     list.appendChild(b);
   });
   state.screen = 'boon';
@@ -1327,6 +1380,7 @@ function offerBoons(){
 }
 function takeBoon(k){
   if (!BOT && state.screen !== 'boon') return; // a double tap must not skip a zone
+  if (!BOT) Audio_.boonPick();
   if (k === 'spring') state.springPick.forEach(function(j){ state.boons[j]++; });
   state.boons[k] = boon(k) + 1;
   if (GUIDE_BY_ID['boon:' + k]) markSeen('boon:' + k);
@@ -1389,8 +1443,8 @@ function onGlowTier(oldTier, tier){
   // Glow often hovers at a tier edge (small gains, steady drain): announce changes at most every 4 s.
   const quiet = state.time - state.glowToastAt < 4;
   if (tier > oldTier){
-    const t = GLOW_TIERS[tier];
-    if (!quiet || tier === glowCap()){ toast('Glow ' + t.roman + ' \u00b7 ' + t.name); state.glowToastAt = state.time; }
+    state.glowToastAt = state.time;
+    if (!BOT) glowUpFx(tier);
     triggerGuide('glow:tiers', state.layout.glowX + state.layout.glowW*0.5, state.layout.glowY);
   } else if (oldTier > 0){
     if (!quiet){ toast('Glow faded \u00b7 ' + GLOW_TIERS[oldTier].name + ' lost', null, true); state.glowToastAt = state.time; }
@@ -1431,7 +1485,7 @@ function gameOver(){
 
   const num = function(n){ return n.toLocaleString('en-US'); };
   const t = Math.floor(state.playTime);
-  $('ovScore').textContent = num(state.score);
+  countUp($('ovScore'), state.score);
   $('ovZone').textContent = L ? state.zone + (state.endless ? ' \u221e' : '/' + L.depths) : String(state.zone);
   $('ovZoneLbl').textContent = L ? (state.endless ? 'Endless depth' : 'Depth') : 'Zone · ' + depth + 'm';
   $('ovTime').textContent = Math.floor(t/60) + ':' + String(t%60).padStart(2,'0');
@@ -1514,7 +1568,7 @@ function levelVictory(){
   $('vcEye').textContent = st.name + ' · Level ' + L.id + ' of ' + LEVELS.length;
   $('vcTitle').textContent = L.id === LEVELS.length ? 'ABYSS CONQUERED' : 'LEVEL ' + L.id + ' CLEARED';
   $('vcSub').textContent = L.name + ' · ' + VENT_DEFS[state.vent].name + (leaks ? '' : ' · Flawless');
-  $('vcScore').textContent = num(state.score);
+  countUp($('vcScore'), state.score);
   $('vcNewBest').classList.toggle('hidden', !newBest);
   $('vcTime').textContent = Math.floor(t/60) + ':' + String(t%60).padStart(2,'0');
   $('vcKills').textContent = num(state.kills);
@@ -1591,7 +1645,7 @@ function newEnemy(type, lane, y, opts){
     dead:false, boss:false, cloneable: opts.clone!==false, processed:false,
     slowMul:1, slowUntil:0, curSlow:1, phase: state.rng()*6.28,
     dashStarted:false, dashT:0, dashX0:0, dashX1:0, xoff:0,
-    glintT:0, pierceT:0, latchedGate:null, latchOff:0, seekCd:0.3, sparkT:0, dashDir:0
+    glintT:0, pierceT:0, latchedGate:null, latchOff:0, seekCd:0.3, sparkT:0, dashDir:0, hitT:0
   };
   if (type === 'leech') e.dashT = 1;
   if (type === 'darter' && !opts.instantDash) e.dashAt = state.topY + (0.3 + 0.3*state.rng())*state.playH;
@@ -1688,7 +1742,12 @@ function waveSize(){
   return Math.round(m * CONFIG.WAVE_SIZE_MUL * (CONFIG.WAVE_SIZE_BASE + dz() + Math.floor(state.tZone/CONFIG.WAVE_SIZE_TZONE_STEP)));
 }
 function scheduleWave(){
-  const lane = pickLane();
+  let lane = pickLane();
+  // Level 1 opens in a side lane, so the very first thing you do is slide over and shoot.
+  if (lane === 1 && state.level && state.level.id === 1 && state.zone === 1 && state.kills === 0 && !state.enemies.length && !state.spawnQueue.length){
+    lane = state.rng() < 0.5 ? 0 : 2;
+    state.lastWaveLanes[state.lastWaveLanes.length-1] = lane;
+  }
   const count = waveSize();
   let bulwarks = 0, shellbacks = 0;
   for (let i=0;i<count;i++){
@@ -1737,7 +1796,8 @@ function spawnGate(){
   const noGlow = mod('blacktide') || state.vent === 'needle';
   const L = state.level;
   const rotP = L ? (L.rot == null ? CONFIG.ROT_CHANCE : L.rot) : (state.zone >= 2 || mod('rot') ? CONFIG.ROT_CHANCE*(mod('rot') ? 3 : 1) : 0);
-  const kind = rotP > 0 && state.rng() < rotP ? 'rot'
+  const firstGlow = !noGlow && L && L.id === 1 && state.zone === 1 && state.gatesClaimed === 0 && !state.gates.length;
+  const kind = firstGlow ? 'glow' : rotP > 0 && state.rng() < rotP ? 'rot'
     : (noGlow || state.rng() < (CONFIG.GATE_PEARL_CHANCE + oysterExtra())/(1 + oysterExtra()) ? 'pearl' : 'glow');
   const g = makeGate(lane, kind);
   // Linked gates: from zone 2, on a calm board, some gates come as a tethered pair. Claim one and its
@@ -1763,7 +1823,7 @@ function makeGate(lane, kind){
     pearl: kind === 'pearl' ? pickPearlForGate() : null,
     pack: kind === 'rot' ? rotPack() : null,
     charge: 0, needed: CONFIG.GATE_CHARGE_BASE + CONFIG.GATE_CHARGE_PER_ZONE*dz(),
-    clones: 0, age: 0, eaten: 0, dead: false, leeched: false, twin: null
+    clones: 0, age: 0, eaten: 0, dead: false, leeched: false, twin: null, hitT: 0
   };
   state.gates.push(g);
   triggerGuide('gate:'+kind, x, y);
@@ -2401,6 +2461,8 @@ function spawnSpark(x, y, vx, vy, life, rgb, size){
 // Shellback: normal shots glance off the front shell and ricochet sideways; piercing shots punch through.
 function hitEnemy(e, bullet){
   let dmg = bullet.damage;
+  e.hitT = 0.08;
+  if (!BOT) for (let k=0;k<2;k++){ const a = -Math.PI/2 + (fx()-0.5)*1.3, sp = 150 + fx()*130; spawnSpark(bullet.x, e.y + e.r*0.5, Math.cos(a)*sp, Math.sin(a)*sp, 0.14 + fx()*0.1, k ? e.glow : '255,250,235', 1.1 + fx()*1.1); }
   if (e.type === 'shellback'){
     if (bullet.pierce > 0){
       e.pierceT = state.time + 0.14;
@@ -2471,14 +2533,28 @@ function onDeath(e){
     return;
   }
   state.kills++;
-  state.score += e.score;
+  // Kill chain: kills less than STREAK_WINDOW s apart build a streak. From 5 on it adds 10% score per 5
+  // (at most +50%); score only, it never touches damage or balance.
+  state.streak = state.streakT > 0 ? state.streak + 1 : 1;
+  state.streakT = STREAK_WINDOW; state.streakPop = 1;
+  const pts = Math.round(e.score*(1 + Math.min(0.5, 0.1*Math.floor(state.streak/5))));
+  state.score += pts;
+  if (!BOT){
+    for (let k=0;k<5;k++){ const a = -Math.PI/2 + (fx()-0.5)*2.4, sp = 150 + fx()*170; spawnSpark(e.x, e.y, Math.cos(a)*sp, Math.sin(a)*sp, 0.2 + fx()*0.18, k % 2 ? e.glow : '255,244,225', 1.3 + fx()*1.4); }
+    if (e.type === 'bulwark' || e.type === 'shellback' || e.type === 'splitter' || e.type === 'shade'){
+      state.ripples.push({ x:e.x, y:e.y, t:0.35, max:0.35, rgb:e.glow, r:e.r*1.8 });
+      addFloat(e.x, e.y - e.r, '+' + pts, '#FFE9B8', 0.8);
+    }
+    const n = state.streak;
+    if (n === 5 || n === 10 || n === 15 || n === 20 || (n >= 30 && n % 10 === 0)) addFloat(e.x, e.y - e.r - 18, '\u00d7' + n + ' STREAK!', n >= 15 ? '#FF9A7A' : '#FFD76A', 1.05);
+  }
   if (state.vent === 'needle' && (e.type === 'bulwark' || e.type === 'shellback' || e.type === 'splitter' || e.type === 'shade')) setGlow(state.glow + 0.25);
   if (state.vent === 'spore' && ++state.gardenKills % 5 === 0){
     for (let k=state.sentries.length-1;k>=0;k--) if (state.sentries[k].lane === e.lane) state.sentries.splice(k,1);
     state.sentries.push({ lane:e.lane, x:laneX(e.lane), cd:0, rate:4, damage:1, until: state.time + 6, max: 6 });
   }
   spawnBurst(e.x, e.y, e.glow, 7, 110);
-  Audio_.kill();
+  Audio_.kill(state.streak);
   if (e.type === 'splitter'){
     for (let i=0;i<3;i++){
       const k = newEnemy('krill', e.lane, e.y - 6);
@@ -2657,6 +2733,7 @@ function usePearl(i){
 function claimGate(g){
   if (g.kind === 'sac'){ popSac(g); return; }
   const stage = gateStage(g);
+  if (!BOT) Audio_.claim(stage);
   state.gatesClaimed++;
   state.score += 200*stage;
   spawnBurst(g.x, g.y, gateRgb(g), 24 + 12*(stage-1), 150);
@@ -2684,6 +2761,20 @@ function claimGate(g){
   } else {
     addGlow(1 + bonus, CONFIG.GLOW_PAUSE[stage-1]);
   }
+  if (!BOT) claimFx(g, stage);
+}
+// Claim fireworks: a micro-hitstop, a shockwave ring, energy motes homing into the vent (or the pearl's
+// tray slot) and a reward pop.
+function claimFx(g, stage){
+  if (!reduceMotion) state.hitstop = stage >= 3 ? 0.042 : 0.022;
+  const rgb = gateRgb(g), pearl = g.kind === 'pearl';
+  state.ripples.push({ x:g.x, y:g.y, t:0.55, max:0.55, rgb:rgb, r:55 + 28*stage });
+  const slot = pearl ? state.pearls.indexOf(g.pearl) : -1;
+  for (let k=0;k<4 + stage*2;k++) addMote(g.x, g.y, rgb, slot);
+  const text = pearl ? PEARLS[g.pearl].name.toUpperCase() + ' ' + ['','I','II','III'][Math.min(3, stage + boon('diver'))]
+    : g.kind === 'rot' ? 'ROT +' + CONFIG.ROT_GLOW : (stage > 1 ? 'RIPE +' : 'GLOW +') + (1 + 0.5*(stage-1));
+  addFloat(g.x, g.y - 22, text, pearl ? '#FFE9F3' : (g.kind === 'rot' ? '#D4F59A' : '#FFD76A'), 1);
+  if (stage === 3 && g.kind !== 'rot') addFloat(state.player.x, state.reefY - 62, 'HATCHLING!', '#8FF7D2', 1);
 }
 // A pearl gate is worthless while the tray is full and you hold no pearl of its kind below III.
 function pearlWasted(g){
@@ -2700,10 +2791,80 @@ function addGlow(n, pause){
     const pts = Math.round(over*CONFIG.GLOW_OVERFLOW_SCORE);
     state.score += pts;
     p += over*CONFIG.GLOW_PAUSE_OVERFLOW;
-    toast('Overflow +' + pts, '#FFD76A');
+    addFloat(state.player.x, state.reefY - 86, 'OVERFLOW +' + pts, '#FFD76A', 0.95);
   }
   state.glowGraceUntil = Math.min(state.time + CONFIG.GLOW_PAUSE_MAX, Math.max(state.glowGraceUntil, state.time + p));
   setGlow(state.glow + n);
+}
+
+/* ============================ JUICE ============================ */
+// Visual and audio feedback only: none of this touches state.rng, damage or timing (the bot skips it).
+const STREAK_WINDOW = 1.45;
+// Floating pops: bold text that springs in, drifts up and fades. Kept for real events, not every kill.
+function addFloat(x, y, text, col, scale){
+  if (BOT) return;
+  for (let i=0;i<state.floats.length;i++){ const f = state.floats[i]; if (f.t < 0.35 && Math.abs(f.x - x) < 80 && Math.abs(f.y - y) < 22) y = f.y - 22; }
+  if (state.floats.length >= 24) state.floats.shift();
+  state.floats.push({ x:x, y:y, text:text, col:col, s:scale || 1, t:0, max:0.95 });
+}
+// Energy motes: burst out of a claimed gate, then curve home into the vent or the pearl's tray slot.
+function addMote(x, y, rgb, slot){
+  if (state.motes.length >= 32) return;
+  const a = fx()*6.2832, d = 50 + fx()*50;
+  state.motes.push({ x0:x, y0:y, cx:x + Math.cos(a)*d, cy:y + Math.sin(a)*d*0.7 - 20, x:x, y:y, rgb:rgb, slot:slot, t:-fx()*0.08, max:0.5 + fx()*0.15 });
+}
+function updateMotes(dt){
+  const L = state.layout;
+  for (let i=state.motes.length-1;i>=0;i--){
+    const m = state.motes[i];
+    m.t += dt;
+    const home = m.slot >= 0 && state.pearls[m.slot];
+    const tx = home ? L.trayCx[m.slot] : state.player.x, ty = home ? L.trayCy : state.reefY - 6;
+    const u = clamp(m.t/m.max, 0, 1), v = 1 - u;
+    m.x = v*v*m.x0 + 2*v*u*m.cx + u*u*tx; m.y = v*v*m.y0 + 2*v*u*m.cy + u*u*ty;
+    if (u >= 1){ spawnBurst(tx, ty, m.rgb, 3, 70); state.motes.splice(i,1); }
+  }
+}
+function laneSwitched(from){
+  if (BOT) return;
+  const p = state.player, dir = p.lane > from ? 1 : -1;
+  Audio_.lane();
+  // A short wake streams out behind the vent.
+  for (let k=0;k<6;k++) spawnSpark(p.x - dir*(6 + fx()*10), state.reefY + 6 + (fx()-0.5)*10, -dir*(140 + fx()*160), (fx()-0.5)*40, 0.2 + fx()*0.15, k % 2 ? '79,240,224' : '184,255,242', 1.1 + fx()*1.1);
+  if (state.cue > 0 && !state.cueOut){
+    state.cueOut = true;
+    markSeen('moved');
+    spawnBurst(p.x, state.reefY - 10, '143,247,232', 14, 120);
+  }
+}
+function gateRipened(g, stage){
+  const egg = stage >= 3;
+  state.ripples.push({ x:g.x, y:g.y, t:0.45, max:0.45, rgb:egg ? '143,247,210' : gateRgb(g), r:laneW()*0.5 });
+  for (let k=0;k<10;k++){ const a = k/10*6.2832 + fx()*0.4, sp = 90 + fx()*90; spawnSpark(g.x + Math.cos(a)*18, g.y + Math.sin(a)*8, Math.cos(a)*sp, Math.sin(a)*sp*0.6, 0.35 + fx()*0.2, k % 2 ? '255,215,106' : '143,247,210', 1.4 + fx()*1.2); }
+  Audio_.ripen(stage);
+  addFloat(g.x, g.y - 26, egg ? 'EGG READY!' : 'RIPE!', egg ? '#8FF7D2' : '#FFD76A', 0.9);
+}
+function glowUpFx(tier){
+  const p = state.player, t = GLOW_TIERS[tier];
+  state.ripples.push({ x:p.x, y:state.reefY, t:0.6, max:0.6, rgb:'255,215,106', r:70 + 12*tier });
+  state.ripples.push({ x:p.x, y:state.reefY, t:0.45, max:0.45, rgb:'79,240,224', r:40 + 8*tier });
+  for (let k=0;k<16;k++){ const a = k/16*6.2832, sp = 150 + fx()*110; spawnSpark(p.x, state.reefY - 6, Math.cos(a)*sp, Math.sin(a)*sp*0.75, 0.4 + fx()*0.25, k % 2 ? '255,215,106' : '143,247,232', 1.6 + fx()*1.6); }
+  Audio_.glowUp(tier);
+  addFloat(p.x, state.reefY - 58, t.roman + ' \u00b7 ' + (tier === 4 ? 'FULL BLOOM' : t.short) + '!', '#FFE9A8', 1.15);
+}
+// Result screens count the score up (~550 ms) instead of printing it.
+function countUp(el, to){
+  const num = function(n){ return n.toLocaleString('en-US'); };
+  if (BOT || reduceMotion || to <= 0){ el.textContent = num(to); return; }
+  const t0 = performance.now(), id = el.countId = (el.countId || 0) + 1;
+  const step = function(now){
+    if (el.countId !== id) return;
+    const u = clamp((now - t0)/550, 0, 1);
+    el.textContent = num(Math.round(to*(1 - Math.pow(1 - u, 3))));
+    if (u < 1) requestAnimationFrame(step);
+  };
+  el.textContent = '0';
+  requestAnimationFrame(step);
 }
 
 /* ============================ UPDATE ============================ */
@@ -2711,7 +2872,12 @@ function updatePlayer(dt){
   const p = state.player;
   const tx = laneX(p.lane);
   const tau = CONFIG.PLAYER_GLIDE/2.6;
+  const x0 = p.x;
   p.x += (tx - p.x) * (1 - Math.exp(-dt/Math.max(0.001,tau)));
+  // Visual only: the vent banks into its glide; recoil and muzzle flash decay fast.
+  p.tilt += (clamp((dt > 0 ? (p.x - x0)/dt : 0)/2500, -0.25, 0.25) - p.tilt)*(1 - Math.exp(-dt*18));
+  p.recoil *= Math.exp(-dt*24);
+  p.muzzle = Math.max(0, p.muzzle - dt);
   if (p.stunUntil > state.time){
     updatePet(dt);
     return;
@@ -2734,7 +2900,8 @@ function updatePlayer(dt){
         if (prism) state.bullets[state.bullets.length-1].prism = true;
       }
     }
-    Audio_.shot();
+    p.recoil = 3.5; p.muzzle = 0.08;
+    Audio_.shot(state.glowTier);
   }
   updatePet(dt);
 }
@@ -2789,6 +2956,7 @@ function leechable(g){ return (g.kind === 'glow' || g.kind === 'pearl') && g.cha
 function updateGates(dt){
   for (let i=state.gates.length-1;i>=0;i--){
     const g = state.gates[i];
+    if (g.hitT > 0) g.hitT -= dt;
     if (g.kind === 'sac'){
       if (updateSac(g, dt)){ state.gates.splice(i,1); hatchSac(g); }
       continue;
@@ -2804,8 +2972,9 @@ function updateGates(dt){
     if (leeches && g.charge > 0) g.charge = Math.max(0, g.charge - CONFIG.LEECH_DRAIN*g.needed*leeches*dt);
     const stage = gateStage(g);
     g.age += dt;
-    if (gateStage(g) > stage) triggerGuide('gate:ripe', g.x, g.y);
-    if (gateStage(g) === 3 && stage < 3 && g.kind !== 'rot') triggerGuide('gate:hatch', g.x, g.y);
+    const ns = gateStage(g);
+    if (ns > stage){ triggerGuide('gate:ripe', g.x, g.y); if (!BOT) gateRipened(g, ns); }
+    if (ns === 3 && stage < 3 && g.kind !== 'rot') triggerGuide('gate:hatch', g.x, g.y);
     if (g.y >= state.reefY){
       spawnBurst(g.x, state.reefY, '255,215,106', 10, 70);
       state.gates.splice(i,1);
@@ -2863,6 +3032,7 @@ function updateEnemies(dt){
   for (let i=state.enemies.length-1;i>=0;i--){
     const e = state.enemies[i];
     if (e.dead) continue;
+    if (e.hitT > 0) e.hitT -= dt;
     e.prevY = e.y;
     let slow = e.boss ? 1 : tideSpeed() * (mod('riptide') ? 1.2 : 1);
     if (e.slowUntil > state.time) slow *= (e.slowMul || 1);
@@ -2991,6 +3161,7 @@ function updateBullets(dt){
       // Prism Bloom: half rate, and only up to the prime cap unless the gate is ripe or slipping away.
       if (b.prism) g.charge = prismClaims(g) ? g.charge + add*0.5 : Math.min(g.needed*CONFIG.PRISM_CAP, g.charge + add*0.5);
       else g.charge += add;
+      g.hitT = 0.09;
       Audio_.charge(clamp(g.charge/g.needed,0,1));
       spawnBurst(b.x, g.y, g.kind === 'sac' ? '255,120,200' : '255,215,106', 3, 60);
       if (g.charge >= g.needed){
@@ -3074,6 +3245,11 @@ function updateParticles(dt){
     state.ripples[i].t -= dt;
     if (state.ripples[i].t <= 0) state.ripples.splice(i,1);
   }
+  for (let i=state.floats.length-1;i>=0;i--){
+    state.floats[i].t += dt;
+    if (state.floats[i].t >= state.floats[i].max) state.floats.splice(i,1);
+  }
+  updateMotes(dt);
 }
 function updateSpawning(dt){
   for (let i=state.spawnQueue.length-1;i>=0;i--){
@@ -3097,7 +3273,11 @@ function update(dt){
     setGlow(Math.max(glowFloor, state.glow - dt*drain));
   }
   const playH = state.playH;
-  if (state.player.lane !== state.lastLane){ state.lastLane = state.player.lane; state.laneSince = state.time; }
+  if (state.player.lane !== state.lastLane){ laneSwitched(state.lastLane); state.lastLane = state.player.lane; state.laneSince = state.time; }
+  if (state.streakT > 0){ state.streakT -= dt; if (state.streakT <= 0) state.streak = 0; }
+  state.streakPop = Math.max(0, state.streakPop - dt*6);
+  if (state.cueOut && state.cue > 0) state.cue = Math.max(0, state.cue - dt*3);
+  Audio_.setEnergy(state.glow/CONFIG.GLOW_MAX, !!state.boss || state.phase === 'arrival');
   if (state.phase === 'waves'){
     state.tZone += dt;
     state.waveTimer -= dt;
@@ -3189,7 +3369,11 @@ function updateHud(){
   const L = state.level;
   // Levels show the depth as 2/5 (6 ∞ in Endless) under a small level tag; the legacy run shows metres.
   const depth = L ? state.zone*10 + (state.endless ? 1 : 0) + L.id*1000 : state.zone*100 + Math.floor(Math.min(state.tZone,99));
-  if (state.score !== hudCache.score){ hudCache.score = state.score; hScoreEl.textContent = String(state.score); }
+  if (state.score !== hudCache.score){
+    if (state.score - hudCache.score >= 150 && hudCache.score >= 0 && !BOT && !reduceMotion && hScoreEl.animate)
+      hScoreEl.animate([{ transform:'scale(1.28)', color:'#FFD76A' }, { transform:'scale(1)' }], { duration:260, easing:'ease-out' });
+    hudCache.score = state.score; hScoreEl.textContent = String(state.score);
+  }
   if (depth !== hudCache.depth){
     hudCache.depth = depth;
     hDepthEl.textContent = L ? state.zone + (state.endless ? ' ∞' : '/' + L.depths) : depth+'m';
@@ -3251,11 +3435,14 @@ function render(){
   drawRipples();
   drawWaves();
   drawParticles();
-  if (state.screen !== 'title' && state.screen !== 'intro'){ drawPlayer(); drawPet(); }
+  if (state.screen !== 'title' && state.screen !== 'intro'){ drawPlayer(); drawPet(); drawLaneCue(); }
   drawShells();
   drawGlowMeter();
   drawPearlTray();
   drawPearlTimers();
+  drawMotes();
+  drawFloats();
+  drawStreak();
   drawBanner();
   ctx.restore();
   drawNameFlash();
@@ -3532,9 +3719,10 @@ function drawPlayer(){
   ctx.globalCompositeOperation = 'lighter';
   drawGlow('79,240,224', p.x, state.reefY, 46 + tier*9, (0.85 + tier*0.03)*(stunned ? 0.45 : 1));
   ctx.restore();
-  // body shell
+  // body shell (recoil kicks it down, the glide banks it)
   ctx.save();
-  ctx.translate(p.x, state.reefY);
+  ctx.translate(p.x, state.reefY + p.recoil);
+  ctx.rotate(p.tilt);
   if (tier > 0){
     ctx.fillStyle = 'rgba(184,255,242,0.55)';
     for (let i=0;i<tier;i++){
@@ -3556,6 +3744,15 @@ function drawPlayer(){
   ctx.fillStyle = 'rgba(4,18,31,0.8)';
   ctx.beginPath(); ctx.arc(-3,-8,2,0,6.2832); ctx.fill();
   ctx.beginPath(); ctx.arc(3,-8,2,0,6.2832); ctx.fill();
+  if (p.muzzle > 0 && !stunned){
+    // Muzzle flash: a short additive crescent at the vent tip, warmer and wider with Glow.
+    const k = p.muzzle/0.08, rgb = BULLET_TIERS[clamp(tier,0,4)].rgb;
+    ctx.globalCompositeOperation = 'lighter';
+    drawGlow(rgb, 0, -22, 9 + 3*tier, 0.85*k);
+    ctx.strokeStyle = 'rgba(' + rgb + ',' + (0.9*k).toFixed(3) + ')'; ctx.lineWidth = 2 + 0.4*tier;
+    ctx.beginPath(); ctx.ellipse(0, -21, (7 + 2.5*tier)*(1.25 - 0.25*k), 4 + 0.6*tier, 0, Math.PI*1.1, Math.PI*1.9); ctx.stroke();
+    ctx.globalCompositeOperation = 'source-over';
+  }
   if (stunned){
     // Stunned by a slam: a violet ring of three dazed sparks circles the vent.
     const sp = clamp((p.stunUntil - state.time) / CONFIG.KRAKEN_STUN, 0, 1);
@@ -3809,12 +4006,14 @@ function drawEnemies(){
     const e = state.enemies[i];
     if (e.dead) continue;
     const icy = e.slowUntil > state.time || (!e.boss && state.thawUntil > state.time);
+    const hk = e.hitT > 0 && !e.boss ? e.hitT/0.08 : 0; // hit squash, bosses excluded
     if (STATIC_BODIES[e.type]){
-      const s = bodySprite(e, icy);
-      ctx.drawImage(s, e.x - s.ext, e.y - s.ext, s.ext*2, s.ext*2);
+      const s = bodySprite(e, icy), sw = s.ext*(1 + 0.14*hk), sh = s.ext*(1 - 0.10*hk);
+      ctx.drawImage(s, e.x - sw, e.y - sh, sw*2, sh*2);
     } else {
       ctx.save();
       ctx.translate(e.x, e.y);
+      if (hk) ctx.scale(1 + 0.14*hk, 1 - 0.10*hk);
       if (e.type === 'drifter') drawDrifter(e, icy);
       else if (e.type === 'shade') drawShade(e, icy);
       else if (e.type === 'leech') drawLeech(e, icy);
@@ -3834,6 +4033,15 @@ function drawEnemies(){
       ctx.fillRect(e.x-w/2, e.y-e.r-9, w*hf, 3);
     }
   }
+  // Hit flash: a brief bright core over anything just struck.
+  let lit = false;
+  for (let i=0;i<state.enemies.length;i++){
+    const e = state.enemies[i];
+    if (e.dead || !(e.hitT > 0)) continue;
+    if (!lit){ ctx.save(); ctx.globalCompositeOperation = 'lighter'; lit = true; }
+    drawGlow('255,250,235', e.x, e.y, e.r*(e.boss ? 0.8 : 1.15), 0.7*e.hitT/0.08);
+  }
+  if (lit) ctx.restore();
 }
 function drawDrifter(e, icy){
   const r = e.r;
@@ -4322,6 +4530,8 @@ function drawGates(){
     drawGlow(g.leeched ? '212,255,106' : (danger ? '255,46,99' : (hatch ? '143,247,210' : rgb)), g.x, g.y, w*(0.45 + 0.12*stage), 0.4 + 0.15*stage + 0.3*pulse + 0.3*hp);
     ctx.restore();
     ctx.save();
+    const hk = g.hitT > 0 ? g.hitT/0.09 : 0; // a hit thumps the gate and flashes its rim and bar
+    if (hk){ ctx.translate(g.x, g.y); ctx.scale(1 + 0.04*hk, 1 + 0.12*hk); ctx.translate(-g.x, -g.y); }
     const grd = ctx.createLinearGradient(x,y,x,y+CONFIG.GATE_H);
     if (danger){
       grd.addColorStop(0,'rgba(255,46,99,0.10)');
@@ -4349,6 +4559,7 @@ function drawGates(){
     if (hatch && !warn && !danger && !g.leeched) ctx.strokeStyle = '#8FF7D2';
     rr(x+0.5,y+0.5,w-1,CONFIG.GATE_H-1,10); ctx.stroke();
     ctx.setLineDash([]);
+    if (hk){ ctx.strokeStyle = 'rgba(255,255,255,' + (0.75*hk).toFixed(3) + ')'; ctx.lineWidth = 2; ctx.stroke(); }
     // rotten: the caged pack wriggles inside the gate
     if (rot){
       for (let k=0;k<g.pack.length;k++){
@@ -4388,6 +4599,7 @@ function drawGates(){
     ctx.fillRect(x+34, g.y+5, w-46, 4);
     ctx.fillStyle = g.leeched ? '#D4FF6A' : col;
     ctx.fillRect(x+34, g.y+5, (w-46)*ratio, 4);
+    if (hk){ ctx.fillStyle = 'rgba(255,255,255,' + (0.8*hk).toFixed(3) + ')'; ctx.fillRect(x+34, g.y+5, (w-46)*ratio, 4); }
     // clone counter
     if (g.clones > 0){
       ctx.fillStyle = '#FF2E63';
@@ -4422,33 +4634,120 @@ function drawSentries(){
     ctx.restore();
   }
 }
+// Shots escalate with Glow: brighter, longer, sharper, and golden at Full Bloom.
+const BULLET_TIERS = [
+  { rgb:'184,255,242', trail:'184,255,242', len:1,    w:2,   glow:1,    core:'#FFFFFF', rx:3,   ry:5 },
+  { rgb:'110,255,235', trail:'110,255,235', len:1.2,  w:2.1, glow:1.05, core:'#F2FFFD', rx:3,   ry:5.2 },
+  { rgb:'160,255,210', trail:'255,226,150', len:1.35, w:2.4, glow:1.1,  core:'#FFF4D0', rx:3.2, ry:5.4 },
+  { rgb:'210,255,250', trail:'210,255,250', len:1.65, w:2.2, glow:1.1,  core:'#FFFFFF', rx:2.4, ry:6.6 },
+  { rgb:'255,222,120', trail:'140,255,230', len:1.85, w:2.8, glow:1.3,  core:'#FFF7D6', rx:3.4, ry:6.2 }
+];
 function drawBullets(){
   if (!state.bullets.length) return;
   // Every bullet shares one style, so glows, trails and bodies each go out as a single batch.
+  const S = BULLET_TIERS[clamp(state.glowTier,0,4)], len = CONFIG.BULLET_TRAIL_LEN*S.len;
   ctx.save();
   ctx.globalCompositeOperation='lighter';
   ctx.lineCap = 'round';
   for (let i=0;i<state.bullets.length;i++){
     const b = state.bullets[i];
-    drawGlow('184,255,242', b.x, b.y, CONFIG.BULLET_GLOW_R, CONFIG.BULLET_GLOW_ALPHA);
+    drawGlow(S.rgb, b.x, b.y, CONFIG.BULLET_GLOW_R*S.glow, CONFIG.BULLET_GLOW_ALPHA);
   }
-  ctx.strokeStyle = 'rgba(184,255,242,'+CONFIG.BULLET_TRAIL_ALPHA+')';
-  ctx.lineWidth = CONFIG.BULLET_TRAIL_W;
+  ctx.strokeStyle = 'rgba('+S.trail+','+CONFIG.BULLET_TRAIL_ALPHA+')';
+  ctx.lineWidth = CONFIG.BULLET_TRAIL_W*S.w/2;
   ctx.beginPath();
   for (let i=0;i<state.bullets.length;i++){
     const b = state.bullets[i];
-    ctx.moveTo(b.x, b.y+CONFIG.BULLET_TRAIL_LEN); ctx.lineTo(b.x, b.y);
+    ctx.moveTo(b.x, b.y+len); ctx.lineTo(b.x, b.y);
   }
   ctx.stroke();
   ctx.restore();
-  ctx.fillStyle = '#FFFFFF';
+  ctx.fillStyle = S.core;
   ctx.beginPath();
   for (let i=0;i<state.bullets.length;i++){
     const b = state.bullets[i];
-    ctx.moveTo(b.x + CONFIG.BULLET_BODY_RX, b.y);
-    ctx.ellipse(b.x, b.y, CONFIG.BULLET_BODY_RX, CONFIG.BULLET_BODY_RY, 0, 0, 6.2832);
+    ctx.moveTo(b.x + S.rx, b.y);
+    ctx.ellipse(b.x, b.y, S.rx, S.ry, 0, 0, 6.2832);
   }
   ctx.fill();
+}
+function drawMotes(){
+  if (!state.motes.length) return;
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  const core = dotSprite('255,255,255');
+  for (let i=0;i<state.motes.length;i++){
+    const m = state.motes[i];
+    if (m.t < 0) continue;
+    drawGlow(m.rgb, m.x, m.y, 8, 0.85);
+    ctx.drawImage(core, m.x - 2.2, m.y - 2.2, 4.4, 4.4);
+  }
+  ctx.restore();
+}
+function drawFloats(){
+  if (!state.floats.length) return;
+  ctx.save();
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+  for (let i=0;i<state.floats.length;i++){
+    const f = state.floats[i], k = f.t/f.max;
+    const q = clamp(k/0.14, 0, 1) - 1, pop = Math.max(0.01, 1 + 2.7*q*q*q + 1.7*q*q); // ease-out-back pop-in
+    ctx.font = '900 ' + Math.round(15*f.s) + 'px Unbounded, system-ui, sans-serif';
+    const w = ctx.measureText(f.text).width;
+    ctx.setTransform(state.dpr,0,0,state.dpr,0,0);
+    ctx.translate(clamp(f.x, w/2 + 8, state.W - w/2 - 8), f.y - 34*(1 - Math.pow(1 - k, 3)));
+    ctx.scale(pop, pop);
+    ctx.globalAlpha = clamp(k > 0.62 ? 1 - (k - 0.62)/0.38 : 1, 0, 1);
+    ctx.strokeStyle = 'rgba(4,18,31,0.75)'; ctx.lineWidth = 3.5;
+    ctx.strokeText(f.text, 0, 0);
+    ctx.fillStyle = f.col;
+    ctx.fillText(f.text, 0, 0);
+  }
+  ctx.restore();
+}
+// Kill streak badge under the HUD, top right: pops on each kill, a thin bar drains with the chain window.
+function drawStreak(){
+  if (state.streak < 4 || state.screen !== 'playing') return;
+  const n = state.streak, hot = n >= 15, col = hot ? '#FF9A7A' : '#FFD76A', pop = state.streakPop;
+  ctx.save();
+  const hasTimer = state.frostUntil > state.time || state.stormUntil > state.time || state.sentries.some(function(s){ return !!s.until; });
+  ctx.translate(state.W - 14, state.topY + (hasTimer ? 46 : 26));
+  ctx.scale(1 + 0.22*pop*pop, 1 + 0.22*pop*pop);
+  ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+  ctx.font = '900 18px Unbounded, system-ui, sans-serif';
+  const txt = '\u00d7' + n, w = ctx.measureText(txt).width;
+  ctx.globalCompositeOperation = 'lighter';
+  drawGlow(hot ? '255,120,90' : '255,215,106', -w/2, 0, 14 + w*0.4, 0.3 + 0.1*Math.sin(state.time*8) + 0.3*pop);
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.fillStyle = col;
+  ctx.fillText(txt, 0, 0);
+  const f = clamp(state.streakT/STREAK_WINDOW, 0, 1);
+  ctx.fillStyle = 'rgba(255,255,255,0.12)'; ctx.fillRect(-w, 12, w, 1.5);
+  ctx.fillStyle = col; ctx.fillRect(-w*f, 12, w*f, 1.5);
+  ctx.restore();
+}
+// First dive only: pulsing chevrons either side of the vent until the player first changes lane.
+function drawLaneCue(){
+  if (state.cue <= 0 || state.screen !== 'playing') return;
+  const p = state.player, y = state.reefY - 2, t = state.time, a = state.cue;
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = 3;
+  for (let sd=-1; sd<=1; sd+=2){
+    for (let c=0;c<3;c++){
+      const pulse = 0.5 + 0.5*Math.sin(t*6 - c*1.1), x = p.x + sd*(34 + c*13 + 3*Math.sin(t*4));
+      drawGlow('79,240,224', x, y, 12, 0.3*a*pulse);
+      ctx.strokeStyle = 'rgba(184,255,242,' + (a*(0.25 + 0.7*pulse)).toFixed(3) + ')';
+      ctx.beginPath(); ctx.moveTo(x - sd*4, y - 7); ctx.lineTo(x + sd*4, y); ctx.lineTo(x - sd*4, y + 7); ctx.stroke();
+    }
+  }
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.font = '600 10px Sora, system-ui, sans-serif';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  if ('letterSpacing' in ctx) ctx.letterSpacing = '3px';
+  ctx.fillStyle = 'rgba(184,255,242,' + (0.85*a).toFixed(3) + ')';
+  ctx.fillText('SLIDE OR TAP', p.x, y - 40);
+  if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+  ctx.restore();
 }
 function drawArcs(){
   if (!state.arcs.length) return;
@@ -5346,10 +5645,8 @@ window.addEventListener('keydown', function(ev){
 document.addEventListener('visibilitychange', function(){
   if (document.hidden && state.screen === 'playing'){ state.screen='paused'; showScreen('paused'); }
 });
-$('btnPlay').addEventListener('click', function(){
-  if (BOT || save.seen.indexOf('intro') >= 0){ startRun(state.daily); return; }
-  showIntro(true, state.daily);
-});
+// Dive starts the run at once; the intro cards stay one tap away behind the ? button.
+$('btnPlay').addEventListener('click', function(){ startRun(state.daily); });
 $('btnHowto').addEventListener('click', function(){ showIntro(false, state.daily); });
 $('btnIntroNext').addEventListener('click', function(ev){ ev.stopPropagation(); introNext(); });
 $('btnIntroSkip').addEventListener('click', function(ev){ ev.stopPropagation(); finishIntro(); });
@@ -5474,7 +5771,9 @@ function frame(now){
   if (state.nameFlash && !frozen){ state.nameFlash.t -= dt; if (state.nameFlash.t <= 0) state.nameFlash = null; }
   if (state.screen === 'playing'){
     // A callout hard-pauses the run; no time passes until it is dismissed.
-    if (!state.callout){
+    // A gate claim freezes the action for a few hundredths of a second (hitstop); the frame still draws.
+    if (state.hitstop > 0 && !state.callout) state.hitstop -= dt;
+    else if (!state.callout){
       let left = dt * (BOT ? 1 : state.speed);
       while (left > 1e-6 && state.screen === 'playing' && !state.callout){
         const step = Math.min(left, 1/30);
@@ -5495,7 +5794,7 @@ function frame(now){
   // A tip card is fully frozen apart from its 140 ms fade-in; the other still screens keep the death
   // burst, ripples and banners running until they fade out.
   const moving = frozen ? pnow - (state.callout.born || 0) < 200
-    : (state.particles.length || state.ripples.length || state.arcs.length || state.banner || state.nameFlash);
+    : (state.particles.length || state.ripples.length || state.arcs.length || state.floats.length || state.motes.length || state.banner || state.nameFlash);
   if (!still || moving || needsDraw){ render(); needsDraw = false; }
   botTick(dt);
 }
@@ -5629,6 +5928,5 @@ updateMuteUI();
 updateSpeedUI();
 showScreen('title');
 requestAnimationFrame(frame);
-// lab build: no sw
 })();
 </script>
